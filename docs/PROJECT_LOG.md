@@ -57,10 +57,22 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 | 2026-12-10 | **Label alias map** (`firstpass/labels.py`): `documentation bug`→`documentation issue`, `documentation`→`documentation issue`, `Announcement`→`announcement`, `has test`→`Has a test`, `v1.7`→dropped | The first three are GitHub renames: 100% of their issues now carry the new name with no labeled event for it (`infer_aliases` reproduces this automatically). `has test`/`Has a test` are two live labels with one meaning; the newer name wins. `v1.7` was a 2015 version label with no successor. |
 | 2026-12-10 | **TRIAGE vs LIFECYCLE split** (`firstpass/label_classes.toml`). TRIAGE (12): bug, upstream bug, not a bug, enhancement, enhancement-upstream, question, documentation issue, building, security, announcement, invalid, junk mail. LIFECYCLE (10): example required, Waiting for information, fix developed, Fixed in next release, Has a test, Works in rebased, resolved, postpone, wontfix, duplicate | TRIAGE = what the issue is (knowable from the report); LIFECYCLE = where it is in its life (depends on later events). `not a bug` and `invalid` are judgments about the report, so TRIAGE. `example required`/`Waiting for information` are LIFECYCLE but feed the missing-info check later. Build fails on any unclassified label. |
 | 2026-12-10 | **Label truth rule**: TRIAGE labels (after aliasing) added by a maintainer within 7 days of creation and still present at creation+7d (net state) → `label_truth` | "Added within 7 days" taken as net state so corrections (`bug` → `not a bug` on day 2) are not truth. Maintainer = derived `maintainers` table (label events carry no association). Median add delay for the 7 predictable labels is ≤0.7 days; 86–100% of adds happen within 7 days. |
-| 2026-12-10 | Template auto-labels are NOT truth (pending owner decision) | All 993 non-maintainer label events are auto-labels from the old templates (`bug`/`enhancement`/`question`, actor = reporter, 0 s after creation). Excluding them follows the rule but drops implicit confirmations: counting auto-labels a maintainer left in place after engaging would raise `bug` 132→373, `enhancement` 103→337, `question` 96→274. |
+| 2026-12-10 | ~~Template auto-labels are NOT truth (pending)~~ superseded below by the loose rule | Kept for history. |
 | 2026-12-10 | Issue template history fetched from git (commits touching `.github/ISSUE_TEMPLATE`, blobs deduplicated; `issue_templates`) | ~400 issues (2019–2023) use an old Markdown template that no longer exists. 7 distinct structures; when headings tie, the version live at issue creation wins. Cost: ~160 GET calls. |
 | 2026-12-10 | Parser reads current title+body only; `parse_version` stored per row | Comments are excluded (no leakage). REST only returns the current body, so author edits after creation do leak; we cannot see the original body without GraphQL `userContentEdits`. |
 | 2026-12-10 | Error normalization: drop module prefix and MuPDF `code=N:`; lowercase; quoted paths/filenames → `<file>`; other quoted text kept unquoted; addresses → `<addr>`; `N 0 R` → `<obj>`; numbers → `<n>` | Keeps the substance (e.g. attribute names in AttributeError) and removes report-specific details. Crashes (segfault, 0xC0000005/0xC0000409, Fatal Python error) collapse to one `Crash: segmentation fault` string. |
+| 2026-12-10 | **Label truth rule v2 = `loose` (default)**: v1 (`strict`) plus template auto-labels (applied by the reporter ≤60 s after creation) that were still on the issue at day 7, if a maintainer commented within the 7-day window | Owner decision after Prompt 3. The comment must fall inside the window so truth at day 7 uses only day-7 knowledge. Loose ⊇ strict: `label_truth` stores loose rows with `source` (`maintainer` / `template_confirmed`); strict = `source='maintainer'`. Both rules stay runnable (`run_backtest.py --rule strict`). Coverage: loose 1,634 issues (64.1%), strict 1,004 (39.4%). |
+| 2026-12-10 | **Rule versions recorded**: v1 strict (Prompt 3): maintainer-added TRIAGE labels, net state at creation + 7 d. v2 loose (Prompt 4): v1 + confirmed template auto-labels | So results can always be tied to the truth definition they used (`config.rule` in each results JSON). |
+| 2026-12-10 | **Body edits accepted as a known limitation** | REST returns only the current title/body; edits after creation leak into parsing, embeddings and the backtest. Documented in README "Limitations". No fix now (would need GraphQL `userContentEdits`). |
+| 2026-12-10 | Embedding model `BAAI/bge-small-en-v1.5` (384-d, 33M params, 512 tokens), local on Apple MPS, no instruction prefix | Strongest English embedder under ~50M params; alternatives (all-MiniLM-L6-v2: weaker, 256 tokens; gte-small: similar; e5-small-v2: needs prefixes; nomic-embed-text-v1.5: 8k context but 4× larger and remote code) were not clearly better. Issue-to-issue search is symmetric, so no query prefix. 2,549 issues in 109 s; 9% truncated at 512 tokens. |
+| 2026-12-10 | Embed `clean_text` (which already starts with the title) | "title + clean_text" without repeating the title. |
+| 2026-12-10 | Keyword search = BM25 computed in SQL over the `tsvector` (title weight 3, errors 2, body 1; k1=1.2, b=0.75; up to 64 rarest query terms), not `ts_rank` | `ts_rank` has no IDF, so common words ("pdf", "page") dominate. Document frequencies and average length are computed over the issues eligible at `as_of`, so even corpus statistics do not see the future. |
+| 2026-12-10 | Hybrid = reciprocal rank fusion (k=60) over vector and keyword top-100 | Standard, parameter-light; no score calibration needed. |
+| 2026-12-10 | **Leakage rule lives inside `retrieve.search`**: candidates `created_at < as_of` (strict), query excluded, candidate facts (labels, open/closed, duplicate links, fixing PRs, releases) replayed from timestamped events as of `as_of`; a duplicate's original is known only once the comment naming it exists; a final assertion raises on any violation | Callers cannot get it wrong. Tested with a synthetic corpus whose future issue is an exact copy of the query (`tests/test_retrieve.py`). |
+| 2026-12-10 | Backtests use exact vector scan; live search uses HNSW with `hnsw.iterative_scan = strict_order` | Deterministic results for evaluation. Checked: HNSW top-10 identical to exact on 30/30 random queries. |
+| 2026-12-10 | Backtest windows: test = issues created in [snapshot − 365 d, snapshot − 7 d) with ≥1 predictable truth label; validation = the 365 days before (threshold tuning only); seed 42 | Last 7 days excluded because their truth is not final. Labels evaluated only on issues that have truth; coverage reported separately. |
+| 2026-12-10 | kNN: similarity-weighted vote of neighbours' TRIAGE labels as of the query's creation; unlabeled neighbours do not vote; threshold tuned on validation macro F1 (0.10–0.90) | Leak-free tuning. Added kNN-vector and kNN-keyword variants next to the requested kNN-hybrid (same cost, shows what each retriever contributes). |
+| 2026-12-10 | Duplicate eval: all known pairs where the original was created before the duplicate (43 of 48), not only the 12-month window | Only 48 pairs exist; 5 point from an older issue to a newer canonical one and cannot be retrieved at creation time. |
 
 ## Step log
 
@@ -135,15 +147,34 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Known limits: unfenced (indented) code is not counted as a code block; old IPython tracebacks (`path in func(args)`) not parsed; a title error and the same body error can differ by trailing text (e.g. "(version 1.19.4)") and count as two errors.
 - Reports contain aggregates, label names and normalized error strings only; `git status` shows no `data/`.
 
+### 2026-12-10 — Prompt 4: retrieval and leak-free backtest
+
+**Built**
+- Label truth v2: `labels_at_triage(rule="loose"|"strict")`, `is_auto_label`, `labels_as_of` in `firstpass/labels.py`; `label_truth.source`; `label_truth_stats` (per label × rule) replaces `label_truth_summary`; `build_label_truth.py` reports both rules.
+- `firstpass/embed.py`, `scripts/embed_issues.py`: `issue_embeddings` (vector(384) + HNSW cosine index, `fts` tsvector + GIN, model, parse_version, truncated flag). Dependency: `sentence-transformers` (torch 2.15, local).
+- `firstpass/retrieve.py`: `search(conn, issue, k, as_of, mode=vector|keyword|hybrid|error)`, `query_for_text` for new issues, `facts_as_of`, `state_as_of`, `rrf`.
+- `firstpass/backtest.py` + `scripts/run_backtest.py`: predictors template-only, majority-class, kNN (hybrid/vector/keyword); duplicate recall@k/MRR for vector/keyword/hybrid/exact-error; `results/backtest_{loose,strict}.json`; `docs/results.md` (hand-written notes block preserved on regenerate).
+- README: pipeline steps, Limitations section (current-text-only, small duplicate key, truncation).
+
+**Results** (details and caveats in `docs/results.md`)
+- Labels, loose rule, n=84 test issues (of 170 in the window): macro F1 template-only 0.09, majority 0.05, **kNN-hybrid 0.30**, kNN-vector 0.29, kNN-keyword 0.28 (threshold 0.15 from 161 validation issues). Strict rule, n=75: kNN-hybrid 0.28. Best label: `upstream bug` F1 0.67 (29). Supports for `question` (1), `invalid` (2), `documentation issue` (4) are too small to measure.
+- Duplicates, n=43 testable pairs: hybrid recall@1 0.33 (14), @5 0.53 (23), @10 0.58 (25), @20 0.65 (28), MRR 0.42; vector MRR 0.37; keyword 0.39; exact error 5/43 at any k.
+
+**Verified**
+- `uv run pytest` → 102 passed, 0 skipped. Leakage tests (`tests/test_retrieve.py`, against a throwaway schema in the local Postgres): future issue that is an exact clone of the query is never returned (all 4 modes); query itself and an issue created exactly at `as_of` excluded; future label swap, future fix PR/release, and a duplicate original named only in a later comment are all hidden; the same facts appear once `as_of` passes them (the test checks itself).
+- Found and fixed while testing: (1) a duplicate signal known before `as_of` was dropped entirely when its original was named later (now: `is_duplicate` true, original hidden); (2) `test_config` leaked fake `DATABASE_URL` from `load_dotenv` into later tests, which silently skipped the leakage tests in the full suite (now restored; 0 skips).
+- Backtest leakage assertion (in `search`) never fired across ~1,000 queries. HNSW vs exact: identical top-10 on 30/30 queries.
+- Cost: $0 (local model, local Postgres). Results JSON contain numbers, label names and issue numbers only.
+
 ## Open questions / next steps
 
-- **Decision needed:** count template auto-labels that a maintainer left in place after engaging (bug 132→373, enhancement 103→337, question 96→274)? Strict rule kept until decided.
-- Label truth covers 39% of issues; the backtest should evaluate on issues that have truth and report coverage separately, or treat "no triage label in 7 days" as its own outcome.
-- Exact error matching is weak for duplicates (0/48 on specific errors). Duplicate retrieval needs text similarity; error strings are one feature, plus fuzzy/prefix error matching for near misses.
-- Body edits after creation leak into parsing (REST has only the current body). Measure how often bodies were edited (`updated_at` vs comments?) or accept and document.
-- Parser gaps: old IPython traceback format, 1-heading template use, docs-PDF links vs repro PDFs, pip/build `ERROR:` lines (relevant for `building`).
+- Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.
+- kNN predicts a label for every issue at threshold 0.15 (macro precision ~0.2). For the product: show the top label with its score and abstain below a confidence bar; measure precision at fixed coverage instead of F1.
+- Half of recent issues get no triage label within 7 days; consider "no label" as an outcome, or evaluate "would a maintainer agree" differently.
+- Duplicates (Week 2): rerank the hybrid top-20 (cross-encoder, local) to lift recall@1 (14/43). Fuzzy error matching for near misses.
+- Missing-info check (Week 2): use `required_missing`, version/OS/attachment fields, and the LIFECYCLE labels `example required` / `Waiting for information` as truth.
+- Embedding truncation (9% > 512 tokens): try embedding title + first error + first paragraph, or chunking, if long issues retrieve poorly.
 - Duplicate eval set: resolve the 16 flagged duplicates with no known original by hand?
-- Commit-based fixes: 318 issues are referenced from commits (~320 GET calls to fetch messages).
+- Commit-based fixes: 318 issues referenced from commits (~320 GET calls).
 - Incremental runs (`--since auto`) not yet exercised on real new data.
-- Which local embedding model? Embed `clean_text`.
-- Budget tracking: where to log LLM spend per call.
+- Budget: still $0 of $5 spent. Decide where LLM calls add the most (draft replies, Week 3) and log spend per call.

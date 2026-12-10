@@ -12,6 +12,7 @@ dependencies = [
     "httpx",
     "python-dotenv",
     "pydantic",
+    "sentence-transformers>=6.3.0",
 ]
 
 [dependency-groups]

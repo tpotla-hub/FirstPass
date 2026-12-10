@@ -53,3 +53,43 @@ def test_infer_aliases_detects_rename():
     sugg = {s["old"]: s for s in labels.infer_aliases(events, current, {"docs", "bug"})}
     assert sugg["old docs"]["new"] == "docs" and sugg["old docs"]["accepted"]
     assert sugg["gone"]["new"] is None and not sugg["gone"]["accepted"]
+
+
+# ---- loose rule (Prompt 4) and labels_as_of -------------------------------------------
+
+def test_loose_rule_counts_confirmed_template_labels_only():
+    issue = {"number": 1, "created_at": T0, "author": "reporter"}
+    events = [ev(1, "bug", "labeled", "reporter", 0)]        # template auto-label at creation
+    mc_in, mc_late = [T0 + timedelta(days=2)], [T0 + timedelta(days=9)]
+    assert labels.labels_at_triage(issue, events, M, CLASSES, rule="strict",
+                                   maintainer_comment_times=mc_in) == {}
+    out = labels.labels_at_triage(issue, events, M, CLASSES, rule="loose", maintainer_comment_times=mc_in)
+    assert out["bug"]["source"] == "template_confirmed"
+    # no maintainer comment inside the window -> not confirmed
+    assert labels.labels_at_triage(issue, events, M, CLASSES, rule="loose",
+                                   maintainer_comment_times=mc_late) == {}
+    # removed by a maintainer within the window -> gone
+    removed = events + [ev(2, "bug", "unlabeled", "maint", 5)]
+    assert labels.labels_at_triage(issue, removed, M, CLASSES, rule="loose",
+                                   maintainer_comment_times=mc_in) == {}
+    # a reporter label added later (not at creation) is not a template label
+    later = [ev(1, "bug", "labeled", "reporter", 2)]
+    assert labels.labels_at_triage(issue, later, M, CLASSES, rule="loose",
+                                   maintainer_comment_times=mc_in) == {}
+
+
+def test_strict_is_subset_of_loose():
+    issue = {"number": 1, "created_at": T0, "author": "reporter"}
+    events = [ev(1, "bug", "labeled", "reporter", 0), ev(2, "not a bug", "labeled", "maint", 3)]
+    mc = [T0 + timedelta(days=1)]
+    s = labels.labels_at_triage(issue, events, M, CLASSES, rule="strict", maintainer_comment_times=mc)
+    l = labels.labels_at_triage(issue, events, M, CLASSES, rule="loose", maintainer_comment_times=mc)
+    assert set(s) <= set(l) and set(s) == {"not a bug"} and set(l) == {"bug", "not a bug"}
+
+
+def test_labels_as_of_replays_events_strictly_before():
+    events = [ev(1, "bug", "labeled", "maint", 1), ev(2, "documentation bug", "labeled", "maint", 2),
+              ev(3, "bug", "unlabeled", "maint", 5), ev(4, "not a bug", "labeled", "maint", 5)]
+    assert labels.labels_as_of(events, T0 + timedelta(hours=2)) == {"bug"}         # hour-2 event excluded (strict <)
+    assert labels.labels_as_of(events, T0 + timedelta(hours=3)) == {"bug", "documentation issue"}
+    assert labels.labels_as_of(events, T0 + timedelta(hours=6), CLASSES) == {"documentation issue", "not a bug"}

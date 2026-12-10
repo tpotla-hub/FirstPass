@@ -74,15 +74,32 @@ def infer_aliases(label_events: list[dict], current_labels: dict[int, set[str]],
     return sorted(out, key=lambda r: r["old"])
 
 
-def labels_at_triage(issue: dict, events: list[dict], maintainers: set[str],
-                     classes: dict[str, str], days: int = 7) -> dict[str, dict]:
-    """TRIAGE labels on `issue` at created_at + days, counting only labels a
-    maintainer added inside that window, after alias mapping.
+AUTO_LABEL_SECONDS = 60  # template auto-labels are applied at creation, by the reporter
+RULES = ("loose", "strict")
 
-    Net state at the horizon: a label added on day 1 and removed on day 3
-    (e.g. 'bug' corrected to 'not a bug') is not truth. Returns
-    {label: {"labeled_at", "actor"}} using the last maintainer add.
+
+def is_auto_label(e: dict, issue: dict, maintainers: set[str]) -> bool:
+    """A label the issue template applied: labeled by the reporter (not a
+    maintainer) within AUTO_LABEL_SECONDS of creation."""
+    return (e["action"] == "labeled" and e.get("actor") is not None
+            and e.get("actor") == issue.get("author") and e.get("actor") not in maintainers
+            and (e["created_at"] - issue["created_at"]).total_seconds() <= AUTO_LABEL_SECONDS)
+
+
+def labels_at_triage(issue: dict, events: list[dict], maintainers: set[str],
+                     classes: dict[str, str], days: int = 7, rule: str = "loose",
+                     maintainer_comment_times: list[datetime] | tuple = ()) -> dict[str, dict]:
+    """TRIAGE labels on `issue` at created_at + days (net state), after alias mapping.
+
+    strict: only labels a maintainer added inside the window count.
+    loose:  strict, plus template auto-labels that were still on the issue at
+            the horizon, provided a maintainer commented within the window
+            (so a maintainer saw the issue and left the label in place).
+    A label added then removed inside the window does not count.
+    Returns {label: {"labeled_at", "actor", "source": maintainer|template_confirmed}}.
     """
+    if rule not in RULES:
+        raise ValueError(f"rule must be one of {RULES}")
     horizon: datetime = issue["created_at"] + timedelta(days=days)
     state: dict[str, dict] = {}
     for e in sorted(events, key=lambda e: (e["created_at"], e.get("id", 0))):
@@ -93,7 +110,31 @@ def labels_at_triage(issue: dict, events: list[dict], maintainers: set[str],
             continue
         if e["action"] == "labeled":
             if e.get("actor") in maintainers:
-                state[name] = {"labeled_at": e["created_at"], "actor": e.get("actor")}
+                state[name] = {"labeled_at": e["created_at"], "actor": e.get("actor"),
+                               "source": "maintainer"}
+            elif rule == "loose" and is_auto_label(e, issue, maintainers):
+                state[name] = {"labeled_at": e["created_at"], "actor": e.get("actor"),
+                               "source": "template_confirmed"}
         else:
             state.pop(name, None)
+    confirmed = any(issue["created_at"] <= t <= horizon for t in maintainer_comment_times)
+    return {k: v for k, v in state.items() if v["source"] == "maintainer" or confirmed}
+
+
+def labels_as_of(events: list[dict], as_of: datetime, classes: dict[str, str] | None = None,
+                 cls: str | None = "TRIAGE") -> set[str]:
+    """Labels on an issue strictly before `as_of`, replayed from label events
+    (never the current snapshot), after alias mapping. With `classes`, keep
+    only labels of class `cls`."""
+    state: set[str] = set()
+    for e in sorted(events, key=lambda e: (e["created_at"], e.get("id", 0))):
+        if e["created_at"] >= as_of:
+            break
+        name = canonical(e["label"])
+        if name is None or (classes is not None and cls and classes.get(name) != cls):
+            continue
+        if e["action"] == "labeled":
+            state.add(name)
+        else:
+            state.discard(name)
     return state

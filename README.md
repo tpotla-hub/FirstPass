@@ -39,8 +39,20 @@ Then build the derived tables (a reload empties them, so re-run these after `fet
 uv run python scripts/build_label_truth.py   # label_truth + docs/label_truth_report.md
 uv run python scripts/parse_issues.py        # parsed_issues (only issues on an older parse_version)
 uv run python scripts/parse_report.py        # docs/parse_report.md
+uv run python scripts/embed_issues.py        # local embeddings (BAAI/bge-small-en-v1.5) + full-text vectors
+uv run python scripts/run_backtest.py        # leak-free backtest -> results/*.json, docs/results.md
 ```
+
+Results so far: [docs/results.md](docs/results.md).
 
 Raw API responses are cached in `data/raw/` (git-ignored; never committed). The fetcher only issues GET requests.
 
 Project status, decisions and roadmap live in [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md).
+
+## Limitations
+
+- **We only see the current issue text.** The GitHub REST API returns an issue's current title and body, not the version at creation. If the author edited an issue later (for example, adding a traceback or a version after a maintainer asked), parsing, embeddings and the backtest see the edited text. Backtest numbers may be slightly optimistic because of this. Fixing it would need the GraphQL `userContentEdits` history; not planned for now.
+- Ground truth labels are reconstructed from label events (see `docs/label_truth_report.md`); old renamed labels are mapped by a hand-checked alias table.
+- The duplicate answer key is small (51 pairs; 43 testable, i.e. the original existed when the duplicate was filed), so duplicate metrics have wide error bars.
+- Embeddings read at most 512 tokens; 9% of issues are longer and are truncated (title and the start of the body are kept).
+

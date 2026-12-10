@@ -157,23 +157,29 @@ CREATE TABLE IF NOT EXISTS issue_templates (
     last_seen_at  timestamptz
 );
 
--- Ground-truth triage labels: TRIAGE-class labels (after alias mapping) that a
--- maintainer added and that were still on the issue N days after creation.
+-- Ground-truth triage labels at creation + window_days (see firstpass/labels.py).
+-- Rows are the LOOSE rule; source='maintainer' rows alone are the STRICT rule
+-- (strict is a subset of loose by construction).
 CREATE TABLE IF NOT EXISTS label_truth (
     issue_number integer NOT NULL REFERENCES issues (number) ON DELETE CASCADE,
     label        text NOT NULL,
     labeled_at   timestamptz NOT NULL,
     actor        text,
     window_days  integer NOT NULL,
+    source       text NOT NULL DEFAULT 'maintainer',  -- maintainer | template_confirmed
     PRIMARY KEY (issue_number, label)
 );
+ALTER TABLE label_truth ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'maintainer';
 
--- One row per label in the truth set: example count and whether it is predictable.
-CREATE TABLE IF NOT EXISTS label_truth_summary (
-    label       text PRIMARY KEY,
+-- Per label and rule: example count and whether it is predictable (>= 15).
+DROP TABLE IF EXISTS label_truth_summary;
+CREATE TABLE IF NOT EXISTS label_truth_stats (
+    label       text NOT NULL,
+    rule        text NOT NULL,                      -- loose | strict
     label_class text NOT NULL,
     examples    integer NOT NULL,
-    predictable boolean NOT NULL
+    predictable boolean NOT NULL,
+    PRIMARY KEY (label, rule)
 );
 
 -- Parsed title+body (never comments). Reparse when parse_version changes.
@@ -201,3 +207,20 @@ CREATE TABLE IF NOT EXISTS parsed_issues (
     clean_text              text NOT NULL
 );
 CREATE INDEX IF NOT EXISTS parsed_issues_error_idx ON parsed_issues (primary_error);
+
+-- Retrieval index: one row per issue. `embedding` = local sentence-transformers
+-- vector of parsed_issues.clean_text (title + cleaned body); `fts` = full-text
+-- vector over title (A), normalized error strings (B) and clean_text (D).
+-- Vector size is fixed by the column type; changing model dimension needs a migration.
+CREATE TABLE IF NOT EXISTS issue_embeddings (
+    issue_number  integer PRIMARY KEY REFERENCES issues (number) ON DELETE CASCADE,
+    model         text NOT NULL,
+    parse_version integer NOT NULL,
+    embedding     vector(384) NOT NULL,
+    fts           tsvector,
+    truncated     boolean NOT NULL DEFAULT false,  -- text longer than the model's max tokens
+    embedded_at   timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS issue_embeddings_hnsw ON issue_embeddings
+    USING hnsw (embedding vector_cosine_ops);
+CREATE INDEX IF NOT EXISTS issue_embeddings_fts ON issue_embeddings USING gin (fts);

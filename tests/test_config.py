@@ -1,3 +1,5 @@
+import os
+
 import pytest
 from pydantic import ValidationError
 
@@ -8,8 +10,17 @@ KEYS = ("GITHUB_TOKEN", "DATABASE_URL", "TARGET_REPO")
 
 @pytest.fixture(autouse=True)
 def clean_env(monkeypatch):
+    """load_dotenv writes os.environ directly, which monkeypatch cannot undo:
+    snapshot the keys and restore them, so fake values never leak into other tests."""
+    saved = {k: os.environ.get(k) for k in KEYS}
     for k in KEYS:
         monkeypatch.delenv(k, raising=False)
+    yield
+    for k, v in saved.items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
 
 
 def test_loads_from_env_file(tmp_path):
