@@ -1,0 +1,30 @@
+[project]
+name = "firstpass"
+version = "0.1.0"
+description = "Read-only GitHub issue-triage bot: labels, duplicates, missing info and grounded draft replies."
+authors = [
+    { name = "Tanmai Potla", email = "tpotla@asu.edu" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "psycopg[binary]",
+    "pgvector",
+    "httpx",
+    "python-dotenv",
+    "pydantic",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
