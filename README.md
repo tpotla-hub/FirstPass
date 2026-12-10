@@ -23,4 +23,16 @@ uv run pytest
 
 `check_setup.py` prints PASS/FAIL for: `.env` loading, Postgres connection, pgvector extension, and GitHub token (via `GET /rate_limit`).
 
+## Pull the history (read-only)
+
+```bash
+uv run python scripts/fetch_history.py --estimate-only   # API-call estimate, no fetching
+uv run python scripts/fetch_history.py                   # full pull (~2.8k GET calls, resumable)
+uv run python scripts/fetch_history.py --since auto      # incremental: only items updated since last pull
+uv run python scripts/fetch_history.py --load-only       # rebuild the DB from the local cache
+uv run python scripts/data_report.py                     # writes docs/data_report.md
+```
+
+Raw API responses are cached in `data/raw/` (git-ignored; never committed). The fetcher only issues GET requests.
+
 Project status, decisions and roadmap live in [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md).

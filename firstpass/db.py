@@ -1,11 +1,15 @@
-"""Postgres connection helpers. Schema is designed in Prompt 2; for now only the extension."""
+"""Postgres connection helpers and idempotent schema setup."""
 
 from __future__ import annotations
+
+from pathlib import Path
 
 import psycopg
 from pgvector.psycopg import register_vector
 
 from firstpass.config import get_settings
+
+SCHEMA_FILE = Path(__file__).with_name("schema.sql")
 
 
 def connect(database_url: str | None = None, *, vector: bool = True) -> psycopg.Connection:
@@ -18,7 +22,7 @@ def connect(database_url: str | None = None, *, vector: bool = True) -> psycopg.
 
 
 def init_db(database_url: str | None = None) -> None:
-    """Idempotent database setup. Currently: enable pgvector."""
+    """Idempotent setup: enable pgvector and create tables if missing."""
     with connect(database_url, vector=False) as conn:
-        conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
+        conn.execute(SCHEMA_FILE.read_text())
         conn.commit()

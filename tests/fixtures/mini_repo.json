@@ -1,0 +1,259 @@
+{
+  "_note": "Synthetic data for unit tests. Not real issue text.",
+  "issues": [
+    {
+      "number": 10,
+      "author": "alice",
+      "author_association": "NONE",
+      "state_reason": "completed",
+      "closed_at": "2024-01-05T00:00:00Z",
+      "labels": [
+        "bug"
+      ]
+    },
+    {
+      "number": 11,
+      "author": "bob",
+      "author_association": "NONE",
+      "state_reason": "duplicate",
+      "closed_at": "2024-02-02T10:01:00Z",
+      "labels": [
+        "duplicate"
+      ]
+    },
+    {
+      "number": 12,
+      "author": "carol",
+      "author_association": "NONE",
+      "state_reason": "completed",
+      "closed_at": "2024-03-01T00:00:00Z",
+      "labels": []
+    },
+    {
+      "number": 13,
+      "author": "dave",
+      "author_association": "NONE",
+      "state_reason": null,
+      "closed_at": null,
+      "labels": [
+        "duplicate"
+      ]
+    },
+    {
+      "number": 14,
+      "author": "erin",
+      "author_association": "NONE",
+      "state_reason": "completed",
+      "closed_at": "2024-04-01T00:00:00Z",
+      "labels": []
+    },
+    {
+      "number": 15,
+      "author": "frank",
+      "author_association": "NONE",
+      "state_reason": "completed",
+      "closed_at": "2024-05-03T00:00:00Z",
+      "labels": [
+        "duplicate"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "id": 1001,
+      "issue_number": 11,
+      "author": "maint",
+      "author_association": "MEMBER",
+      "body": "Duplicate of #10",
+      "created_at": "2024-02-02T10:00:30Z"
+    },
+    {
+      "id": 1002,
+      "issue_number": 12,
+      "author": "randomuser",
+      "author_association": "NONE",
+      "body": "maybe a duplicate of #10?",
+      "created_at": "2024-02-10T00:00:00Z"
+    },
+    {
+      "id": 1003,
+      "issue_number": 12,
+      "author": "triager",
+      "author_association": "CONTRIBUTOR",
+      "body": "This is not a duplicate of #10.",
+      "created_at": "2024-02-11T00:00:00Z"
+    },
+    {
+      "id": 1004,
+      "issue_number": 14,
+      "author": "erin",
+      "author_association": "NONE",
+      "body": "Sorry, this duplicates #12, closing.",
+      "created_at": "2024-04-01T00:00:00Z"
+    },
+    {
+      "id": 1005,
+      "issue_number": 15,
+      "author": "randomuser",
+      "author_association": "NONE",
+      "body": "#14 looks similar",
+      "created_at": "2024-05-01T12:00:00Z"
+    },
+    {
+      "id": 1006,
+      "issue_number": 15,
+      "author": "maint",
+      "author_association": "MEMBER",
+      "body": "Same problem as #12 and PR #50, see there.",
+      "created_at": "2024-05-03T00:00:00Z"
+    },
+    {
+      "id": 1007,
+      "issue_number": 15,
+      "author": "maint",
+      "author_association": "MEMBER",
+      "body": "Unrelated: #10 is also relevant",
+      "created_at": "2024-06-15T00:00:00Z"
+    }
+  ],
+  "label_events": [
+    {
+      "id": 2001,
+      "issue_number": 11,
+      "label": "duplicate",
+      "action": "labeled",
+      "actor": "maint",
+      "created_at": "2024-02-02T10:00:40Z"
+    },
+    {
+      "id": 2002,
+      "issue_number": 10,
+      "label": "bug",
+      "action": "labeled",
+      "actor": "triager",
+      "created_at": "2024-01-02T00:00:00Z"
+    },
+    {
+      "id": 2003,
+      "issue_number": 15,
+      "label": "duplicate",
+      "action": "labeled",
+      "actor": "maint",
+      "created_at": "2024-05-01T00:00:00Z"
+    }
+  ],
+  "timeline_events": [
+    {
+      "id": "3001",
+      "issue_number": 11,
+      "event": "marked_as_duplicate",
+      "actor": "maint",
+      "created_at": "2024-02-02T10:00:31Z"
+    },
+    {
+      "id": "3002",
+      "issue_number": 11,
+      "event": "closed",
+      "actor": "maint",
+      "created_at": "2024-02-02T10:01:00Z",
+      "state_reason": "duplicate",
+      "commit_id": null
+    },
+    {
+      "id": "3003",
+      "issue_number": 10,
+      "event": "closed",
+      "actor": "maint",
+      "created_at": "2024-01-05T00:00:00Z",
+      "state_reason": "completed",
+      "commit_id": "abc123"
+    },
+    {
+      "id": "3004",
+      "issue_number": 12,
+      "event": "cross-referenced",
+      "actor": "dev",
+      "created_at": "2024-02-20T00:00:00Z",
+      "source_repo": "owner/repo",
+      "source_number": 51,
+      "source_is_pr": true
+    },
+    {
+      "id": "3005",
+      "issue_number": 12,
+      "event": "cross-referenced",
+      "actor": "dev",
+      "created_at": "2024-02-21T00:00:00Z",
+      "source_repo": "other/repo",
+      "source_number": 50,
+      "source_is_pr": true
+    },
+    {
+      "id": "3006",
+      "issue_number": 14,
+      "event": "cross-referenced",
+      "actor": "dev",
+      "created_at": "2024-03-20T00:00:00Z",
+      "source_repo": "owner/repo",
+      "source_number": 53,
+      "source_is_pr": true
+    }
+  ],
+  "prs": [
+    {
+      "number": 50,
+      "title": "Fix crash",
+      "body": "Fixes #10",
+      "merged_at": "2024-01-04T00:00:00Z",
+      "merge_commit_sha": "abc123",
+      "created_at": "2024-01-03T00:00:00Z"
+    },
+    {
+      "number": 51,
+      "title": "Fix for #12",
+      "body": "Also closes #999 and resolves #14",
+      "merged_at": "2024-02-25T00:00:00Z",
+      "merge_commit_sha": "def456",
+      "created_at": "2024-02-19T00:00:00Z"
+    },
+    {
+      "number": 52,
+      "title": "Unmerged attempt",
+      "body": "fixes #13",
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "created_at": "2024-02-19T00:00:00Z"
+    },
+    {
+      "number": 53,
+      "title": "Docs",
+      "body": "see #14",
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "created_at": "2024-03-19T00:00:00Z"
+    }
+  ],
+  "releases": [
+    {
+      "tag": "1.0",
+      "published_at": "2024-01-10T00:00:00Z",
+      "prerelease": false,
+      "draft": false,
+      "body": "Fixed issues:\n\n* **Fixed** #10\n\nOther:\n\n* Mentions #12 but not as a fix"
+    },
+    {
+      "tag": "1.1rc1",
+      "published_at": "2024-02-26T00:00:00Z",
+      "prerelease": true,
+      "draft": false,
+      "body": ""
+    },
+    {
+      "tag": "1.1",
+      "published_at": "2024-03-05T00:00:00Z",
+      "prerelease": false,
+      "draft": false,
+      "body": ""
+    }
+  ]
+}
