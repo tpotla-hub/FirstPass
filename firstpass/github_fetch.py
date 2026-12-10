@@ -5,6 +5,7 @@ response is cached under data/raw/ so re-runs and interrupted runs resume
 without re-downloading.
 
 Cache layout (data/raw/):
+  template_history/{commits,listings,blobs}/   issue templates at every commit that touched them
   <resource>/<run>/page-0001.json    list endpoints; run = "full" or "since-<ts>"
   timeline/<issue>.json              per-issue timeline, refetched when the issue's updated_at changes
   docs/<path>.json                   repo files (contents API)
@@ -318,3 +319,44 @@ class Fetcher:
                 "path": path, "sha": j.get("sha"), "fetched_at": now_iso(), "content": content,
             })
         return wanted
+
+
+    # ---- issue template history --------------------------------------------
+    def fetch_template_history(self, folder: str = ".github/ISSUE_TEMPLATE") -> int:
+        """Every distinct version of every issue template, from git history.
+
+        Lists the commits touching `folder`, reads the folder at each commit and
+        downloads each file blob once (deduplicated by blob sha). Cached in
+        data/raw/template_history/, so a re-run only lists commits.
+        """
+        out_dir = self.raw / "template_history"
+        commits: list[dict] = []
+        for page in paginate_cached(self.c, f"/repos/{self.repo}/commits",
+                                    {"path": folder, "per_page": 100},
+                                    out_dir / "commits" / now_iso()[:10]):
+            commits.extend(page)
+        n_new = 0
+        for cm in commits:
+            sha, date = cm["sha"], cm["commit"]["committer"]["date"]
+            listing_path = out_dir / "listings" / f"{sha}.json"
+            if listing_path.exists():
+                listing = _read_json(listing_path)["data"]
+            else:
+                resp = self.c.get(f"/repos/{self.repo}/contents/{folder}", params={"ref": sha})
+                listing = resp.json() if resp is not None else []
+                listing = listing if isinstance(listing, list) else []
+                _write_json_atomic(listing_path, {"commit": sha, "date": date, "data": listing})
+            for entry in listing:
+                if entry.get("type") != "file":
+                    continue
+                blob_path = out_dir / "blobs" / f"{entry['sha']}.json"
+                if blob_path.exists():
+                    continue
+                resp = self.c.get(f"/repos/{self.repo}/git/blobs/{entry['sha']}")
+                if resp is None:
+                    continue
+                content = base64.b64decode(resp.json().get("content", "")).decode("utf-8", "replace")
+                _write_json_atomic(blob_path, {"sha": entry["sha"], "path": entry["path"],
+                                               "content": content})
+                n_new += 1
+        return n_new

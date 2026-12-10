@@ -1,0 +1,40 @@
+# Label classification for PyMuPDF (review me).
+#
+# TRIAGE    = describes WHAT the issue is. Knowable from the report itself, so it
+#             is a valid prediction target at triage time.
+# LIFECYCLE = describes WHERE the issue is in its life (waiting, fixed, closed
+#             because...). Depends on later events; never used as triage truth.
+#
+# Names are the canonical names after LABEL_ALIASES (firstpass/labels.py).
+# Every label in the repo must appear in exactly one list (enforced by tests and
+# by build_label_truth.py, which fails on unclassified labels).
+
+[triage]
+labels = [
+    "bug",                   # defect in PyMuPDF
+    "upstream bug",          # defect in MuPDF (outside this package)
+    "not a bug",             # user error / cannot reproduce: a judgment about the report itself
+    "enhancement",           # feature request
+    "enhancement-upstream",  # feature that MuPDF must implement
+    "question",              # usage question
+    "documentation issue",   # docs are wrong or missing
+    "building",              # build / install problems (area)
+    "security",              # security report (area)
+    "announcement",          # maintainer announcement, not a user report
+    "invalid",               # "something is wrong here": malformed / not actionable report
+    "junk mail",             # spam / self-promotion
+]
+
+[lifecycle]
+labels = [
+    "example required",        # waiting for a reproducer (missing-info signal, not a type)
+    "Waiting for information", # waiting for reporter
+    "fix developed",           # fix exists, release TBD
+    "Fixed in next release",   # fix merged, ships next release
+    "Has a test",              # a regression test exists
+    "Works in rebased",        # fixed by rebasing on newer MuPDF
+    "resolved",                # fixed / implemented / answered
+    "postpone",                # deferred to a future version
+    "wontfix",                 # no intention to resolve
+    "duplicate",               # closed as duplicate
+]

@@ -121,9 +121,31 @@ def read_cache(raw: Path, repo: str) -> dict:
         docs.append(dict(path=d["path"], content=clean(d["content"]), sha=d.get("sha"),
                          fetched_at=ts(d["fetched_at"])))
 
+    templates = read_template_history(raw)
     return dict(issues=issues, prs=prs, comments=comments, labels=list(labels.values()),
                 releases=releases, label_events=label_events, timeline_events=timeline_events,
-                docs=docs)
+                docs=docs, templates=templates)
+
+
+def read_template_history(raw: Path) -> list[dict]:
+    base = raw / "template_history"
+    if not (base / "listings").exists():
+        return []
+    seen: dict[str, dict] = {}
+    for lp in (base / "listings").glob("*.json"):
+        listing = json.loads(lp.read_text())
+        when = ts(listing["date"])
+        for entry in listing["data"]:
+            bp = base / "blobs" / f"{entry.get('sha')}.json"
+            if entry.get("type") != "file" or not bp.exists():
+                continue
+            row = seen.setdefault(entry["sha"], dict(
+                blob_sha=entry["sha"], name=entry["name"],
+                content=clean(json.loads(bp.read_text())["content"]),
+                first_seen_at=when, last_seen_at=when))
+            row["first_seen_at"] = min(row["first_seen_at"], when)
+            row["last_seen_at"] = max(row["last_seen_at"], when)
+    return list(seen.values())
 
 
 def _insert(cur: psycopg.Cursor, table: str, rows: list[dict], cols: list[str]) -> None:
@@ -151,7 +173,7 @@ def load_and_derive(conn: psycopg.Connection, repo: str, raw: Path = RAW_DIR) ->
     with conn.transaction(), conn.cursor() as cur:
         cur.execute("TRUNCATE issues, pull_requests, comments, labels, issue_labels, label_events, "
                     "timeline_events, duplicate_links, issue_fixes, releases, issue_releases, "
-                    "maintainers, repo_docs")
+                    "maintainers, repo_docs, issue_templates CASCADE")  # CASCADE also empties label_truth, parsed_issues: rebuild them after a load
         _insert(cur, "issues", d["issues"],
                 ["number", "title", "body", "state", "state_reason", "author", "author_association",
                  "created_at", "updated_at", "closed_at", "comment_count"])
@@ -171,6 +193,8 @@ def load_and_derive(conn: psycopg.Connection, repo: str, raw: Path = RAW_DIR) ->
         _insert(cur, "releases", d["releases"],
                 ["tag", "name", "published_at", "body", "prerelease", "draft"])
         _insert(cur, "repo_docs", d["docs"], ["path", "content", "sha", "fetched_at"])
+        _insert(cur, "issue_templates", d["templates"],
+                ["blob_sha", "name", "content", "first_seen_at", "last_seen_at"])
         _insert(cur, "maintainers", [dict(login=k, reason=v) for k, v in maintainers.items()],
                 ["login", "reason"])
         _insert(cur, "duplicate_links", dups,
@@ -184,5 +208,6 @@ def load_and_derive(conn: psycopg.Connection, repo: str, raw: Path = RAW_DIR) ->
             "comments": len(d["comments"]), "labels": len(d["labels"]),
             "label_events": len(d["label_events"]), "timeline_events": len(d["timeline_events"]),
             "releases": len(d["releases"]), "repo_docs": len(d["docs"]),
+            "issue_templates": len(d["templates"]),
             "maintainers": len(maintainers), "duplicate_links": len(dups),
             "issue_fixes": len(fixes), "issue_releases": len(rels)}

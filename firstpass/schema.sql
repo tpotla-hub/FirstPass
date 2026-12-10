@@ -145,3 +145,59 @@ CREATE TABLE IF NOT EXISTS repo_docs (
     sha        text,
     fetched_at timestamptz NOT NULL
 );
+
+-- Every distinct version of each issue template (from git history).
+-- first_seen_at / last_seen_at: commit dates of the first and last commit whose
+-- tree contained this exact blob.
+CREATE TABLE IF NOT EXISTS issue_templates (
+    blob_sha      text PRIMARY KEY,
+    name          text NOT NULL,                   -- file name, e.g. bug_report.md
+    content       text NOT NULL,
+    first_seen_at timestamptz,
+    last_seen_at  timestamptz
+);
+
+-- Ground-truth triage labels: TRIAGE-class labels (after alias mapping) that a
+-- maintainer added and that were still on the issue N days after creation.
+CREATE TABLE IF NOT EXISTS label_truth (
+    issue_number integer NOT NULL REFERENCES issues (number) ON DELETE CASCADE,
+    label        text NOT NULL,
+    labeled_at   timestamptz NOT NULL,
+    actor        text,
+    window_days  integer NOT NULL,
+    PRIMARY KEY (issue_number, label)
+);
+
+-- One row per label in the truth set: example count and whether it is predictable.
+CREATE TABLE IF NOT EXISTS label_truth_summary (
+    label       text PRIMARY KEY,
+    label_class text NOT NULL,
+    examples    integer NOT NULL,
+    predictable boolean NOT NULL
+);
+
+-- Parsed title+body (never comments). Reparse when parse_version changes.
+CREATE TABLE IF NOT EXISTS parsed_issues (
+    issue_number            integer PRIMARY KEY REFERENCES issues (number) ON DELETE CASCADE,
+    parse_version           integer NOT NULL,
+    parsed_at               timestamptz NOT NULL DEFAULT now(),
+    error_lines             jsonb NOT NULL,        -- [{type, raw, normalized}]
+    primary_error           text,                  -- normalized; the error to match on
+    traceback_signature     text,
+    pymupdf_version         text,
+    pymupdf_version_source  text,
+    mupdf_version           text,
+    python_version          text,
+    os                      text,
+    code_block_count        integer NOT NULL,
+    code_blocks             jsonb NOT NULL,
+    has_attachment          boolean NOT NULL,
+    has_pdf                 boolean NOT NULL,
+    has_image               boolean NOT NULL,
+    attachments             jsonb NOT NULL,        -- [{kind, url}]
+    template                text,                  -- matched template name@first-seen date
+    template_sections       jsonb,                 -- {heading: filled|empty|placeholder|missing}
+    required_missing        text[],
+    clean_text              text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS parsed_issues_error_idx ON parsed_issues (primary_error);

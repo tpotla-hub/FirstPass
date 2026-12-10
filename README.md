@@ -33,6 +33,14 @@ uv run python scripts/fetch_history.py --load-only       # rebuild the DB from t
 uv run python scripts/data_report.py                     # writes docs/data_report.md
 ```
 
+Then build the derived tables (a reload empties them, so re-run these after `fetch_history.py`):
+
+```bash
+uv run python scripts/build_label_truth.py   # label_truth + docs/label_truth_report.md
+uv run python scripts/parse_issues.py        # parsed_issues (only issues on an older parse_version)
+uv run python scripts/parse_report.py        # docs/parse_report.md
+```
+
 Raw API responses are cached in `data/raw/` (git-ignored; never committed). The fetcher only issues GET requests.
 
 Project status, decisions and roadmap live in [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md).

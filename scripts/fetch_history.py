@@ -73,8 +73,9 @@ def main() -> int:
         print("[4/6] labels, releases")
         f.fetch_simple("labels", since)
         f.fetch_simple("releases", since)
-        print("[5/6] docs")
+        print("[5/6] docs + issue template history")
         print("  " + ", ".join(f.fetch_docs()))
+        print(f"  template versions downloaded: {f.fetch_template_history()}")
         print(f"[6/6] timelines: {len(stale)}")
         for k, issue in enumerate(stale, 1):
             f.fetch_timeline(issue)
@@ -90,6 +91,8 @@ def main() -> int:
         counts = load_and_derive(conn, s.target_repo)
     for k, v in counts.items():
         print(f"  {k:16s} {v}")
+    print("\nDerived tables were emptied by the reload; now run:\n"
+          "  uv run python scripts/build_label_truth.py && uv run python scripts/parse_issues.py")
     return 0
 
 
