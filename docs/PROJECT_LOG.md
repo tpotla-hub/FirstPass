@@ -84,6 +84,11 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 | 2026-12-11 | Label metrics also reported with `upstream bug` merged into `bug` (truth and predictions; score = max of the two; thresholds re-tuned on the merged view); stored as `merged` in each predictor's results | Owner request: the two are often a post-investigation judgment; shows how much error is only that confusion. |
 | 2026-12-11 | Duplicate recall reported against all known duplicates (43) and against those whose original is in the hybrid top 5 (23) | Separates retrieval misses from rerank misses. |
 | 2026-12-11 | High-confidence (same_root_cause ≥ 0.8) LLM "false alarms" written to `docs/possible_unlabeled_dups.md` for manual review: issue/candidate numbers, dates and the model's one-line reason only | Some may be real duplicates nobody labelled; no raw issue text committed. |
+| 2026-12-11 | Duplicate rerank prompt v2: per-candidate 0–1 probability that "a maintainer would close one pointing to the other" (looser than same root cause), replacing the 3-way verdict | v1 rated 16 of 23 reachable originals only `related`; the categorical output also gave no usable score. |
+| 2026-12-11 | Duplicate thresholds chosen by leave-one-out over all 86 queries (5-fold stratified as a check), maximising F1 on the training folds (ties → higher precision, then higher threshold); report pooled held-out metrics, in-sample curve only for reference | 43 pairs is too few for a separate tuning split; v1 reported the in-sample best. |
+| 2026-12-11 | Blend score = w·LLM probability + (1−w)·(6 − hybrid rank)/5, w ∈ {0.25, 0.5, 0.75} chosen inside each fold | Cheap combination with retrieval rank, as requested. |
+| 2026-12-11 | **Silent-by-default duplicate policy**: suggest duplicates only if held-out precision at the real duplicate rate (2.6%; issues/month from the last 12 months) is ≥ 0.5. Also report a conservative estimate (95% Wilson upper bound on the false-alarm rate) | A wrong "duplicate of #N" costs reporter and maintainer time; most suggestions must be right. Current result: 0.02 → silent. |
+| 2026-12-11 | Review list `docs/possible_unlabeled_dups.md` is cumulative: rows from earlier runs and hand-filled verdicts are kept on regenerate | So a prompt change does not drop pairs awaiting review. |
 | 2026-12-11 | Duplicate rerank eval: the 43 testable duplicates + 43 random non-duplicate issues (no duplicate link, label or state_reason) as negatives; a flag counts only if it points at the known original; precision also re-weighted to the real duplicate base rate; best threshold chosen on the same set (disclosed as optimistic) | Precision needs negatives; the 50/50 mix overstates precision, so the base-rate version is reported too. |
 
 ## Step log
@@ -216,6 +221,21 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Cost: $0.00040 per issue (labels, 2.1 s mean), $0.00051 (dups, 2.7 s).
 - Review list: 5 pairs (3 on random "non-duplicates", 2 alternative originals).
 
+### 2026-12-11 — Duplicate rerank v2: probabilities, cross-validated thresholds, silent policy
+
+**Built**
+- `llm_tasks.py`: duplicate prompt v2 (probability + reason per candidate; purpose `dup_prob`).
+- `backtest.py`: scorers `llm_best` / `blend_best` / `cosine_best`, `cv_dup` (LOO and k-fold, threshold and blend weight fit on training folds), `issues_per_month`, `duplicate_policy` (point + conservative); generic `_dup_metrics`.
+- `run_llm.py` / `run_backtest.py`: new duplicate tables (held-out metrics, 5-fold check, policy table, decision line), cumulative review list.
+- Tests: 114 (CV does not use the held-out query, policy arithmetic, probability validation).
+
+**Run**: dry run projected $0.0437; actual **$0.0394** (86 calls, 0 errors, 25 s). Total LLM spend **$0.7237** of $3.00.
+
+**Results** (held-out, LOO)
+- LLM probability: precision 0.38 (14/37), recall 14/43 (14/23 reachable), 17/43 false alarms; threshold 0.35 on every fold. 5-fold: P 0.32, R 0.33.
+- Blend: 0.27 (11/41), 11/43, 22 false alarms (w 0.75 chosen in most folds). Cosine top-1 ≥ 0.80: 0.25 (14/57), 14/43, 19 false alarms.
+- LLM ranks the original first in 20/23 reachable (v1: 15). Policy: ~6 suggestions/month, ~0.1 right, precision at real rate 0.02 → **silent**.
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.
@@ -227,8 +247,8 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Duplicate eval set: resolve the 16 flagged duplicates with no known original by hand?
 - Commit-based fixes: 318 issues referenced from commits (~320 GET calls).
 - Incremental runs (`--since auto`) not yet exercised on real new data.
-- Duplicate rerank prompt is too strict (16/23 reachable originals rated only `related`). Options: loosen the `same_root_cause` definition, ask for a 0–1 "same issue" probability instead of a 3-way verdict, or combine verdict with similarity. Needs a held-out split, since the 43+43 set is also used to pick the threshold.
+- Duplicates stay silent until false alarms on non-duplicates drop well below 1% (now ~40%). Candidate signals: exact error/traceback match, same reporter re-filing, maintainer cross-links; then re-run the policy check. A larger negative set (e.g. 200) would also tighten the false-alarm estimate (one query = 2.3 points now).
 - Owner review of `docs/possible_unlabeled_dups.md`; confirmed pairs go into the answer key.
 - LLM over-predicts `upstream bug` (285 predicted vs 135 true). Consider per-label thresholds, or presenting `bug`/`upstream bug` as one suggestion.
-- Budget: $0.68 of $5 spent (LLM guard $3.00).
+- Budget: $0.72 of $5 spent (LLM guard $3.00).
 - Is the post-cutoff slice (n=54) big enough to tell LLM vs kNN apart? Report bootstrap intervals for it.

@@ -130,34 +130,65 @@ def write_doc() -> None:
                     f(dup[key][m]["mrr"])] for m in DUP_MODES]), ""]
     if llm_dup:
         d = llm_dup
+        names = {"llm": "LLM duplicate probability", "blend": "Blend: LLM probability + hybrid rank",
+                 "cosine": "Similarity only: top-1 cosine"}
         L += ["## Duplicate rerank (LLM)\n",
-              f"Queries: {d['n_pos']} known duplicates (testable pairs, one query per duplicate) + {d['n_neg']} random "
-              f"issues with no duplicate signal. Candidates: hybrid top-5 at creation time; the LLM labels each "
-              f"`same_root_cause` / `related` / `different`. An issue is flagged when its best `same_root_cause` "
-              f"confidence ≥ threshold; a flag is correct only if it points at the known original. Ceiling: the "
-              f"original is in the top 5 for **{d['ceiling']}/{d['n_pos']}**. Precision here is on a 50/50 set; "
-              f"*precision at base rate* re-weights to the real share of issues with a duplicate signal "
-              f"({d['config']['base_rate']:.1%}). The best threshold is picked on this same small set (no "
-              f"separate tuning data), so it is optimistic.\n"]
+              f"Queries: {d['n_pos']} known duplicates (one per duplicate issue) + {d['n_neg']} random issues with no "
+              f"duplicate signal. Candidates: hybrid top 5 at creation time. The LLM gives each candidate a "
+              f"probability that *a maintainer would close one issue pointing to the other*. A query is flagged "
+              f"with its highest-scoring candidate when that score ≥ threshold; a flag is correct only if it points "
+              f"at the known original. The original is in the top 5 for **{d['ceiling']}/{d['n_pos']}** queries "
+              f"(the ceiling for any reranker); the LLM gives the original the highest probability in "
+              f"{d['llm_ranks_original_first']}/{d['ceiling']} of those. Blend score = w × LLM probability + "
+              f"(1 − w) × (6 − hybrid rank) / 5, w ∈ {{0.25, 0.5, 0.75}}.\n",
+              "**No tuning on the test set:** the threshold (and blend weight) is chosen by maximising F1 on the "
+              "other queries and applied to the held-out one (leave-one-out over all queries; 5-fold stratified "
+              "as a check). The numbers below are the pooled held-out results, not the best in-sample score "
+              "(shown last, for reference only).\n"]
         rows = []
-        for name, b in (("LLM rerank (best threshold)", d["llm"]["best"]),
-                        ("Similarity only: top-1 cosine (best threshold)", d["similarity_baseline"]["best"])):
-            rows.append([name, b["threshold"], f"{f(b['precision'])} ({b['correct']}/{b['flagged']})",
-                         f"{f(b['recall'])} ({b['correct']}/{b['n_pos']})",
-                         f"{f(b['recall_reachable'])} ({b['correct']}/{b['n_reachable']})", f(b["f1"]),
-                         f"{b['false_alarms']}/{b['n_neg']}", b["wrong_candidate"], f(b["precision_at_base_rate"])])
-        L += [table(["Setup", "Threshold", "Precision", "Recall (all known)", "Recall (original in top 5)", "F1",
-                     "False alarms on non-duplicates",
-                     "Flagged wrong candidate", "Precision at base rate"], rows), "",
-              "LLM precision / recall vs threshold:\n",
+        for key, mth in d["methods"].items():
+            m, k5, loo = mth["loo"]["cv"], mth["fold5"]["cv"], mth["loo"]
+            lo, hi = loo["chosen_threshold_range"]
+            par = (" (w: " + ", ".join(f"{p}×{n}" for p, n in sorted(loo["chosen_params"].items())) + ")"
+                   if key == "blend" else "")
+            rows.append([names[key], f"{loo['chosen_threshold_median']} ({lo}–{hi}){par}",
+                         f"**{f(m['precision'])}** ({m['correct']}/{m['flagged']})",
+                         f"{f(m['recall'])} ({m['correct']}/{m['n_pos']})",
+                         f"{f(m['recall_reachable'])} ({m['correct']}/{m['n_reachable']})", f(m["f1"]),
+                         f"{m['false_alarms']}/{m['n_neg']}", m["wrong_candidate"], f(m["precision_at_base_rate"]),
+                         f"{f(k5['precision'])} / {f(k5['recall'])}", f(loo["full_fit"]["in_sample"]["f1"])])
+        L += [table(["Method", "Threshold chosen (LOO median, range)", "Precision (LOO)", "Recall (all known)",
+                     "Recall (original in top 5)", "F1 (LOO)", "False alarms on non-duplicates",
+                     "Flagged wrong candidate", "Precision at base rate", "5-fold P / R", "In-sample best F1"], rows), ""]
+        any_speak = any(m["policy"]["speak"] for m in d["methods"].values())
+        pol0 = next(iter(d["methods"].values()))["policy"]
+        L += ["### Policy check: silent by default\n",
+              f"At the real duplicate rate ({pol0['base_rate']:.1%} of issues carry a duplicate signal) and "
+              f"{pol0['issues_per_month']} new issues per month (last 12 months), using the held-out (LOO) rates: "
+              f"how many duplicate suggestions maintainers would see, and how many would be right. *Conservative* "
+              f"uses the 95% upper bound of the false-alarm rate, which is measured on only {d['n_neg']} "
+              f"non-duplicates. Rule: firstpass suggests duplicates only if point precision at the real rate is "
+              f"≥ {pol0['min_precision']}.\n",
+              table(["Method", "Suggestions / month", "Right / month", "Precision at real rate",
+                     "Conservative: suggestions / month", "Conservative precision", "Decision"],
+                    [[names[k], m["policy"]["point"]["suggestions_per_month"], m["policy"]["point"]["right_per_month"],
+                      f"**{f(m['policy']['point']['precision'])}**",
+                      m["policy"]["conservative"]["suggestions_per_month"], f(m["policy"]["conservative"]["precision"]),
+                      "suggest" if m["policy"]["speak"] else "silent"] for k, m in d["methods"].items()]), "",
+              ("**Decision: firstpass stays silent on duplicates.** No method reaches precision "
+               f"{pol0['min_precision']} at the real duplicate rate, so most suggestions would be wrong. The bot "
+               "keeps computing duplicate candidates in shadow mode (for evaluation and for maintainers who ask) "
+               "but does not post them.\n") if not any_speak else
+              ("**Decision: duplicate suggestions pass the precision bar** for: " +
+               ", ".join(names[k] for k, m in d["methods"].items() if m["policy"]["speak"]) + ".\n"),
+              "In-sample curve for the LLM probability (threshold picked on the same data; optimistic, for "
+              "choosing a deployment threshold only):\n",
               table(["Threshold", "Precision", "Recall (all known)", "Recall (original in top 5)", "False alarms",
                      "Wrong candidate", "Precision at base rate"],
                     [[b["threshold"], f"{f(b['precision'])} ({b['correct']}/{b['flagged']})",
                       f"{f(b['recall'])} ({b['correct']}/{b['n_pos']})",
                       f"{f(b['recall_reachable'])} ({b['correct']}/{b['n_reachable']})", f"{b['false_alarms']}/{b['n_neg']}",
-                      b["wrong_candidate"], f(b["precision_at_base_rate"])] for b in d["llm"]["curve"]]), "",
-              f"Verdicts over all {sum(d['verdict_counts'].values())} candidates: " +
-              ", ".join(f"{k} {v}" for k, v in d["verdict_counts"].items()) + ".\n"]
+                      b["wrong_candidate"], f(b["precision_at_base_rate"])] for b in d["methods"]["llm"]["loo"]["curve"]]), ""]
     costs = [("Labels", v["cost"]) for k, v in llm_lab.items() if k == "loose"] + ([("Duplicate rerank", llm_dup["cost"])] if llm_dup else [])
     if costs:
         L += ["## LLM cost and latency\n",

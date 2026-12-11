@@ -356,51 +356,149 @@ def duplicate_base_rate(conn: psycopg.Connection) -> float:
     return d / n
 
 
-DUP_THRESHOLDS = [round(0.05 * i, 2) for i in range(2, 20)]          # 0.10 .. 0.95
+DUP_THRESHOLDS = [round(0.05 * i, 2) for i in range(1, 20)]          # 0.05 .. 0.95
 SIM_THRESHOLDS = [round(0.70 + 0.025 * i, 3) for i in range(0, 11)]  # 0.70 .. 0.95
+BLEND_WEIGHTS = [0.25, 0.5, 0.75]                                    # weight of the LLM probability
+POLICY_MIN_PRECISION = 0.5
+
+
+def _dup_metrics(rows: list[dict], flags: list, base_rate: float, threshold=None) -> dict:
+    """flags[i] = flagged candidate for rows[i] or None. precision = correct / flagged (on the
+    eval mix); recall = correct / positives; precision_at_base_rate re-weights to the real rate."""
+    pos = [i for i, r in enumerate(rows) if r["positive"]]
+    neg = [i for i, r in enumerate(rows) if not r["positive"]]
+    correct = sum(1 for i in pos if flags[i] is not None and flags[i] == rows[i]["original"])
+    flagged_pos = sum(1 for i in pos if flags[i] is not None)
+    flagged_neg = sum(1 for i in neg if flags[i] is not None)
+    flagged = flagged_pos + flagged_neg
+    prec = correct / flagged if flagged else 0.0
+    rec = correct / len(pos) if pos else 0.0
+    tpr, fpr = rec, (flagged_neg / len(neg) if neg else 0.0)
+    wrong_pos = (flagged_pos - correct) / len(pos) if pos else 0.0
+    den = base_rate * (tpr + wrong_pos) + (1 - base_rate) * fpr
+    reachable = sum(1 for i in pos if rows[i]["original"] in rows[i]["cands"])
+    return dict(threshold=threshold, flagged=flagged, correct=correct, wrong_candidate=flagged_pos - correct,
+                false_alarms=flagged_neg, n_pos=len(pos), n_neg=len(neg), n_reachable=reachable,
+                precision=round(prec, 4), recall=round(rec, 4),
+                recall_reachable=round(correct / reachable, 4) if reachable else 0.0,
+                f1=round(2 * prec * rec / (prec + rec), 4) if prec + rec else 0.0,
+                false_alarm_rate=round(fpr, 4),
+                precision_at_base_rate=round(base_rate * tpr / den, 4) if den else 0.0)
 
 
 def dup_flag_metrics(rows: list[dict], flag, thresholds, base_rate: float) -> list[dict]:
-    """rows: {positive, original, ...}; flag(row, t) -> flagged candidate number or None.
-    precision = correct flags / all flags (on this 50/50 eval set); recall = correct / positives;
-    adjusted precision re-weights positives and negatives to the real duplicate base rate."""
-    pos = [r for r in rows if r["positive"]]
-    neg = [r for r in rows if not r["positive"]]
-    out = []
-    for t in thresholds:
-        flags = [(r, flag(r, t)) for r in rows]
-        correct = sum(1 for r, c in flags if r["positive"] and c == r["original"])
-        flagged_pos = sum(1 for r, c in flags if r["positive"] and c is not None)
-        flagged_neg = sum(1 for r, c in flags if not r["positive"] and c is not None)
-        flagged = flagged_pos + flagged_neg
-        prec = correct / flagged if flagged else 0.0
-        rec = correct / len(pos) if pos else 0.0
-        tpr, fpr = rec, (flagged_neg / len(neg) if neg else 0.0)
-        wrong_pos = (flagged_pos - correct) / len(pos) if pos else 0.0
-        den = base_rate * (tpr + wrong_pos) + (1 - base_rate) * fpr
-        reachable = sum(1 for r in pos if r["original"] in r["cands"])
-        out.append(dict(threshold=t, flagged=flagged, correct=correct, wrong_candidate=flagged_pos - correct,
-                        false_alarms=flagged_neg, n_pos=len(pos), n_neg=len(neg), n_reachable=reachable,
-                        precision=round(prec, 4), recall=round(rec, 4),
-                        recall_reachable=round(correct / reachable, 4) if reachable else 0.0,
-                        f1=round(2 * prec * rec / (prec + rec), 4) if prec + rec else 0.0,
-                        false_alarm_rate=round(fpr, 4),
-                        precision_at_base_rate=round(base_rate * tpr / den, 4) if den else 0.0))
-    return out
+    """flag(row, t) -> flagged candidate number or None; one metrics row per threshold."""
+    return [_dup_metrics(rows, [flag(r, t) for r in rows], base_rate, t) for t in thresholds]
 
 
-def llm_dup_flag(r: dict, t: float):
-    best = max(((c, conf) for c, (v, conf) in r["verdicts"].items() if v == "same_root_cause" and conf >= t),
-               key=lambda x: x[1], default=(None, 0))
-    return best[0]
+# Scorers: (row, param) -> (best candidate, score). A query is flagged when score >= threshold.
+
+def llm_best(r: dict, _=None):
+    return max(r["probs"].items(), key=lambda kv: (kv[1], -r["cands"].index(kv[0])), default=(None, 0.0))
 
 
-def sim_dup_flag(r: dict, t: float):
-    return r["cands"][0] if r["cands"] and (r["top1_sim"] or 0) >= t else None
+def blend_best(r: dict, w: float):
+    """w * LLM probability + (1 - w) * rank score of the hybrid search ((6 - rank) / 5: 1.0 .. 0.2)."""
+    k = 5
+    sc = {c: w * r["probs"].get(c, 0.0) + (1 - w) * (k + 1 - (i + 1)) / k for i, c in enumerate(r["cands"][:k])}
+    return max(sc.items(), key=lambda kv: kv[1], default=(None, 0.0))
 
 
-def best_row(curve: list[dict]) -> dict:
-    return max(curve, key=lambda x: (x["f1"], x["precision"], -x["threshold"]))
+def cosine_best(r: dict, _=None):
+    return (r["cands"][0], r["top1_sim"] or 0.0) if r["cands"] else (None, 0.0)
+
+
+DUP_SCORERS = {
+    "llm": dict(fn=llm_best, params=[None], thresholds=DUP_THRESHOLDS),
+    "blend": dict(fn=blend_best, params=BLEND_WEIGHTS, thresholds=DUP_THRESHOLDS),
+    "cosine": dict(fn=cosine_best, params=[None], thresholds=SIM_THRESHOLDS),
+}
+
+
+def _fit(rows, best, idx, params, thresholds, base_rate):
+    """(param, threshold) maximising F1 on rows[idx]; ties -> higher precision, then higher threshold."""
+    sub = [rows[i] for i in idx]
+    top = None
+    for p in params:
+        for t in thresholds:
+            m = _dup_metrics(sub, [best[p][i][0] if best[p][i][1] >= t else None for i in idx], base_rate, t)
+            key = (m["f1"], m["precision"], t)
+            if top is None or key > top[0]:
+                top = (key, p, t, m)
+    return top[1], top[2], top[3]
+
+
+def dup_folds(rows: list[dict], kind: str, seed: int = SEED) -> list[list[int]]:
+    """LOO, or k-fold stratified by positive/negative."""
+    if kind == "loo":
+        return [[i] for i in range(len(rows))]
+    k = int(kind.removesuffix("fold"))
+    rng = random.Random(seed)
+    folds: list[list[int]] = [[] for _ in range(k)]
+    for want in (True, False):
+        idx = [i for i, r in enumerate(rows) if r["positive"] == want]
+        rng.shuffle(idx)
+        for j, i in enumerate(idx):
+            folds[j % k].append(i)
+    return folds
+
+
+def cv_dup(rows: list[dict], scorer: str, base_rate: float, kind: str = "loo", seed: int = SEED) -> dict:
+    """Cross-validated flagging: the threshold (and blend weight) is chosen on the other folds and
+    applied to the held-out fold; metrics are over the pooled held-out flags."""
+    spec = DUP_SCORERS[scorer]
+    best = {p: [spec["fn"](r, p) for r in rows] for p in spec["params"]}
+    flags: list = [None] * len(rows)
+    chosen = []
+    for fold in dup_folds(rows, kind, seed):
+        held = set(fold)
+        train = [i for i in range(len(rows)) if i not in held]
+        p, t, _ = _fit(rows, best, train, spec["params"], spec["thresholds"], base_rate)
+        chosen.append((p, t))
+        for i in fold:
+            c, sc = best[p][i]
+            flags[i] = c if sc >= t else None
+    ts = sorted(t for _, t in chosen)
+    p_all, t_all, m_all = _fit(rows, best, list(range(len(rows))), spec["params"], spec["thresholds"], base_rate)
+    return dict(kind=kind, cv=_dup_metrics(rows, flags, base_rate),
+                chosen_threshold_median=ts[len(ts) // 2], chosen_threshold_range=[ts[0], ts[-1]],
+                chosen_params=dict(Counter(str(p) for p, _ in chosen)),
+                full_fit=dict(param=p_all, threshold=t_all, in_sample=m_all),
+                curve=[_dup_metrics(rows, [best[p_all][i][0] if best[p_all][i][1] >= t else None
+                                           for i in range(len(rows))], base_rate, t) for t in spec["thresholds"]])
+
+
+def issues_per_month(conn: psycopg.Connection, snapshot: datetime) -> float:
+    n = conn.execute("SELECT count(*) FROM issues WHERE created_at >= %s AND created_at < %s",
+                     (snapshot - timedelta(days=365), snapshot)).fetchone()[0]
+    return n / 12
+
+
+def _wilson_upper(k: int, n: int, z: float = 1.96) -> float:
+    if n == 0:
+        return 1.0
+    p = k / n
+    return min(1.0, (p + z * z / (2 * n) + z * ((p * (1 - p) + z * z / (4 * n)) / n) ** 0.5) / (1 + z * z / n))
+
+
+def duplicate_policy(m: dict, base_rate: float, per_month: float, min_precision: float = POLICY_MIN_PRECISION) -> dict:
+    """Silent-by-default check: expected duplicate suggestions per month and the share that are right,
+    at the real duplicate rate. Point estimate plus a conservative one (95% Wilson upper bound on the
+    false-alarm rate, which is measured on only n_neg issues)."""
+    tpr = m["correct"] / m["n_pos"]
+    wrong = m["wrong_candidate"] / m["n_pos"]
+
+    def at(fpr):
+        sugg = per_month * (base_rate * (tpr + wrong) + (1 - base_rate) * fpr)
+        right = per_month * base_rate * tpr
+        return dict(suggestions_per_month=round(sugg, 2), right_per_month=round(right, 2),
+                    precision=round(right / sugg, 4) if sugg else 0.0, false_alarm_rate=round(fpr, 4))
+    point = at(m["false_alarms"] / m["n_neg"])
+    cons = at(_wilson_upper(m["false_alarms"], m["n_neg"]))
+    return dict(issues_per_month=round(per_month, 1), base_rate=round(base_rate, 4), min_precision=min_precision,
+                point=point, conservative=cons, speak=point["precision"] >= min_precision and point["right_per_month"] > 0)
+
+
 
 
 # --------------------------------------------------------------------------

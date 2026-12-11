@@ -174,57 +174,53 @@ def label_request(conn: psycopg.Connection, number: int, neighbours, predictable
 
 DUP_SYSTEM = """You help triage GitHub issues for PyMuPDF, the Python bindings for the MuPDF PDF/document library.
 A new issue has just been filed. A search engine found up to 5 earlier issues that look similar. For each
-candidate, decide how it relates to the new issue:
+candidate, estimate the probability that it is a DUPLICATE of the new issue.
 
-- "same_root_cause": the new issue reports the same underlying problem or request as the candidate, so a
-  maintainer would close the new one as a duplicate of it (or the candidate's fix/answer would fully resolve the
-  new one). Different wording, different files or a different PyMuPDF version can still be the same root cause.
-- "related": same area or similar symptoms (for example both about text extraction or the same function), but
-  probably a different underlying cause, or only partly overlapping.
-- "different": a different problem; the similarity is superficial (shared words, generic errors, the same
-  template).
+Definition: the candidate is a duplicate if a PyMuPDF maintainer would close the new issue (or the candidate)
+pointing to the other one, e.g. "duplicate of #N", "same as #N", "see #N, fixed there". That is the case when:
+- both report the same problem or ask for the same feature, even with different wording, files or versions; or
+- the candidate's fix, answer or explanation would resolve the new issue, so pointing the reporter to it is
+  enough (for example the same misuse of an API that a maintainer already explained, or the same upstream
+  MuPDF bug).
+It is NOT a duplicate when the issues are only in the same area or share generic symptoms (a crash, "wrong
+text", the same exception type, the same template) but need separate work or a separate answer.
 
-Be strict with "same_root_cause": most new issues are NOT duplicates, and a false duplicate claim wastes the
-reporter's and the maintainer's time. Generic symptoms alone (a crash, "wrong text", a segfault, the same
-exception type) are not enough; look for the same function or operation, the same specific error, the same kind
-of input and the same wrong behaviour. Candidate state and labels are as of the new issue's filing date.
+Candidate state and labels are as of the new issue's filing date. Most new issues have no duplicate among the
+candidates, but use the full 0-1 range: give a high probability when the evidence is specific (same function or
+operation, same specific error message, same kind of input and same wrong behaviour), a middle value when it is
+plausible but unclear, and a low value otherwise. Your probabilities should be calibrated.
 
 For each candidate give:
-- "verdict": one of the three values above;
-- "confidence": your probability (0 to 1) that the verdict is correct;
-- "reason": one sentence naming the deciding evidence.
+- "probability": your probability (0 to 1) that a maintainer would treat the two as duplicates;
+- "reason": one short sentence naming the deciding evidence.
 Return exactly one entry per candidate id, in the order given."""
-
-DUP_VERDICTS = ("same_root_cause", "related", "different")
 
 
 def dup_schema(ids: list[str]) -> dict:
     return {"type": "object", "additionalProperties": False, "required": ["candidates"],
             "properties": {"candidates": {"type": "array", "items": {
                 "type": "object", "additionalProperties": False,
-                "required": ["id", "verdict", "confidence", "reason"],
+                "required": ["id", "probability", "reason"],
                 "properties": {"id": {"type": "string", "enum": ids},
-                               "verdict": {"type": "string", "enum": list(DUP_VERDICTS)},
-                               "confidence": {"type": "number"},
+                               "probability": {"type": "number"},
                                "reason": {"type": "string"}}}}}}
 
 
-class DupVerdict(BaseModel):
+class DupScore(BaseModel):
     id: str
-    verdict: Literal["same_root_cause", "related", "different"]
-    confidence: float = Field(ge=0, le=1)
+    probability: float = Field(ge=0, le=1)
     reason: str
 
 
 class DupOutput(BaseModel):
-    candidates: list[DupVerdict]
+    candidates: list[DupScore]
 
     @model_validator(mode="after")
     def _all_ids(self, info: ValidationInfo):
         ids = (info.context or {}).get("ids")
         got = [c.id for c in self.candidates]
         if ids is not None and sorted(set(got)) != sorted(ids):
-            raise ValueError(f"expected one verdict per candidate {ids}, got {got}")
+            raise ValueError(f"expected one score per candidate {ids}, got {got}")
         return self
 
 
@@ -242,5 +238,5 @@ def dup_request(conn: psycopg.Connection, number: int, candidates) -> Request:
     cands = "\n\n".join(candidate_block(i, c, texts[c.number]) for i, c in enumerate(candidates, 1))
     user = (f"<new_issue>\n{issue_block(texts[number], ISSUE_CHARS_DUPS)}\n</new_issue>\n\n"
             f"<candidates>\n{cands}\n</candidates>\n\n"
-            "For each candidate: same_root_cause, related or different?")
-    return Request("dup_rerank", DUP_SYSTEM, user, dup_schema(ids), max_tokens=3000, context={"ids": ids})
+            "For each candidate: the probability that a maintainer would treat it as a duplicate of the new issue.")
+    return Request("dup_prob", DUP_SYSTEM, user, dup_schema(ids), max_tokens=3000, context={"ids": ids})

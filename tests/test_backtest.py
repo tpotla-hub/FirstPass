@@ -66,3 +66,53 @@ def test_merged_view_folds_upstream_bug_into_bug():
     (r,) = dup_flag_metrics(rows, lambda row, t: row["flag"], [0.5], base_rate=0.1)
     assert (r["correct"], r["n_pos"], r["n_reachable"]) == (1, 2, 1)
     assert r["recall"] == 0.5 and r["recall_reachable"] == 1.0 and r["false_alarms"] == 1
+
+
+def _dup_rows():
+    # 10 duplicates (original = 100+i, ranked first) and 10 non-duplicates.
+    rows = []
+    for i in range(10):
+        rows.append(dict(positive=True, original=100 + i, cands=[100 + i, 200 + i], top1_sim=0.9,
+                         probs={100 + i: 0.9 if i < 8 else 0.2, 200 + i: 0.1}))
+    for i in range(10):
+        rows.append(dict(positive=False, original=None, cands=[300 + i, 400 + i], top1_sim=0.85,
+                         probs={300 + i: 0.6 if i == 0 else 0.05, 400 + i: 0.0}))
+    return rows
+
+
+def test_cv_dup_holds_out_each_query_and_matches_in_sample_when_stable():
+    from firstpass.backtest import blend_best, cv_dup, llm_best
+    rows = _dup_rows()
+    assert llm_best(rows[0]) == (100, 0.9)
+    assert blend_best(rows[0], 0.5)[0] == 100          # rank 1 + high probability
+    r = cv_dup(rows, "llm", base_rate=0.05, kind="loo")
+    m = r["cv"]
+    # F1 prefers a threshold <= 0.2 (10 correct + 1 false alarm, F1 0.95) over (0.6, 0.9] (8 correct, F1 0.89)
+    assert (m["correct"], m["false_alarms"], m["wrong_candidate"]) == (10, 1, 0)
+    assert 0.1 < r["chosen_threshold_median"] <= 0.2
+    k5 = cv_dup(rows, "llm", base_rate=0.05, kind="5fold", seed=1)
+    assert k5["cv"]["n_pos"] == 10 and k5["cv"]["n_neg"] == 10
+
+
+def test_cv_dup_does_not_use_held_out_query():
+    from firstpass.backtest import cv_dup
+    # one duplicate with a unique score: in LOO, its own score cannot set the threshold.
+    rows = [dict(positive=True, original=1, cands=[1], top1_sim=0.9, probs={1: 0.35}),
+            dict(positive=False, original=None, cands=[2], top1_sim=0.9, probs={2: 0.3}),
+            dict(positive=False, original=None, cands=[3], top1_sim=0.9, probs={3: 0.3})]
+    # in-sample: threshold 0.35 flags only the duplicate (perfect); held out it has no positive to learn from
+    r = cv_dup(rows, "llm", base_rate=0.05, kind="loo")
+    assert r["full_fit"]["in_sample"]["f1"] == 1.0
+    assert r["cv"]["correct"] == 0
+
+
+def test_duplicate_policy_silent_when_precision_low():
+    from firstpass.backtest import duplicate_policy
+    m = dict(correct=10, wrong_candidate=0, n_pos=40, false_alarms=4, n_neg=40)
+    pol = duplicate_policy(m, base_rate=0.026, per_month=100)
+    # right = 100*0.026*0.25 = 0.65; suggestions = 0.65 + 100*0.974*0.1 = 10.39
+    assert pol["point"]["right_per_month"] == 0.65 and pol["point"]["suggestions_per_month"] == 10.39
+    assert pol["point"]["precision"] < 0.5 and not pol["speak"]
+    assert pol["conservative"]["precision"] < pol["point"]["precision"]
+    m0 = dict(correct=30, wrong_candidate=0, n_pos=40, false_alarms=0, n_neg=40)
+    assert duplicate_policy(m0, 0.026, 100)["speak"]       # zero observed false alarms -> point precision 1.0

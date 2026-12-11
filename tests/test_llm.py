@@ -142,7 +142,10 @@ def test_output_validation():
     with pytest.raises(ValidationError):
         LabelOutput.model_validate_json('{"labels": [{"label": "enhancement", "confidence": .5, "reason": ""}]}',
                                         context=ctx)
-    ok = '{"candidates": [{"id": "C1", "verdict": "related", "confidence": 0.6, "reason": "r"}]}'
+    ok = '{"candidates": [{"id": "C1", "probability": 0.6, "reason": "r"}]}'
     assert DupOutput.model_validate_json(ok, context={"ids": ["C1"]})
     with pytest.raises(ValidationError):                  # missing a candidate
         DupOutput.model_validate_json(ok, context={"ids": ["C1", "C2"]})
+    with pytest.raises(ValidationError):                  # probability out of range
+        DupOutput.model_validate_json('{"candidates": [{"id": "C1", "probability": 1.2, "reason": "r"}]}',
+                                      context={"ids": ["C1"]})
