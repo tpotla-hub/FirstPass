@@ -98,6 +98,10 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 | 2026-12-11 | **Silent-by-default duplicate policy**: suggest duplicates only if held-out precision at the real duplicate rate (2.6%; issues/month from the last 12 months) is ≥ 0.5. Also report a conservative estimate (95% Wilson upper bound on the false-alarm rate) | A wrong "duplicate of #N" costs reporter and maintainer time; most suggestions must be right. Current result: 0.02 → silent. |
 | 2026-12-11 | Review list `docs/possible_unlabeled_dups.md` is cumulative: rows from earlier runs and hand-filled verdicts are kept on regenerate | So a prompt change does not drop pairs awaiting review. |
 | 2026-12-11 | Duplicate rerank eval: the 43 testable duplicates + 43 random non-duplicate issues (no duplicate link, label or state_reason) as negatives; a flag counts only if it points at the known original; precision also re-weighted to the real duplicate base rate; best threshold chosen on the same set (disclosed as optimistic) | Precision needs negatives; the 50/50 mix overstates precision, so the base-rate version is reported too. |
+- Shadow mode predicts as of `created_at`, not poll time, so live numbers are comparable to the backtest and later comments can't leak in.
+- Shadow labels are only scored on issues where a maintainer set a predictable TRIAGE label (as in the backtest). Issues with no type label count as "unscored", not as false positives. Non-predictable labels (`junk mail`, `wontfix`) are shown but not used as truth.
+- The daily cap counts only `shadow_*` purposes; eval/backfill spend on the same day doesn't block shadow mode. The prefix is not part of the cache key, so cached answers are reused.
+- `shadow_predictions.cost_usd` = billed cost when the prediction was first computed (cache hits are free afterwards).
 
 ## Step log
 
@@ -262,6 +266,25 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Policy on 84 held-out recent issues: comments on 79; label suggestions right 53/78 (0.68).
 - 30 sample replies: 28 composed, 2 silent, 0 failed validation; ~$0.0001 per composed comment.
 
+### 2026-12-11 — Shadow mode and dashboard
+
+**Built**
+- Reply wording: footer is now "<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>"; the issue type is phrased tentatively ("This may be a bug report"). Sample replies regenerated ($0.0020).
+- `firstpass/shadow.py` + `scripts/shadow.py`: poller (every 10 min, or `--once`).
+  - Lists issues with `since=` + `If-None-Match`/`If-Modified-Since` (304 = no rate-limit cost). Refreshes the timeline of updated issues, then parses and embeds.
+  - Predicts each new issue with the full pipeline as of its `created_at`. Stores the plan and draft in `shadow_predictions`; nothing is posted.
+- `shadow_outcomes`: first maintainer reply (+ what it asked for), TRIAGE labels within 7 days, labels added, state/close reason.
+- `shadow_scores`: scored once a maintainer acts, or after 7 days (provisional until day 7, then final). Same rules as results.md: merged `upstream bug`→`bug`; an ask counts if the first maintainer reply asked for it.
+- `firstpass/llm.py`: optional daily cap scoped by purpose prefix. Shadow calls are tagged `shadow_*` and capped at $0.05/UTC day; at the cap, prediction stops for that issue (fail closed, retried next run).
+- `GitHubClient.get` accepts conditional headers and returns 304s.
+- `app/dashboard.py` (Streamlit, light theme): status pills, KPI row, and four tabs: live feed (draft next to maintainer actions with ✓/✗ per suggestion), shadow vs backtest, backtest tables from `results/*.json`, and cost (budget and daily-cap bars, spend by day and purpose).
+- README: how to run shadow mode locally. Screenshots in `docs/img/` (tabs without issue text only; the live-feed screenshot has issue titles and stays in `data/img/`).
+- Tests: 134 (`tests/test_shadow.py`: scoring windows, label truth rules, summary, poller with ETag/304 against a fake GET-only client).
+
+**First run** (backfill 14 days): 11 issues predicted, 9 with a draft, 2 silent. Shadow LLM cost $0.0023 (~$0.0006/issue). 2 GitHub calls per poll; re-polls return 304.
+
+**Running shadow numbers** (10 scored, 4 final; very small): label precision 1/2, ask precision 1/4 (backtest 0.28), comments on 9/10 (backtest 79/84). Only 3/10 issues got a type label from a maintainer within the window.
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.
@@ -281,3 +304,6 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Should version/OS asks come back as a template-completeness nudge (not a maintainer-style ask)? Needs a different success measure than "maintainer asked".
 - Budget: $0.74 of $5 spent (LLM guard $3.00).
 - Is the post-cutoff slice (n=54) big enough to tell LLM vs kNN apart? Report bootstrap intervals for it.
+- Shadow mode: run the poller continuously (launchd/cron or a small VM) so numbers build up; revisit after ~50 scored issues.
+- In shadow, maintainers rarely set a type label (3/10), so label precision accumulates slowly. Should "closed as not planned / wontfix" count as a signal against `bug`/`enhancement`?
+- Dashboard hosting: Streamlit Community Cloud would need a hosted Postgres or a JSON export of the shadow tables (no issue bodies).

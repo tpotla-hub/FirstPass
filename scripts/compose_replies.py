@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 import time
 from datetime import timedelta
@@ -35,27 +34,13 @@ from firstpass.config import PROJECT_ROOT, get_settings  # noqa: E402
 from firstpass.db import connect  # noqa: E402
 from firstpass.llm import LLM  # noqa: E402
 from firstpass.llm_tasks import FOOTER, ComposeOutput, LabelOutput, compose_request, label_request  # noqa: E402
-from firstpass.policy import Plan, build_config, decide  # noqa: E402
+from firstpass.policy import Plan, build_config, decide, label_evidence  # noqa: E402
 from firstpass.retrieve import search  # noqa: E402
 
 RESULTS = PROJECT_ROOT / "results"
 DOC = PROJECT_ROOT / "docs" / "sample_replies.md"
 FULL = PROJECT_ROOT / "data" / "sample_replies_full.md"
 OUT_TOKENS = {"labels": 400, "compose": 450}
-_S = re.compile(r"\bS(\d+)\b")
-
-
-def label_evidence(guesses, neighbours) -> dict[str, list[int]]:
-    """Issue numbers backing each suggested label: neighbours the model cited (S#) that carried
-    the label at the time, then other neighbours with that label, most similar first."""
-    out = {}
-    for g in guesses:
-        cited = [int(x) for x in _S.findall(g.reason)]
-        nums = [neighbours[i - 1].number for i in cited if 0 < i <= len(neighbours)
-                and g.label in neighbours[i - 1].triage_labels]
-        nums += [c.number for c in neighbours if g.label in c.triage_labels and c.number not in nums]
-        out[g.label] = nums[:3]
-    return out
 
 
 def main() -> int:

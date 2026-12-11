@@ -308,7 +308,7 @@ Model `claude-haiku-5-5` (prices in `firstpass/config.py`, from Anthropic's pric
 | Labels | 1610 | $0.6403 | $0.00040 | 2.13s | 2.03s | 3.05s | 3599748 | 2180592 | 21888 | 511595 |
 | Duplicate rerank | 86 | $0.0394 | $0.00046 | 2.27s | 2.19s | 3.03s | 244174 | 71604 | 7344 | 26608 |
 | Sample replies: labels | 30 | $0.0159 | $0.00053 | 2.45s | 2.46s | 3.53s | 87500 | 30096 | 10944 | 10920 |
-| Sample replies: composer | 28 | $0.0025 | $0.00009 | 1.75s | 1.62s | 2.68s | 3539 | 14735 | 6975 | 2252 |
+| Sample replies: composer | 28 | $0.0026 | $0.00009 | 1.42s | 1.34s | 1.8s | 3539 | 13956 | 7754 | 2236 |
 
-Total recorded LLM spend for the project so far: **$0.7386** (hard budget $3.00).
+Total recorded LLM spend for the project so far: **$0.7429** (hard budget $3.00).
 

@@ -4,11 +4,11 @@
     "truth_days": 7,
     "embedding_model": "BAAI/bge-small-en-v1.5",
     "parse_version": 5,
-    "git_commit": "c099f6c",
+    "git_commit": "c5ac1bf",
     "snapshot": "2026-12-10T22:04:30+00:00",
     "rolling_start": "2019-01-01",
     "model_cutoff": "2026-07-01",
-    "generated": "2026-12-11T19:51:54+00:00",
+    "generated": "2026-12-11T20:19:49+00:00",
     "n": 30
   },
   "policy": {
@@ -186,19 +186,19 @@
     },
     "compose": {
       "n": 28,
-      "billed_usd": 0.0025,
-      "usd_per_issue": 8.9e-05,
-      "latency_s_mean": 1.75,
-      "latency_s_p50": 1.62,
-      "latency_s_p90": 2.68,
+      "billed_usd": 0.0026,
+      "usd_per_issue": 9.2e-05,
+      "latency_s_mean": 1.42,
+      "latency_s_p50": 1.34,
+      "latency_s_p90": 1.8,
       "tokens": {
         "input_tokens": 3539,
-        "cache_creation_input_tokens": 6975,
-        "cache_read_input_tokens": 14735,
-        "output_tokens": 2252
+        "cache_creation_input_tokens": 7754,
+        "cache_read_input_tokens": 13956,
+        "output_tokens": 2236
       }
     },
-    "total_recorded_spend_usd": 0.7386
+    "total_recorded_spend_usd": 0.7429
   },
   "replies": [
     {
@@ -225,7 +225,7 @@
       "label_scores": {
         "bug": 0.88
       },
-      "reply": "Thank you for taking the time to report this. This looks like a bug report (similar: #2634, #2088, #645).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for taking the time to report this issue. This may be a bug report (similar: #2634, #2088, #645).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7178326128,
@@ -269,7 +269,7 @@
       "label_scores": {
         "bug": 0.9
       },
-      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #1854, #4462). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue. This may be a bug report (similar: #1854, #4462). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6578056643,
@@ -306,7 +306,7 @@
       "label_scores": {
         "bug": 0.85
       },
-      "reply": "Thank you for taking the time to report this issue. This looks like a bug report (similar: #3001, #2979).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #3001, #2979).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6578039290,
@@ -350,7 +350,7 @@
         "bug": 0.8,
         "not a bug": 0.1
       },
-      "reply": "Thank you for opening this issue. This looks like a bug report. Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue. This may be a bug report. Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6603246147,
@@ -388,7 +388,7 @@
         "upstream bug": 0.65,
         "bug": 0.35
       },
-      "reply": "Thank you for taking the time to report this issue. This looks like a bug report (similar: #291, #4157, #5082).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #291, #4157, #5082).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6627724899,
@@ -430,7 +430,7 @@
         "bug": 0.35,
         "not a bug": 0.15
       },
-      "reply": "Thank you for opening this issue and for the detailed context. This looks like a feature request (similar: #5196, #5207, #3541).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and for the detailed context. This may be a feature request (similar: #5196, #5207, #3541).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6637002361,
@@ -466,7 +466,7 @@
         "upstream bug": 0.75,
         "bug": 0.25
       },
-      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #5228, #5054, #5201).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue. This may be a bug report (similar: #5228, #5054, #5201).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6654670299,
@@ -509,7 +509,7 @@
         "upstream bug": 0.6,
         "bug": 0.3
       },
-      "reply": "Thank you for taking the time to report this issue. This looks like a bug report (similar: #5054, #5155, #5228). Could you please share a sample file, such as the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for taking the time to report this issue. This may be a bug report (similar: #5054, #5155, #5228). Could you please share a sample file, such as the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6654319730,
@@ -550,7 +550,7 @@
         "bug": 0.4,
         "documentation issue": 0.1
       },
-      "reply": "Thank you for taking the time to report this. This looks like a bug report (similar: #5188, #4533, #1824).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #5188, #4533, #1824).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6705790196,
@@ -594,7 +594,7 @@
         "bug": 0.6,
         "enhancement": 0.4
       },
-      "reply": "Thank you for opening this issue and for the detailed report. This looks like a bug report (similar: #4303). Could you please share a sample file, the PDF or document this report is about, so we can look into it?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #4303). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6688874230,
@@ -630,7 +630,7 @@
         "not a bug": 0.2,
         "invalid": 0.1
       },
-      "reply": "Thank you for opening this issue. This looks like a bug report.\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue. This may be a bug report.\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6705440866,
@@ -677,7 +677,7 @@
         "bug": 0.35,
         "not a bug": 0.15
       },
-      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #3559, #5155, #5105). Could you please share the sample file (the PDF or document this report is about)?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue. This may be a bug report (similar: #3559, #5155, #5105). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6826558059,
@@ -721,7 +721,7 @@
         "upstream bug": 0.3,
         "not a bug": 0.15
       },
-      "reply": "Thank you for taking the time to report this issue. This looks like a bug report (similar: #482, #5239, #5240). Could you please share a sample file, the PDF or document this report is about, so we can look into it?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue. This may be a bug report (similar: #482, #5239, #5240). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6824266649,
@@ -761,7 +761,7 @@
         "upstream bug": 0.7,
         "bug": 0.35
       },
-      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #5108, #5254, #5054).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #5108, #5254, #5054).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6824515042,
@@ -800,7 +800,7 @@
         "bug": 0.8,
         "upstream bug": 0.15
       },
-      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #4670, #5228, #5054).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #4670, #5228, #5054).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6865104162,
@@ -840,7 +840,7 @@
         "bug": 0.2,
         "enhancement": 0.15
       },
-      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #5118, #5228, #5254).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and for taking the time to report it. This may be a bug report (similar: #5118, #5228, #5254).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6864468371,
@@ -879,7 +879,7 @@
         "bug": 0.85,
         "not a bug": 0.1
       },
-      "reply": "Thank you for taking the time to report this issue. This looks like a bug report (similar: #5059, #1342, #5033).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue. This may be a bug report (similar: #5059, #1342, #5033).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 6893974685,
@@ -955,7 +955,7 @@
         "documentation issue": 0.35,
         "not a bug": 0.2
       },
-      "reply": "Thank you for taking the time to report this. This looks like a bug report (similar: #4394, #5059).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for taking the time to report this issue. This may be a bug report (similar: #4394, #5059).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7095724820,
@@ -993,7 +993,7 @@
         "bug": 0.25,
         "not a bug": 0.12
       },
-      "reply": "Thank you for reporting this issue. This looks like a bug report (similar: #5155, #1719).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for reporting this issue. This may be a bug report (similar: #5155, #1719).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7095099449,
@@ -1036,7 +1036,7 @@
         "bug": 0.8,
         "upstream bug": 0.2
       },
-      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #2348). Could you please share a sample file (the PDF/document the report is about)?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and taking the time to report it. This may be a bug report (similar: #2348). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7190931865,
@@ -1083,7 +1083,7 @@
         "not a bug": 0.25,
         "upstream bug": 0.15
       },
-      "reply": "Thank you for opening this issue and for the detailed report. This looks like a bug report (similar: #5259). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue. This may be a bug report (similar: #5259). Could you please share the sample file (the PDF/document this report is about)?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7192735926,
@@ -1127,7 +1127,7 @@
         "enhancement": 0.45,
         "documentation issue": 0.15
       },
-      "reply": "Thank you for taking the time to report this issue. This looks like expected behaviour rather than a bug (similar: #4071, #3651, #4765). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and for the detailed report. This may be expected behaviour rather than a bug (similar: #4071, #3651, #4765). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7258340507,
@@ -1210,7 +1210,7 @@
         "bug": 0.2,
         "not a bug": 0.15
       },
-      "reply": "Thank you for opening this issue and for taking the time to report it. This looks like a bug report (similar: #5255, #5218, #5054). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for taking the time to open this issue. This may be a bug report (similar: #5255, #5218, #5054). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7457599012,
@@ -1247,7 +1247,7 @@
         "bug": 0.85,
         "enhancement": 0.2
       },
-      "reply": "Thank you for opening this issue. This looks like a bug report.\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue. This may be a bug report.\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7556621273,
@@ -1285,7 +1285,7 @@
         "not a bug": 0.4,
         "enhancement": 0.1
       },
-      "reply": "Thank you for opening this issue and for sharing the details with us. Could you please share a sample file (the PDF or document this report is about) so we can look into it?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and for sharing your report with us. Could you please share a sample file, such as the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7520614236,
@@ -1328,7 +1328,7 @@
         "bug": 0.8,
         "upstream bug": 0.1
       },
-      "reply": "Thank you for reporting this issue. This looks like a bug report (similar: #5101). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #5101). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7519733057,
@@ -1371,7 +1371,7 @@
         "enhancement": 0.55,
         "not a bug": 0.4
       },
-      "reply": "Thank you for opening this issue. This looks like a feature request (similar: #4150, #4151).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue. This may be a feature request (similar: #4150, #4151).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7584532771,
@@ -1412,7 +1412,7 @@
         "not a bug": 0.2,
         "documentation issue": 0.12
       },
-      "reply": "Thank you for opening this issue. This looks like a feature request.\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply": "Thank you for opening this issue. This may be a feature request.\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7584911739,

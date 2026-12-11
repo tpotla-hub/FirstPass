@@ -68,6 +68,35 @@ uv run python scripts/compose_replies.py            # results/policy.json, docs/
 
 Results so far: [docs/results.md](docs/results.md).
 
+## Shadow mode and dashboard (run locally)
+
+Shadow mode runs the full pipeline on new PyMuPDF issues as they arrive and stores the draft comment. It **never posts**: GitHub is only read (GET), and each draft is later scored against what the maintainers actually did.
+
+```bash
+# 1. Start Postgres (same container as above)
+docker compose -f docker/docker-compose.yml up -d
+
+# 2. Poll once, backfilling issues from the last 14 days
+uv run python scripts/shadow.py --once --backfill-days 14
+
+#    ...or keep polling every 10 minutes (Ctrl-C to stop)
+uv run python scripts/shadow.py
+
+# 3. Open the dashboard at http://localhost:8501
+uv run streamlit run app/dashboard.py
+```
+
+How it works:
+- **Polling:** each run asks GitHub only for issues updated since the last run. It sends `If-None-Match` / `If-Modified-Since`, so a quiet repo costs one request that does not count against the rate limit.
+- **Predictions:** each new issue is predicted as of its creation time (search, labels, policy, composer) and stored in `shadow_predictions`.
+- **Maintainer actions:** first reply, labels, and close reason are refreshed each run into `shadow_outcomes`.
+- **Scoring:** a prediction is scored once a maintainer acts, or after 7 days, using the same rules as `docs/results.md`. Scores are stored in `shadow_scores`.
+- **Daily LLM cap:** shadow LLM calls stop at $0.05 per UTC day (`--daily-cap`). If the cap is reached, the issue is skipped and retried the next day, not guessed.
+
+The dashboard has four tabs: the live feed (draft next to what the maintainers did), running shadow precision vs the backtest, the backtest tables, and LLM cost.
+
+![Shadow vs backtest](docs/img/dashboard_shadow.png)
+
 Raw API responses are cached in `data/raw/` (git-ignored; never committed). The fetcher only issues GET requests.
 
 Project status, decisions and roadmap live in [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md).

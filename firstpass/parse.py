@@ -505,3 +505,26 @@ def parse_issue(title: str, body: str | None, specs: list[TemplateSpec],
         required_missing=sorted(h for h in required if status.get(h) != "filled") if spec else None,
         clean_text=clean_text(title, body, spec, tb_span, errors),
     )
+
+
+# --------------------------------------------------------------------------
+# Storage (shared by scripts/parse_issues.py and shadow mode)
+# --------------------------------------------------------------------------
+
+PARSED_COLS = ["issue_number", "parse_version", "error_lines", "primary_error", "traceback_signature",
+               "pymupdf_version", "pymupdf_version_source", "mupdf_version", "python_version", "os",
+               "code_block_count", "code_blocks", "has_attachment", "has_pdf", "has_image", "attachments",
+               "template", "template_sections", "required_missing", "clean_text"]
+_JSON_COLS = {"error_lines", "code_blocks", "attachments", "template_sections"}
+
+
+def store_parsed(conn, parsed: list[dict]) -> None:
+    """Upsert parse_issue() outputs (each with issue_number) into parsed_issues."""
+    from psycopg.types.json import Jsonb
+    rows = [tuple(Jsonb(o[c]) if c in _JSON_COLS and o[c] is not None else o[c] for c in PARSED_COLS)
+            for o in parsed]
+    updates = ", ".join(f"{c} = EXCLUDED.{c}" for c in PARSED_COLS[1:])
+    with conn.transaction(), conn.cursor() as cur:
+        cur.executemany(
+            f"INSERT INTO parsed_issues ({', '.join(PARSED_COLS)}) VALUES ({', '.join(['%s'] * len(PARSED_COLS))}) "
+            f"ON CONFLICT (issue_number) DO UPDATE SET {updates}, parsed_at = now()", rows)

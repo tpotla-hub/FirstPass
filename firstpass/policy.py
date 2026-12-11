@@ -19,6 +19,7 @@ If nothing passes, firstpass posts nothing.
 
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 
@@ -150,3 +151,19 @@ def decide(cfg: dict, number: int, *, label_scores: dict[str, float], label_evid
     if duplicate_candidates:
         plan.skipped.append("duplicates: never posted (policy)")
     return plan
+
+
+_S = re.compile(r"\bS(\d+)\b")
+
+
+def label_evidence(guesses, neighbours) -> dict[str, list[int]]:
+    """Issue numbers backing each suggested label: neighbours the model cited (S#) that carried
+    the label at the time, then other neighbours with that label, most similar first."""
+    out = {}
+    for g in guesses:
+        cited = [int(x) for x in _S.findall(g.reason)]
+        nums = [neighbours[i - 1].number for i in cited if 0 < i <= len(neighbours)
+                and g.label in neighbours[i - 1].triage_labels]
+        nums += [c.number for c in neighbours if g.label in c.triage_labels and c.number not in nums]
+        out[g.label] = nums[:3]
+    return out

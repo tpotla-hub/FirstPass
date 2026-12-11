@@ -116,12 +116,15 @@ def _usage(resp) -> dict:
 
 class LLM:
     def __init__(self, model: str | None = None, budget_usd: float | None = None, dry_run: bool = False,
-                 cache_dir: Path = CACHE_DIR, database_url: str | None = None):
+                 cache_dir: Path = CACHE_DIR, database_url: str | None = None, daily_cap_usd: float | None = None,
+                 daily_cap_prefix: str = ""):
         m, b = llm_settings()
         self.model = model or m
         if self.model not in LLM_PRICES:
             raise ValueError(f"no prices configured for {self.model!r}")
         self.budget = b if budget_usd is None else budget_usd
+        self.daily_cap = daily_cap_usd     # optional second hard cap: spend since 00:00 UTC ...
+        self.daily_cap_prefix = daily_cap_prefix   # ... on calls whose purpose starts with this
         self.dry_run = dry_run
         self.cache_dir = cache_dir
         self._client: anthropic.Anthropic | None = None
@@ -135,6 +138,12 @@ class LLM:
     def spent(self) -> float:
         return float(self._conn.execute("SELECT coalesce(sum(cost_usd), 0) FROM llm_calls").fetchone()[0])
 
+    def spent_today(self) -> float:
+        return float(self._conn.execute(
+            "SELECT coalesce(sum(cost_usd), 0) FROM llm_calls "
+            "WHERE called_at >= date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC' "
+            "AND purpose LIKE %s", (self.daily_cap_prefix + "%",)).fetchone()[0])
+
     def worst_case(self, req: Request) -> float:
         s, r = req.est_tokens()
         prompt = int((s + r) * 1.5)          # generous margin over the local estimate
@@ -147,6 +156,11 @@ class LLM:
             if spent + self._reserved + amount > self.budget:
                 raise BudgetExceeded(f"refusing call: spent ${spent:.4f} + in flight ${self._reserved:.4f} "
                                      f"+ this call up to ${amount:.4f} > budget ${self.budget:.2f}")
+            if self.daily_cap is not None:
+                today = self.spent_today()
+                if today + self._reserved + amount > self.daily_cap:
+                    raise BudgetExceeded(f"refusing call: spent today ${today:.4f} + in flight ${self._reserved:.4f} "
+                                         f"+ this call up to ${amount:.4f} > daily cap ${self.daily_cap:.2f}")
             self._reserved += amount
 
     def _release(self, amount: float) -> None:

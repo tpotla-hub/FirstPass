@@ -10,17 +10,8 @@ import argparse
 import sys
 import time
 
-from psycopg.types.json import Jsonb
-
 from firstpass.db import connect, init_db
-from firstpass.parse import PARSE_VERSION, build_specs, parse_issue
-
-COLS = ["issue_number", "parse_version", "error_lines", "primary_error", "traceback_signature",
-        "pymupdf_version", "pymupdf_version_source", "mupdf_version", "python_version", "os",
-        "code_block_count", "code_blocks", "has_attachment", "has_pdf", "has_image", "attachments",
-        "template", "template_sections", "required_missing", "clean_text"]
-JSON_COLS = {"error_lines", "code_blocks", "attachments", "template_sections"}
-
+from firstpass.parse import PARSE_VERSION, build_specs, parse_issue, store_parsed
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -41,13 +32,8 @@ def main() -> int:
         for number, title, body, created in issues:
             out = parse_issue(title, body, specs, created)
             out["issue_number"] = number
-            rows.append(tuple(Jsonb(out[c]) if c in JSON_COLS and out[c] is not None else out[c]
-                              for c in COLS))
-        updates = ", ".join(f"{c} = EXCLUDED.{c}" for c in COLS[1:])
-        with conn.transaction(), conn.cursor() as cur:
-            cur.executemany(
-                f"INSERT INTO parsed_issues ({', '.join(COLS)}) VALUES ({', '.join(['%s'] * len(COLS))}) "
-                f"ON CONFLICT (issue_number) DO UPDATE SET {updates}, parsed_at = now()", rows)
+            rows.append(out)
+        store_parsed(conn, rows)
     print(f"parsed {len(rows)} issues (parse_version {PARSE_VERSION}) in {time.time() - t0:.1f}s")
     return 0
 

@@ -103,7 +103,7 @@ def _out(items, greeting="Thanks for the report."):
                                         context=req.context), req
 
 
-GOOD = {"L1": "This looks like a bug report (similar: #101, #102).",
+GOOD = {"L1": "This may be a bug report (similar: #101, #102).",
         "A1": "Could you please share a sample file (the PDF this is about)?",
         "F1": "This may already be fixed in 1.24.10 (see #103 and the release notes: "
               "https://github.com/o/r/releases/tag/1.24.10)."}
@@ -112,16 +112,16 @@ GOOD = {"L1": "This looks like a bug report (similar: #101, #102).",
 def test_composer_accepts_plan_facts_and_assembles():
     out, req = _out(GOOD)
     text = out.text(req.context["order"])
-    assert text.startswith("Thanks for the report. This looks like a bug report")
+    assert text.startswith("Thanks for the report. This may be a bug report")
     assert text.index("#101") < text.index("sample file") < text.index("1.24.10")
 
 
 @pytest.mark.parametrize("item,bad", [
-    ("L1", "This looks like a bug report (similar: #101, #999)."),             # issue not in this item
-    ("L1", "This looks like a bug report; which OS are you on?"),               # question outside an ask
+    ("L1", "This may be a bug report (similar: #101, #999)."),             # issue not in this item
+    ("L1", "This may be a bug report; which OS are you on?"),               # question outside an ask
     ("A1", "Could you please tell us your Python version?"),                    # asks for something else
     ("F1", "This may already be fixed in 1.25.0 (see #103)."),                  # invented version
-    ("L1", "This looks like a bug report, so we applied the bug label."),       # claims an action
+    ("L1", "This may be a bug report, so we applied the bug label."),       # claims an action
     ("A1", "Could you share the PDF? A maintainer will follow up."),            # writes its own follow-up
 ])
 def test_composer_rejects_invented_facts(item, bad):

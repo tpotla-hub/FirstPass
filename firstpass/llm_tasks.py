@@ -253,11 +253,11 @@ firstpass is an automated triage assistant running in shadow mode; a maintainer 
 You get a PLAN: a list of items, each with an id and the only facts you may use for it. Return:
 - "greeting": one short thank-you sentence (no question, no promise);
 - "items": exactly one entry per plan item id, each with one short, polite sentence for that item:
-  - label item: "This looks like <phrase> (similar: #N, #M)." using the item's phrase and its similar issues;
+  - label item: "This may be <phrase> (similar: #N, #M)." using the item's phrase and its similar issues;
     leave out the brackets if the item has none. Do not say a label was or will be applied;
   - ask item: one polite request for exactly the information named in the item (nothing else);
   - fixed item: "This may already be fixed in <release> (see #N and the release notes: <link>)."
-Your text is assembled in order and a fixed footer ("automated first pass; a maintainer will follow up") is
+Your text is assembled in order and a fixed footer ("automated suggestions; please ignore if not helpful") is
 added after it, so do not write a closing line, a sign-off, or anything about maintainers or next steps.
 
 Hard rules: use ONLY the facts in each item. Do not mention any other issue number, version number, link,
@@ -357,7 +357,7 @@ class ComposeOutput(BaseModel):
 LABEL_PHRASES = {"bug": "a bug report", "enhancement": "a feature request", "question": "a usage question",
                  "not a bug": "expected behaviour rather than a bug", "documentation issue": "a documentation issue",
                  "invalid": "not a valid PyMuPDF report"}
-FOOTER = "\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>"
+FOOTER = "\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>"
 
 
 def release_url(repo: str, tag: str) -> str:

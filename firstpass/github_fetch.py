@@ -103,13 +103,14 @@ class GitHubClient:
             else:
                 r.other.pop(bucket, None)
 
-    def get(self, url: str, params: dict | None = None) -> httpx.Response | None:
-        """GET with retries. Returns None on 404. Raises on other final errors."""
+    def get(self, url: str, params: dict | None = None, headers: dict | None = None) -> httpx.Response | None:
+        """GET with retries. Returns None on 404, the response on 200, and on 304 when conditional
+        headers (If-None-Match / If-Modified-Since) were sent. Raises on other final errors."""
         bucket = self._bucket(url)
         for attempt in range(self.max_retries):
             self._wait_for_quota(bucket)
             try:
-                resp = self._http.get(url, params=params)
+                resp = self._http.get(url, params=params, headers=headers)
             except httpx.TransportError as e:
                 delay = min(2**attempt * 2, 120)
                 self.log(f"  network error {type(e).__name__}, retry in {delay}s")
@@ -123,7 +124,7 @@ class GitHubClient:
                     self.rate.remaining, self.rate.reset = rem, rst
                 else:
                     self.rate.other[resp.headers.get("x-ratelimit-resource", bucket)] = (rem, rst)
-            if resp.status_code == 200:
+            if resp.status_code == 200 or (resp.status_code == 304 and headers):
                 return resp
             if resp.status_code == 404:
                 return None

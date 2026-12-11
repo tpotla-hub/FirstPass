@@ -149,3 +149,15 @@ def test_output_validation():
     with pytest.raises(ValidationError):                  # probability out of range
         DupOutput.model_validate_json('{"candidates": [{"id": "C1", "probability": 1.2, "reason": "r"}]}',
                                       context={"ids": ["C1"]})
+
+
+def test_daily_cap_counts_only_today(dburl, tmp_path):
+    llm = make(dburl, tmp_path, [GOOD], budget=3.0, daily_cap_usd=0.05, daily_cap_prefix="shadow_")
+    llm._conn.execute("""INSERT INTO llm_calls (model, purpose, cache_key, cost_usd, called_at, ok)
+                         VALUES ('m', 'shadow_labels', 'k1', 1.00, now() - interval '2 days', true),
+                                ('m', 'labels', 'k2', 0.50, now(), true),
+                                ('m', 'shadow_labels', 'k3', 0.049, now(), true)""")
+    # only today's shadow calls count towards the daily cap
+    assert abs(llm.spent_today() - 0.049) < 1e-9 and llm.spent() > 1.5
+    with pytest.raises(BudgetExceeded, match="daily cap"):
+        llm.call(Request("shadow_labels", "s", "u", SCHEMA, max_tokens=2000), LabelOutput)

@@ -244,3 +244,61 @@ CREATE TABLE IF NOT EXISTS llm_calls (
     error                       text,
     request_id                  text
 );
+
+-- ---------------------------------------------------------------------------
+-- Shadow mode (scripts/shadow.py). No foreign keys to issues: a full history
+-- reload (TRUNCATE ... CASCADE) must never wipe predictions or outcomes.
+-- ---------------------------------------------------------------------------
+
+-- Poller state: ETag / Last-Modified of the issues list, last `since`, etc.
+CREATE TABLE IF NOT EXISTS shadow_state (
+    key        text PRIMARY KEY,
+    value      jsonb NOT NULL,
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- One prediction per issue and pipeline version, made once, at first sight.
+CREATE TABLE IF NOT EXISTS shadow_predictions (
+    id               bigserial PRIMARY KEY,
+    issue_number     integer NOT NULL,
+    pipeline_version text NOT NULL,
+    mode             text NOT NULL,                -- live | backfill
+    predicted_at     timestamptz NOT NULL DEFAULT now(),
+    as_of            timestamptz NOT NULL,          -- data cut-off used (live: prediction time; backfill: creation)
+    issue_created_at timestamptz NOT NULL,
+    title            text,
+    label_scores     jsonb,                         -- {label: probability} from the LLM classifier
+    plan             jsonb,                         -- policy.Plan.as_dict()
+    draft_reply      text,                          -- what would have been posted (never posted)
+    post             boolean NOT NULL DEFAULT false,
+    neighbours       integer[],
+    cost_usd         numeric(12, 6) NOT NULL DEFAULT 0,
+    error            text,
+    UNIQUE (issue_number, pipeline_version)
+);
+
+-- What maintainers actually did, refreshed on every poll that sees the issue updated.
+CREATE TABLE IF NOT EXISTS shadow_outcomes (
+    issue_number         integer PRIMARY KEY,
+    refreshed_at         timestamptz NOT NULL DEFAULT now(),
+    first_action_at      timestamptz,               -- first maintainer comment, label or close
+    first_reply_at       timestamptz,
+    first_reply_id       bigint,
+    asked                text[],                    -- fields asked for in the first maintainer reply
+    triage_labels        text[],                    -- truth rule (loose) at creation + 7 days, so far
+    labels_added         text[],                    -- every label a maintainer added (any time)
+    state                text,
+    state_reason         text,
+    closed_at            timestamptz
+);
+
+-- Score of a prediction against the outcome; provisional until creation + 7 days.
+CREATE TABLE IF NOT EXISTS shadow_scores (
+    prediction_id  bigint PRIMARY KEY REFERENCES shadow_predictions (id) ON DELETE CASCADE,
+    issue_number   integer NOT NULL,
+    scored_at      timestamptz NOT NULL DEFAULT now(),
+    final          boolean NOT NULL,                -- true once creation + 7 days has passed
+    reason         text NOT NULL,                   -- maintainer_acted | seven_days
+    details        jsonb NOT NULL                   -- per-label tp/fp/fn, ask hits, posted
+);
+CREATE INDEX IF NOT EXISTS shadow_predictions_issue ON shadow_predictions (issue_number);
