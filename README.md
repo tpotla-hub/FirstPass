@@ -97,6 +97,10 @@ The dashboard has four tabs: the live feed (draft next to what the maintainers d
 
 ![Shadow vs backtest](docs/img/dashboard_shadow.png)
 
+![Backtest results](docs/img/dashboard_backtest.png)
+
+![LLM cost](docs/img/dashboard_cost.png)
+
 Raw API responses are cached in `data/raw/` (git-ignored; never committed). The fetcher only issues GET requests.
 
 Project status, decisions and roadmap live in [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md).

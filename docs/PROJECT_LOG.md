@@ -278,7 +278,7 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - `firstpass/llm.py`: optional daily cap scoped by purpose prefix. Shadow calls are tagged `shadow_*` and capped at $0.05/UTC day; at the cap, prediction stops for that issue (fail closed, retried next run).
 - `GitHubClient.get` accepts conditional headers and returns 304s.
 - `app/dashboard.py` (Streamlit, light theme): status pills, KPI row, and four tabs: live feed (draft next to maintainer actions with ✓/✗ per suggestion), shadow vs backtest, backtest tables from `results/*.json`, and cost (budget and daily-cap bars, spend by day and purpose).
-- README: how to run shadow mode locally. Screenshots in `docs/img/` (tabs without issue text only; the live-feed screenshot has issue titles and stays in `data/img/`).
+- README: how to run shadow mode locally, with the shadow, backtest and cost screenshots. Screenshots in `docs/img/` (tabs without issue text only; the live-feed screenshot has issue titles and stays in `data/img/`).
 - Tests: 134 (`tests/test_shadow.py`: scoring windows, label truth rules, summary, poller with ETag/304 against a fake GET-only client).
 
 **First run** (backfill 14 days): 11 issues predicted, 9 with a draft, 2 silent. Shadow LLM cost $0.0023 (~$0.0006/issue). 2 GitHub calls per poll; re-polls return 304.
