@@ -278,7 +278,9 @@ def main() -> int:
                 out = dict(config=base_config(d, llm_model=llm.model, sample=args.sample, seed=args.seed,
                                               neighbours="hybrid k=10", output_tokens_estimate=OUT_TOKENS),
                            labels=dict(**label_config(d), predictors={LABEL_NAME: entry}),
-                           cost=dict(**cost, calls=stats))
+                           cost=dict(**cost, calls=stats),
+                           # per-issue label probabilities (numbers only), for tuning policy thresholds
+                           scores={str(n): {l: round(v, 3) for l, v in sc.items()} for n, sc in sorted(scores.items())})
                 (RESULTS / f"llm_labels_{rule}{suffix}.json").write_text(json.dumps(out, indent=2, default=str) + "\n")
                 sl = entry["slices"]
                 print(f"[{rule}] LLM labels macroF1 all {sl['all']['macro']['f1']:.3f} (n={sl['all']['n_issues']}), "

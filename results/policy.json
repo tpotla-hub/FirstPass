@@ -1,0 +1,147 @@
+{
+  "rules": {
+    "label_min_precision": 0.6,
+    "label_min_tp": 10,
+    "missing_min_precision": 0.25,
+    "fixed_min_precision": 0.6
+  },
+  "label_tuning": {
+    "tuned_on": "1524 issues created before 2025-12-10",
+    "held_out": "84 issues created from 2025-12-10",
+    "merged": {
+      "upstream bug": "bug"
+    }
+  },
+  "labels": {
+    "bug": {
+      "threshold": 0.4,
+      "tune": {
+        "tp": 333,
+        "fp": 206,
+        "fn": 129,
+        "precision": 0.6178,
+        "recall": 0.7208
+      },
+      "held_out": {
+        "tp": 38,
+        "fp": 21,
+        "fn": 2,
+        "precision": 0.6441,
+        "recall": 0.95
+      }
+    },
+    "documentation issue": {
+      "threshold": 0.85,
+      "tune": {
+        "tp": 11,
+        "fp": 6,
+        "fn": 30,
+        "precision": 0.6471,
+        "recall": 0.2683
+      },
+      "held_out": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.5
+      }
+    },
+    "enhancement": {
+      "threshold": 0.3,
+      "tune": {
+        "tp": 219,
+        "fp": 138,
+        "fn": 98,
+        "precision": 0.6134,
+        "recall": 0.6909
+      },
+      "held_out": {
+        "tp": 14,
+        "fp": 6,
+        "fn": 4,
+        "precision": 0.7,
+        "recall": 0.7778
+      }
+    },
+    "invalid": {
+      "threshold": null
+    },
+    "not a bug": {
+      "threshold": 0.55,
+      "tune": {
+        "tp": 130,
+        "fp": 79,
+        "fn": 304,
+        "precision": 0.622,
+        "recall": 0.2995
+      },
+      "held_out": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 17,
+        "precision": 0.5,
+        "recall": 0.1053
+      }
+    },
+    "question": {
+      "threshold": 0.55,
+      "tune": {
+        "tp": 181,
+        "fp": 110,
+        "fn": 90,
+        "precision": 0.622,
+        "recall": 0.6679
+      },
+      "held_out": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    }
+  },
+  "missing_fields": {
+    "pymupdf_version": {
+      "enabled": false,
+      "precision": 0.0109,
+      "name": "PyMuPDF version"
+    },
+    "python_version": {
+      "enabled": false,
+      "precision": 0.0012,
+      "name": "Python version"
+    },
+    "os": {
+      "enabled": false,
+      "precision": 0.0026,
+      "name": "operating system"
+    },
+    "reproduction": {
+      "enabled": true,
+      "precision": 0.2814,
+      "name": "sample file (the PDF/document the report is about)"
+    },
+    "error": {
+      "enabled": false,
+      "precision": 0.0033,
+      "name": "full error message / traceback"
+    }
+  },
+  "fixed_in": {
+    "enabled": false,
+    "precision": 0.0308,
+    "fired": 65,
+    "right": 2
+  },
+  "duplicates": {
+    "enabled": false,
+    "reason": "precision at the real duplicate rate below 0.5",
+    "precision_at_real_rate": {
+      "llm": 0.0215,
+      "blend": 0.0132,
+      "cosine": 0.0189
+    }
+  }
+}

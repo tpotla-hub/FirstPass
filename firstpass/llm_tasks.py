@@ -9,6 +9,7 @@ so it cannot look issues up from memory by number.
 
 from __future__ import annotations
 
+import re
 from typing import Literal
 
 import psycopg
@@ -240,3 +241,152 @@ def dup_request(conn: psycopg.Connection, number: int, candidates) -> Request:
             f"<candidates>\n{cands}\n</candidates>\n\n"
             "For each candidate: the probability that a maintainer would treat it as a duplicate of the new issue.")
     return Request("dup_prob", DUP_SYSTEM, user, dup_schema(ids), max_tokens=3000, context={"ids": ids})
+
+
+# --------------------------------------------------------------------------
+# Reply composer
+# --------------------------------------------------------------------------
+
+COMPOSE_SYSTEM = """You write the text of firstpass's single comment on a new GitHub issue in the PyMuPDF repository.
+firstpass is an automated triage assistant running in shadow mode; a maintainer always follows up.
+
+You get a PLAN: a list of items, each with an id and the only facts you may use for it. Return:
+- "greeting": one short thank-you sentence (no question, no promise);
+- "items": exactly one entry per plan item id, each with one short, polite sentence for that item:
+  - label item: "This looks like <phrase> (similar: #N, #M)." using the item's phrase and its similar issues;
+    leave out the brackets if the item has none. Do not say a label was or will be applied;
+  - ask item: one polite request for exactly the information named in the item (nothing else);
+  - fixed item: "This may already be fixed in <release> (see #N and the release notes: <link>)."
+Your text is assembled in order and a fixed footer ("automated first pass; a maintainer will follow up") is
+added after it, so do not write a closing line, a sign-off, or anything about maintainers or next steps.
+
+Hard rules: use ONLY the facts in each item. Do not mention any other issue number, version number, link,
+function, cause, workaround or fix; do not ask for anything that is not an ask item; do not guess what the bug
+is or promise anything; do not mention confidences or thresholds."""
+
+ASK_KEYWORDS = {"pymupdf_version": r"version", "python_version": r"python", "os": r"operating system|\bos\b|platform",
+                "reproduction": r"file|pdf|document", "error": r"error|traceback"}
+_FORBIDDEN = re.compile(r"follow[- ]?up|maintainer|\b(applied|apply|added|assigned|tagged)\b.{0,20}\blabel|"
+                        r"\blabel(ed|led)?\b.{0,20}\b(applied|added|assigned)", re.I)
+
+
+def compose_schema(ids: list[str]) -> dict:
+    return {"type": "object", "additionalProperties": False, "required": ["greeting", "items"],
+            "properties": {"greeting": {"type": "string"},
+                           "items": {"type": "array", "items": {
+                               "type": "object", "additionalProperties": False, "required": ["id", "sentence"],
+                               "properties": {"id": {"type": "string", "enum": ids},
+                                              "sentence": {"type": "string"}}}}}}
+
+
+_REF = re.compile(r"(?<![\w/])#(\d+)\b")
+_VERS = re.compile(r"(?<![\w.])v?(\d+\.\d+(?:\.\d+){0,2})(?![\w.]*\d)")
+_URL_RX = re.compile(r"https?://[^\s)\]>]+")
+
+
+def _fact_problems(text: str, refs: set, versions: set, urls: set) -> list[str]:
+    found_urls = {u.rstrip(".,") for u in _URL_RX.findall(text)}
+    stripped = _URL_RX.sub(" ", text)
+    out = []
+    if bad := {int(x) for x in _REF.findall(stripped)} - refs:
+        out.append(f"issue numbers not in the plan: {sorted(bad)}")
+    if bad := set(_VERS.findall(stripped)) - versions:
+        out.append(f"versions not in the plan: {sorted(bad)}")
+    if bad := found_urls - urls:
+        out.append(f"links not in the plan: {sorted(bad)}")
+    if _FORBIDDEN.search(text):
+        out.append("mentions maintainers/follow-up or claims a label was applied")
+    return out
+
+
+class ComposeItem(BaseModel):
+    id: str
+    sentence: str
+
+
+class ComposeOutput(BaseModel):
+    greeting: str
+    items: list[ComposeItem]
+
+    @model_validator(mode="after")
+    def _only_plan_facts(self, info: ValidationInfo):
+        """Each sentence may use only its own item's facts; questions only in ask items."""
+        ctx = info.context or {}
+        spec = ctx.get("items", {})
+        problems = []
+        if ctx and sorted(i.id for i in self.items) != sorted(spec):
+            problems.append(f"expected items {sorted(spec)}, got {[i.id for i in self.items]}")
+        title = ctx.get("title_facts", {"refs": [], "versions": []})
+        g = self.greeting
+        if "?" in g or len(g.split()) > 20:
+            problems.append("greeting must be one short sentence without a question")
+        problems += [f"greeting: {p}" for p in _fact_problems(g, set(title["refs"]), set(title["versions"]), set())]
+        for it in self.items:
+            sp = spec.get(it.id)
+            if sp is None:
+                continue
+            t = it.sentence
+            ps = _fact_problems(t, set(sp["refs"]) | set(title["refs"]), set(sp["versions"]) | set(title["versions"]),
+                                set(sp["urls"]))
+            if sp["kind"] != "ask" and "?" in t:
+                ps.append("question outside an ask item")
+            if sp["kind"] == "ask":
+                if not re.search(ASK_KEYWORDS[sp["field"]], t, re.I):
+                    ps.append(f"does not ask for {sp['field']}")
+                if t.count("?") > 1:
+                    ps.append("more than one question")
+            if len(t.split()) > 45:
+                ps.append("sentence too long")
+            problems += [f"{it.id}: {p}" for p in ps]
+        if problems:
+            raise ValueError("; ".join(problems))
+        return self
+
+    def text(self, order: list[str]) -> str:
+        by = {i.id: i.sentence.strip() for i in self.items}
+        asks = [by[k] for k in order if k.startswith("A")]
+        parts = [self.greeting.strip()] + [by[k] for k in order if k.startswith("L")]
+        if len(asks) == 1:
+            parts.append(asks[0])
+        elif asks:
+            parts.append("\n" + "\n".join(f"- {a}" for a in asks) + "\n")
+        parts += [by[k] for k in order if k.startswith("F")]
+        return " ".join(p for p in parts if p).replace(" \n", "\n").strip()
+
+
+LABEL_PHRASES = {"bug": "a bug report", "enhancement": "a feature request", "question": "a usage question",
+                 "not a bug": "expected behaviour rather than a bug", "documentation issue": "a documentation issue",
+                 "invalid": "not a valid PyMuPDF report"}
+FOOTER = "\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>"
+
+
+def release_url(repo: str, tag: str) -> str:
+    return f"https://github.com/{repo}/releases/tag/{tag}"
+
+
+def compose_request(plan, title: str, repo: str, release_tags: dict[str, str] | None = None) -> Request:
+    """`plan` is a policy.Plan; release_tags maps a release version to its exact GitHub tag.
+    Items: L1.. labels, A1.. asks, F1 fixed-in; the comment is assembled in that order (ComposeOutput.text)."""
+    lines, items = [], {}
+    for i, l in enumerate(plan.labels, 1):
+        sim = ", ".join(f"#{n}" for n in l["similar"])
+        phrase = LABEL_PHRASES.get(l["label"], f"a `{l['label']}` report")
+        items[f"L{i}"] = dict(kind="label", refs=list(l["similar"]), versions=[], urls=[])
+        lines.append(f'[L{i}] label item: phrase "{phrase}"; ' +
+                     (f"similar earlier issues: {sim}" if sim else "no similar issues"))
+    for i, m in enumerate(plan.missing, 1):
+        items[f"A{i}"] = dict(kind="ask", field=m["field"], refs=[], versions=[], urls=[])
+        lines.append(f"[A{i}] ask item: ask the reporter for: {m['name']}")
+    if plan.fixed_in:
+        f = plan.fixed_in
+        tag = (release_tags or {}).get(f["release"], f["release"])
+        url = release_url(repo, tag)
+        vers = sorted({f["release"], tag} | ({f["reporter_version"]} if f["reporter_version"] else set()))
+        items["F1"] = dict(kind="fixed", refs=[f["source_issue"]], versions=vers, urls=[url])
+        lines.append(f"[F1] fixed item: release {f['release']}; the similar issue #{f['source_issue']} was fixed in "
+                     f"it; the reporter uses {f['reporter_version']}; release notes: {url}")
+    title_facts = dict(refs=sorted(int(x) for x in _REF.findall(title)), versions=sorted(set(_VERS.findall(title))))
+    user = (f"<issue_title>{title}</issue_title>\n\n<plan>\n" + "\n".join(lines) + "\n</plan>\n\n"
+            "Write the greeting and one sentence per item.")
+    return Request("compose", COMPOSE_SYSTEM, user, compose_schema(list(items)), max_tokens=1500,
+                   context=dict(items=items, title_facts=title_facts, order=list(items)))

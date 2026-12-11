@@ -56,6 +56,16 @@ uv run python scripts/run_llm.py              # full eval -> results/llm_*.json,
 
 Re-running reads the cache and costs nothing.
 
+### Analyzers, policy and replies
+
+```bash
+uv run python scripts/run_analyzers.py              # missing-info + fixed-in backtest ($0) -> results/analyzers.json
+uv run python scripts/compose_replies.py --dry-run  # policy + composer cost projection
+uv run python scripts/compose_replies.py            # results/policy.json, docs/sample_replies.md
+```
+
+`firstpass/policy.py` decides what goes into the single comment (only components that passed their backtest; nothing if none pass). The composer writes one sentence per planned item and each sentence is checked against the plan's facts.
+
 Results so far: [docs/results.md](docs/results.md).
 
 Raw API responses are cached in `data/raw/` (git-ignored; never committed). The fetcher only issues GET requests.

@@ -84,6 +84,14 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 | 2026-12-11 | Label metrics also reported with `upstream bug` merged into `bug` (truth and predictions; score = max of the two; thresholds re-tuned on the merged view); stored as `merged` in each predictor's results | Owner request: the two are often a post-investigation judgment; shows how much error is only that confusion. |
 | 2026-12-11 | Duplicate recall reported against all known duplicates (43) and against those whose original is in the hybrid top 5 (23) | Separates retrieval misses from rerank misses. |
 | 2026-12-11 | High-confidence (same_root_cause ≥ 0.8) LLM "false alarms" written to `docs/possible_unlabeled_dups.md` for manual review: issue/candidate numbers, dates and the model's one-line reason only | Some may be real duplicates nobody labelled; no raw issue text committed. |
+| 2026-12-11 | Missing-info truth = maintainer's first comment asks for the field (prose only: code blocks, inline code, quotes and email-quoted threads stripped) or a maintainer adds `example required` within 7 days; population = issues 2019+ with a maintainer comment within 30 days, feature-request template excluded | As specified; stripping code avoids counting maintainer sample code (`print(fitz.__doc__)`) as an ask. |
+| 2026-12-11 | Sample-file rule = no PDF attached AND the text refers to a specific file ("this PDF", "my document") | Best of five rules tried (precision 0.28 vs 0.17–0.20); maintainers ask for the file, not for code. |
+| 2026-12-11 | Fixed-in truth = a maintainer comment (30 days) naming a release *published before the issue* ("fixed in", "does not occur with", "upgrade to", release link), or a generic "upgrade to the latest"; sentences about next/future releases skipped | "Fixed in 1.24.10" usually announces the fix for this issue, which is not what the suggestion predicts. |
+| 2026-12-11 | Fixed-in rule = most similar of the hybrid top 5 (as of creation) whose fix release is newer than the reporter's version; variant without a known version also reported | Leak-free via `facts_as_of` (only releases published before the issue). |
+| 2026-12-11 | **Policy** (`firstpass/policy.py`): labels need precision ≥ 0.6 and ≥ 10 correct at their threshold, tuned on issues before snapshot − 365 d and checked on the last year; `upstream bug` folded into `bug`; at most one issue-type label; missing-info fields need precision ≥ 0.25 and a bug-like report; fixed-in needs ≥ 0.6; duplicates never; nothing passes → no comment | Unmerged labels gave held-out precision 0.47 (`bug` drift: 0.29); merged 0.66, one-type 0.68. The 0.25 bar for asks is my choice (the request said "include missing-info asks"): field asks with precision ≈ 0 would put five requests on almost every issue. |
+| 2026-12-11 | Per-issue LLM label scores stored in `results/llm_labels_*.json` (`scores`: numbers only) | Needed to tune policy thresholds on a time split. |
+| 2026-12-11 | **Composer**: the model returns a greeting + one sentence per plan item (L/A/F ids); each sentence validated against its own item's issue numbers, versions and links; questions only in ask items and each ask must name its field; no maintainer/follow-up talk or "label applied" claims; code assembles and adds a fixed footer; invalid twice → post nothing | The free-text version passed a whole-comment fact check but invented asks and claimed actions. |
+| 2026-12-11 | `docs/sample_replies.md` shows the maintainer's reply as a link plus derived facts (asked fields, labels added, outcome); the quoted text goes to `data/sample_replies_full.md` (git-ignored) | Standing rule: no raw issue text in git. |
 | 2026-12-11 | Duplicate rerank prompt v2: per-candidate 0–1 probability that "a maintainer would close one pointing to the other" (looser than same root cause), replacing the 3-way verdict | v1 rated 16 of 23 reachable originals only `related`; the categorical output also gave no usable score. |
 | 2026-12-11 | Duplicate thresholds chosen by leave-one-out over all 86 queries (5-fold stratified as a check), maximising F1 on the training folds (ties → higher precision, then higher threshold); report pooled held-out metrics, in-sample curve only for reference | 43 pairs is too few for a separate tuning split; v1 reported the in-sample best. |
 | 2026-12-11 | Blend score = w·LLM probability + (1−w)·(6 − hybrid rank)/5, w ∈ {0.25, 0.5, 0.75} chosen inside each fold | Cheap combination with retrieval rank, as requested. |
@@ -236,6 +244,24 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Blend: 0.27 (11/41), 11/43, 22 false alarms (w 0.75 chosen in most folds). Cosine top-1 ≥ 0.80: 0.25 (14/57), 14/43, 19 false alarms.
 - LLM ranks the original first in 20/23 reachable (v1: 15). Policy: ~6 suggestions/month, ~0.1 right, precision at real rate 0.02 → **silent**.
 
+### 2026-12-11 — Missing-info and fixed-in analyzers, policy layer, reply composer
+
+**Built**
+- `firstpass/analyzers.py`: `predict_missing`, `needs_file`, `asked_fields` (truth), `fixed_truth`, `suggest_fixed`, `vkey`; `scripts/run_analyzers.py` → `results/analyzers.json` ($0).
+- `firstpass/policy.py`: `build_config` (per-label thresholds on a time split, merged bug labels, component switches from backtest precision), `decide` → `Plan`.
+- `firstpass/llm_tasks.py`: per-item composer prompt, `ComposeOutput` validation and assembly, `FOOTER`.
+- `scripts/compose_replies.py`: policy config (`results/policy.json`), held-out policy simulation, 30 recent issues → `results/replies.json`, `docs/sample_replies.md`, `data/sample_replies_full.md`.
+- `run_backtest.write_doc`: missing-info, fixed-in, policy and composer sections; cost rows for the replies.
+- Tests: 129 (`tests/test_analyzers.py`: truth patterns, release-before-issue rule, policy merging and silence, composer rejects invented issues/versions/asks/actions).
+
+**Runs**: analyzers $0 (~4 min). Composer dry run $0.0142 projected; three composer passes while fixing the prompt (free text → footer fix → per-item); total LLM spend now **$0.7386**.
+
+**Results**
+- Missing info (n=2,030 bug reports): sample file P 0.28 R 0.45 (352 asks); version/Python/OS/error P ≤ 0.01 (2–14 asks each).
+- Fixed-in (n=2,128; 35 truth): P 0.03 (2/65) with reporter version; 0.01 (7/511) without. Off.
+- Policy on 84 held-out recent issues: comments on 79; label suggestions right 53/78 (0.68).
+- 30 sample replies: 28 composed, 2 silent, 0 failed validation; ~$0.0001 per composed comment.
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.
@@ -250,5 +276,8 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Duplicates stay silent until false alarms on non-duplicates drop well below 1% (now ~40%). Candidate signals: exact error/traceback match, same reporter re-filing, maintainer cross-links; then re-run the policy check. A larger negative set (e.g. 200) would also tighten the false-alarm estimate (one query = 2.3 points now).
 - Owner review of `docs/possible_unlabeled_dups.md`; confirmed pairs go into the answer key.
 - LLM over-predicts `upstream bug` (285 predicted vs 135 true). Consider per-label thresholds, or presenting `bug`/`upstream bug` as one suggestion.
-- Budget: $0.72 of $5 spent (LLM guard $3.00).
+- `bug` is suggested on most reports, including ones maintainers close as `not a bug` / `wontfix`. Test whether the LLM can be calibrated for `not a bug` (held-out recall 2/19), or show the issue type only when confident.
+- Sample-file ask fires on 565/2,030 reports with precision 0.28; maintainers may find it noisy. Consider asking only when the report also has no code, or measuring whether reporters' answers speed up triage.
+- Should version/OS asks come back as a template-completeness nudge (not a maintainer-style ask)? Needs a different success measure than "maintainer asked".
+- Budget: $0.74 of $5 spent (LLM guard $3.00).
 - Is the post-cutoff slice (n=54) big enough to tell LLM vs kNN apart? Report bootstrap intervals for it.

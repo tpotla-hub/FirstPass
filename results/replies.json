@@ -1,0 +1,1429 @@
+{
+  "config": {
+    "rule": "loose",
+    "truth_days": 7,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "parse_version": 5,
+    "git_commit": "c099f6c",
+    "snapshot": "2026-12-10T22:04:30+00:00",
+    "rolling_start": "2019-01-01",
+    "model_cutoff": "2026-07-01",
+    "generated": "2026-12-11T19:51:54+00:00",
+    "n": 30
+  },
+  "policy": {
+    "rules": {
+      "label_min_precision": 0.6,
+      "label_min_tp": 10,
+      "missing_min_precision": 0.25,
+      "fixed_min_precision": 0.6
+    },
+    "label_tuning": {
+      "tuned_on": "1524 issues created before 2025-12-10",
+      "held_out": "84 issues created from 2025-12-10",
+      "merged": {
+        "upstream bug": "bug"
+      }
+    },
+    "labels": {
+      "bug": {
+        "threshold": 0.4,
+        "tune": {
+          "tp": 333,
+          "fp": 206,
+          "fn": 129,
+          "precision": 0.6178,
+          "recall": 0.7208
+        },
+        "held_out": {
+          "tp": 38,
+          "fp": 21,
+          "fn": 2,
+          "precision": 0.6441,
+          "recall": 0.95
+        }
+      },
+      "documentation issue": {
+        "threshold": 0.85,
+        "tune": {
+          "tp": 11,
+          "fp": 6,
+          "fn": 30,
+          "precision": 0.6471,
+          "recall": 0.2683
+        },
+        "held_out": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5
+        }
+      },
+      "enhancement": {
+        "threshold": 0.3,
+        "tune": {
+          "tp": 219,
+          "fp": 138,
+          "fn": 98,
+          "precision": 0.6134,
+          "recall": 0.6909
+        },
+        "held_out": {
+          "tp": 14,
+          "fp": 6,
+          "fn": 4,
+          "precision": 0.7,
+          "recall": 0.7778
+        }
+      },
+      "invalid": {
+        "threshold": null
+      },
+      "not a bug": {
+        "threshold": 0.55,
+        "tune": {
+          "tp": 130,
+          "fp": 79,
+          "fn": 304,
+          "precision": 0.622,
+          "recall": 0.2995
+        },
+        "held_out": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 17,
+          "precision": 0.5,
+          "recall": 0.1053
+        }
+      },
+      "question": {
+        "threshold": 0.55,
+        "tune": {
+          "tp": 181,
+          "fp": 110,
+          "fn": 90,
+          "precision": 0.622,
+          "recall": 0.6679
+        },
+        "held_out": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    "missing_fields": {
+      "pymupdf_version": {
+        "enabled": false,
+        "precision": 0.0109,
+        "name": "PyMuPDF version"
+      },
+      "python_version": {
+        "enabled": false,
+        "precision": 0.0012,
+        "name": "Python version"
+      },
+      "os": {
+        "enabled": false,
+        "precision": 0.0026,
+        "name": "operating system"
+      },
+      "reproduction": {
+        "enabled": true,
+        "precision": 0.2814,
+        "name": "sample file (the PDF/document the report is about)"
+      },
+      "error": {
+        "enabled": false,
+        "precision": 0.0033,
+        "name": "full error message / traceback"
+      }
+    },
+    "fixed_in": {
+      "enabled": false,
+      "precision": 0.0308,
+      "fired": 65,
+      "right": 2
+    },
+    "duplicates": {
+      "enabled": false,
+      "reason": "precision at the real duplicate rate below 0.5",
+      "precision_at_real_rate": {
+        "llm": 0.0215,
+        "blend": 0.0132,
+        "cosine": 0.0189
+      }
+    }
+  },
+  "held_out_policy": {
+    "n": 84,
+    "posted": 79,
+    "with_labels": 78,
+    "with_missing": 16,
+    "with_fixed": 0,
+    "labels_suggested": 78,
+    "labels_right": 53,
+    "label_precision": 0.6795,
+    "truth_labels": 84
+  },
+  "cost": {
+    "labels": {
+      "n": 30,
+      "billed_usd": 0.0159,
+      "usd_per_issue": 0.000529,
+      "latency_s_mean": 2.45,
+      "latency_s_p50": 2.46,
+      "latency_s_p90": 3.53,
+      "tokens": {
+        "input_tokens": 87500,
+        "cache_creation_input_tokens": 10944,
+        "cache_read_input_tokens": 30096,
+        "output_tokens": 10920
+      }
+    },
+    "compose": {
+      "n": 28,
+      "billed_usd": 0.0025,
+      "usd_per_issue": 8.9e-05,
+      "latency_s_mean": 1.75,
+      "latency_s_p50": 1.62,
+      "latency_s_p90": 2.68,
+      "tokens": {
+        "input_tokens": 3539,
+        "cache_creation_input_tokens": 6975,
+        "cache_read_input_tokens": 14735,
+        "output_tokens": 2252
+      }
+    },
+    "total_recorded_spend_usd": 0.7386
+  },
+  "replies": [
+    {
+      "number": 5239,
+      "created": "2026-11-02",
+      "plan": {
+        "number": 5239,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.88,
+            "similar": [
+              2634,
+              2088,
+              645
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.88
+      },
+      "reply": "Thank you for taking the time to report this. This looks like a bug report (similar: #2634, #2088, #645).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7178326128,
+        "first_reply_at": "2026-11-26",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "Fixed in next release",
+          "Has a test",
+          "bug",
+          "fix developed"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5240,
+      "created": "2026-11-02",
+      "plan": {
+        "number": 5240,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.9,
+            "similar": [
+              1854,
+              4462
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.9
+      },
+      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #1854, #4462). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6578056643,
+        "first_reply_at": "2026-11-02",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "Fixed in next release",
+          "bug"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5241,
+      "created": "2026-11-02",
+      "plan": {
+        "number": 5241,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.85,
+            "similar": [
+              3001,
+              2979
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.85
+      },
+      "reply": "Thank you for taking the time to report this issue. This looks like a bug report (similar: #3001, #2979).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6578039290,
+        "first_reply_at": "2026-11-02",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "Fixed in next release",
+          "Has a test",
+          "bug",
+          "fix developed"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5245,
+      "created": "2026-11-03",
+      "plan": {
+        "number": 5245,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.8,
+            "similar": []
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [
+          "missing error: not asked (backtest precision 0.00)"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.8,
+        "not a bug": 0.1
+      },
+      "reply": "Thank you for opening this issue. This looks like a bug report. Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6603246147,
+        "first_reply_at": "2026-11-03",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "not a bug"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5246,
+      "created": "2026-11-03",
+      "plan": {
+        "number": 5246,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.65,
+            "similar": [
+              291,
+              4157,
+              5082
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "upstream bug": 0.65,
+        "bug": 0.35
+      },
+      "reply": "Thank you for taking the time to report this issue. This looks like a bug report (similar: #291, #4157, #5082).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6627724899,
+        "first_reply_at": "2026-11-04",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "upstream bug"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5253,
+      "created": "2026-11-04",
+      "plan": {
+        "number": 5253,
+        "labels": [
+          {
+            "label": "enhancement",
+            "confidence": 0.6,
+            "similar": [
+              5196,
+              5207,
+              3541
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [
+          "label bug (0.35): below threshold 0.4",
+          "missing error: not asked (backtest precision 0.00)"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "enhancement": 0.6,
+        "bug": 0.35,
+        "not a bug": 0.15
+      },
+      "reply": "Thank you for opening this issue and for the detailed context. This looks like a feature request (similar: #5196, #5207, #3541).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6637002361,
+        "first_reply_at": "2026-11-04",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5254,
+      "created": "2026-11-04",
+      "plan": {
+        "number": 5254,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.75,
+            "similar": [
+              5228,
+              5054,
+              5201
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "upstream bug": 0.75,
+        "bug": 0.25
+      },
+      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #5228, #5054, #5201).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6654670299,
+        "first_reply_at": "2026-11-05",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "upstream bug"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5255,
+      "created": "2026-11-04",
+      "plan": {
+        "number": 5255,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.6,
+            "similar": [
+              5054,
+              5155,
+              5228
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "upstream bug": 0.6,
+        "bug": 0.3
+      },
+      "reply": "Thank you for taking the time to report this issue. This looks like a bug report (similar: #5054, #5155, #5228). Could you please share a sample file, such as the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6654319730,
+        "first_reply_at": "2026-11-05",
+        "asked": [
+          "reproduction"
+        ],
+        "said_fixed": null,
+        "labels_added": [
+          "upstream bug"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5259,
+      "created": "2026-11-06",
+      "plan": {
+        "number": 5259,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.6,
+            "similar": [
+              5188,
+              4533,
+              1824
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "upstream bug": 0.6,
+        "bug": 0.4,
+        "documentation issue": 0.1
+      },
+      "reply": "Thank you for taking the time to report this. This looks like a bug report (similar: #5188, #4533, #1824).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6705790196,
+        "first_reply_at": "2026-11-07",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "upstream bug"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5260,
+      "created": "2026-11-06",
+      "plan": {
+        "number": 5260,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.6,
+            "similar": [
+              4303
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [
+          "label enhancement (0.40): a higher-scoring issue type is already suggested",
+          "missing error: not asked (backtest precision 0.00)"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.6,
+        "enhancement": 0.4
+      },
+      "reply": "Thank you for opening this issue and for the detailed report. This looks like a bug report (similar: #4303). Could you please share a sample file, the PDF or document this report is about, so we can look into it?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6688874230,
+        "first_reply_at": "2026-11-06",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "not a bug",
+          "wontfix"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5263,
+      "created": "2026-11-06",
+      "plan": {
+        "number": 5263,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.6,
+            "similar": []
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.6,
+        "not a bug": 0.2,
+        "invalid": 0.1
+      },
+      "reply": "Thank you for opening this issue. This looks like a bug report.\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6705440866,
+        "first_reply_at": "2026-11-07",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "not a bug",
+          "wontfix"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5269,
+      "created": "2026-11-12",
+      "plan": {
+        "number": 5269,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.6,
+            "similar": [
+              3559,
+              5155,
+              5105
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [
+          "missing error: not asked (backtest precision 0.00)"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "upstream bug": 0.6,
+        "bug": 0.35,
+        "not a bug": 0.15
+      },
+      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #3559, #5155, #5105). Could you please share the sample file (the PDF or document this report is about)?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6826558059,
+        "first_reply_at": "2026-11-12",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "upstream bug"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5270,
+      "created": "2026-11-12",
+      "plan": {
+        "number": 5270,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.6,
+            "similar": [
+              482,
+              5239,
+              5240
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.6,
+        "upstream bug": 0.3,
+        "not a bug": 0.15
+      },
+      "reply": "Thank you for taking the time to report this issue. This looks like a bug report (similar: #482, #5239, #5240). Could you please share a sample file, the PDF or document this report is about, so we can look into it?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6824266649,
+        "first_reply_at": "2026-11-12",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "Fixed in next release",
+          "bug",
+          "postpone"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5271,
+      "created": "2026-11-12",
+      "plan": {
+        "number": 5271,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.7,
+            "similar": [
+              5108,
+              5254,
+              5054
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "upstream bug": 0.7,
+        "bug": 0.35
+      },
+      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #5108, #5254, #5054).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6824515042,
+        "first_reply_at": "2026-11-12",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "fix developed",
+          "upstream bug"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5277,
+      "created": "2026-11-13",
+      "plan": {
+        "number": 5277,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.8,
+            "similar": [
+              4670,
+              5228,
+              5054
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.8,
+        "upstream bug": 0.15
+      },
+      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #4670, #5228, #5054).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6865104162,
+        "first_reply_at": "2026-11-13",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "wontfix"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5278,
+      "created": "2026-11-13",
+      "plan": {
+        "number": 5278,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.55,
+            "similar": [
+              5118,
+              5228,
+              5254
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "upstream bug": 0.55,
+        "not a bug": 0.25,
+        "bug": 0.2,
+        "enhancement": 0.15
+      },
+      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #5118, #5228, #5254).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6864468371,
+        "first_reply_at": "2026-11-13",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "enhancement-upstream",
+          "not a bug"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5280,
+      "created": "2026-11-14",
+      "plan": {
+        "number": 5280,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.85,
+            "similar": [
+              5059,
+              1342,
+              5033
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.85,
+        "not a bug": 0.1
+      },
+      "reply": "Thank you for taking the time to report this issue. This looks like a bug report (similar: #5059, #1342, #5033).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6893974685,
+        "first_reply_at": "2026-11-15",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "Fixed in next release",
+          "enhancement",
+          "fix developed"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5287,
+      "created": "2026-11-17",
+      "plan": {
+        "number": 5287,
+        "labels": [],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [
+          "label invalid (0.45): never suggested (backtest precision too low)",
+          "label not a bug (0.30): below threshold 0.55",
+          "missing os: not asked (backtest precision 0.00)",
+          "missing pymupdf_version: not asked (backtest precision 0.01)",
+          "missing python_version: not asked (backtest precision 0.00)"
+        ],
+        "post": false
+      },
+      "label_scores": {
+        "invalid": 0.45,
+        "not a bug": 0.3,
+        "question": 0.2
+      },
+      "reply": null,
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 6972227038,
+        "first_reply_at": "2026-11-18",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5291,
+      "created": "2026-11-18",
+      "plan": {
+        "number": 5291,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.6,
+            "similar": [
+              4394,
+              5059
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [
+          "label documentation issue (0.35): below threshold 0.85",
+          "missing error: not asked (backtest precision 0.00)"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.6,
+        "documentation issue": 0.35,
+        "not a bug": 0.2
+      },
+      "reply": "Thank you for taking the time to report this. This looks like a bug report (similar: #4394, #5059).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7095724820,
+        "first_reply_at": "2026-11-23",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "wontfix"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5296,
+      "created": "2026-11-19",
+      "plan": {
+        "number": 5296,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.7,
+            "similar": [
+              5155,
+              1719
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "upstream bug": 0.7,
+        "bug": 0.25,
+        "not a bug": 0.12
+      },
+      "reply": "Thank you for reporting this issue. This looks like a bug report (similar: #5155, #1719).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7095099449,
+        "first_reply_at": "2026-11-23",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "Waiting for information"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5310,
+      "created": "2026-11-26",
+      "plan": {
+        "number": 5310,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.8,
+            "similar": [
+              2348
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [
+          "missing error: not asked (backtest precision 0.00)"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.8,
+        "upstream bug": 0.2
+      },
+      "reply": "Thank you for opening this issue. This looks like a bug report (similar: #2348). Could you please share a sample file (the PDF/document the report is about)?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7190931865,
+        "first_reply_at": "2026-11-26",
+        "asked": [
+          "reproduction"
+        ],
+        "said_fixed": null,
+        "labels_added": [
+          "Fixed in next release",
+          "Waiting for information",
+          "bug",
+          "example required"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5311,
+      "created": "2026-11-26",
+      "plan": {
+        "number": 5311,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.7,
+            "similar": [
+              5259
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.7,
+        "not a bug": 0.25,
+        "upstream bug": 0.15
+      },
+      "reply": "Thank you for opening this issue and for the detailed report. This looks like a bug report (similar: #5259). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7192735926,
+        "first_reply_at": "2026-11-26",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5319,
+      "created": "2026-11-28",
+      "plan": {
+        "number": 5319,
+        "labels": [
+          {
+            "label": "not a bug",
+            "confidence": 0.6,
+            "similar": [
+              4071,
+              3651,
+              4765
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [
+          "label enhancement (0.45): a higher-scoring issue type is already suggested"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "not a bug": 0.6,
+        "enhancement": 0.45,
+        "documentation issue": 0.15
+      },
+      "reply": "Thank you for taking the time to report this issue. This looks like expected behaviour rather than a bug (similar: #4071, #3651, #4765). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7258340507,
+        "first_reply_at": "2026-11-29",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "Fixed in next release",
+          "Has a test",
+          "fix developed"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5322,
+      "created": "2026-11-30",
+      "plan": {
+        "number": 5322,
+        "labels": [],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [
+          "label invalid (0.40): never suggested (backtest precision too low)",
+          "label bug (0.35): below threshold 0.4",
+          "missing error: not asked (backtest precision 0.00)"
+        ],
+        "post": false
+      },
+      "label_scores": {
+        "invalid": 0.4,
+        "bug": 0.35,
+        "upstream bug": 0.15
+      },
+      "reply": null,
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7310546172,
+        "first_reply_at": "2026-12-01",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "not a bug"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5334,
+      "created": "2026-12-06",
+      "plan": {
+        "number": 5334,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.6,
+            "similar": [
+              5255,
+              5218,
+              5054
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [
+          "label enhancement (0.50): a higher-scoring issue type is already suggested",
+          "fixed in 2.0 (via #5054): not posted (backtest precision 0.03)"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "upstream bug": 0.6,
+        "enhancement": 0.5,
+        "bug": 0.2,
+        "not a bug": 0.15
+      },
+      "reply": "Thank you for opening this issue and for taking the time to report it. This looks like a bug report (similar: #5255, #5218, #5054). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7457599012,
+        "first_reply_at": "2026-12-06",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "Waiting for information",
+          "enhancement-upstream"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5336,
+      "created": "2026-12-06",
+      "plan": {
+        "number": 5336,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.85,
+            "similar": []
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [
+          "missing error: not asked (backtest precision 0.00)"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.85,
+        "enhancement": 0.2
+      },
+      "reply": "Thank you for opening this issue. This looks like a bug report.\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7556621273,
+        "first_reply_at": "2026-12-09",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5342,
+      "created": "2026-12-07",
+      "plan": {
+        "number": 5342,
+        "labels": [],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [
+          "label invalid (0.50): never suggested (backtest precision too low)",
+          "label not a bug (0.40): below threshold 0.55",
+          "missing error: not asked (backtest precision 0.00)",
+          "missing pymupdf_version: not asked (backtest precision 0.01)",
+          "missing python_version: not asked (backtest precision 0.00)"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "invalid": 0.5,
+        "not a bug": 0.4,
+        "enhancement": 0.1
+      },
+      "reply": "Thank you for opening this issue and for sharing the details with us. Could you please share a sample file (the PDF or document this report is about) so we can look into it?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7520614236,
+        "first_reply_at": "2026-12-08",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "junk mail"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5344,
+      "created": "2026-12-08",
+      "plan": {
+        "number": 5344,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.8,
+            "similar": [
+              5101
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [
+          "missing error: not asked (backtest precision 0.00)"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "bug": 0.8,
+        "upstream bug": 0.1
+      },
+      "reply": "Thank you for reporting this issue. This looks like a bug report (similar: #5101). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7519733057,
+        "first_reply_at": "2026-12-08",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "Fixed in next release",
+          "Has a test",
+          "Waiting for information",
+          "example required",
+          "fix developed"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "number": 5350,
+      "created": "2026-12-09",
+      "plan": {
+        "number": 5350,
+        "labels": [
+          {
+            "label": "enhancement",
+            "confidence": 0.55,
+            "similar": [
+              4150,
+              4151
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [
+          "label not a bug (0.40): below threshold 0.55"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "enhancement": 0.55,
+        "not a bug": 0.4
+      },
+      "reply": "Thank you for opening this issue. This looks like a feature request (similar: #4150, #4151).\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7584532771,
+        "first_reply_at": "2026-12-10",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "not a bug",
+          "wontfix"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5354,
+      "created": "2026-12-10",
+      "plan": {
+        "number": 5354,
+        "labels": [
+          {
+            "label": "enhancement",
+            "confidence": 0.8,
+            "similar": []
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [
+          "missing os: not asked (backtest precision 0.00)",
+          "missing pymupdf_version: not asked (backtest precision 0.01)",
+          "missing python_version: not asked (backtest precision 0.00)",
+          "missing reproduction: not asked (not a bug report: top label enhancement)"
+        ],
+        "post": true
+      },
+      "label_scores": {
+        "enhancement": 0.8,
+        "not a bug": 0.2,
+        "documentation issue": 0.12
+      },
+      "reply": "Thank you for opening this issue. This looks like a feature request.\n\n<sub>Automated first pass by firstpass; a maintainer will follow up.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7584911739,
+        "first_reply_at": "2026-12-10",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "wontfix"
+        ],
+        "state": "closed/completed"
+      }
+    }
+  ]
+}

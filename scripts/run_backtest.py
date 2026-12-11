@@ -189,7 +189,86 @@ def write_doc() -> None:
                       f"{f(b['recall'])} ({b['correct']}/{b['n_pos']})",
                       f"{f(b['recall_reachable'])} ({b['correct']}/{b['n_reachable']})", f"{b['false_alarms']}/{b['n_neg']}",
                       b["wrong_candidate"], f(b["precision_at_base_rate"])] for b in d["methods"]["llm"]["loo"]["curve"]]), ""]
-    costs = [("Labels", v["cost"]) for k, v in llm_lab.items() if k == "loose"] + ([("Duplicate rerank", llm_dup["cost"])] if llm_dup else [])
+    an = _load("analyzers.json").get("analyzers")
+    rp = _load("replies.json").get("replies")
+    if an:
+        mi, fx = an["missing_info"], an["fixed_in"]
+        pol = rp["policy"] if rp else None
+        L += ["## Missing information (no LLM)\n",
+              f"For each bug report (issues 2019+ with a maintainer comment within {an['config']['comment_window_days']} "
+              f"days, feature-request template excluded: **n = {mi['n']}**), the parser flags what is missing at "
+              "creation. Ground truth: the maintainer's first comment asks for that field (code blocks and quoted text "
+              "ignored), or a maintainer adds `example required` within 7 days. Precision = flagged issues where the "
+              "maintainer asked; it understates usefulness, because maintainers often do not ask even when something "
+              f"is missing (they asked for anything at all on {mi['n_with_any_ask']} of {mi['n']}). Issue text is "
+              "the current text, so information added after a maintainer asked is seen as present (lowers recall).\n",
+              table(["Field", "Flagged missing", "Maintainer asked", "Both", "Precision", "Recall", "Ask rate",
+                     "In comment?"],
+                    [[v["name"], v["flagged"], v["support"], v["tp"], f"**{f(v['precision'])}**", f(v["recall"]),
+                      f"{v['ask_rate']:.1%}",
+                      ("yes" if pol["missing_fields"][k]["enabled"] else "no") if pol else "-"]
+                     for k, v in mi["fields"].items()]), "",
+              "Rules tried for the sample-file field (same issues and truth):\n",
+              table(["Rule", "Flagged", "Asked", "Precision", "Recall"],
+                    [[k, v["flagged"], v["tp"], f(v["precision"]), f(v["recall"])]
+                     for k, v in mi["reproduction_variants"].items()]), "",
+              "## Fixed in an earlier release (no LLM)\n",
+              f"For each issue (n = {fx['n']}), look at its hybrid top 5 at creation time; suggest \"may be fixed in "
+              "X\" if one of them was fixed in a release X that was published before the issue and is newer than the "
+              f"reporter's PyMuPDF version (known for {fx['n_with_version']} issues). Ground truth: a maintainer "
+              f"comment within {an['config']['comment_window_days']} days points to a release published before the "
+              "issue (\"fixed in 1.24.2\", \"does not occur with 1.27.1\", a release link; *specific*) or says to "
+              f"upgrade to the latest version (*generic*). Only **{fx['n_truth_any']}** issues "
+              f"({fx['n_truth_specific']} specific) were answered that way.\n",
+              table(["Variant", "Suggestions", "Right", "Precision", "Right (specific)", "Recall", "In comment?"],
+                    [[k, v["fired"], v["right_any"], f"**{f(v['precision_any'])}**", v["right_specific"],
+                      f"{f(v['recall_any'])} ({v['right_any']}/{fx['n_truth_any']})",
+                      ("yes" if pol and pol["fixed_in"]["enabled"] and k == "reporter version known" else "no")]
+                     for k, v in fx["variants"].items()]), ""]
+    if rp:
+        pol, ho = rp["policy"], rp["held_out_policy"]
+        L += ["## Policy: what goes in the comment\n",
+              "`firstpass/policy.py` builds one comment per issue from components that passed their backtest; if "
+              "nothing passes, it posts nothing. Config: `results/policy.json`.\n",
+              f"- **Labels:** `upstream bug` is folded into `bug` (one \"bug\" suggestion). Per-label threshold = lowest "
+              f"threshold with precision ≥ {pol['rules']['label_min_precision']} and ≥ {pol['rules']['label_min_tp']} "
+              f"correct, tuned on {pol['label_tuning']['tuned_on']} and checked on {pol['label_tuning']['held_out']}. "
+              "At most one issue type (bug / enhancement / question / not a bug / invalid) per comment.",
+              f"- **Missing info:** a field is asked for only if its precision ≥ {pol['rules']['missing_min_precision']}, "
+              "and only on reports that look like bugs: " +
+              (", ".join(v["name"] for v in pol["missing_fields"].values() if v["enabled"]) or "none") + ".",
+              f"- **Fixed in vX:** only if precision ≥ {pol['rules']['fixed_min_precision']}: "
+              + ("on" if pol["fixed_in"]["enabled"] else f"**off** (precision {f(pol['fixed_in']['precision'])})") + ".",
+              "- **Duplicates:** never (see the duplicate policy check above).\n",
+              table(["Label", "Threshold", "Tuning: precision (correct/suggested)", "Held-out: precision",
+                     "Held-out: recall"],
+                    [[f"`{l}`", v["threshold"] if v["threshold"] is not None else "never",
+                      f"{f(v['tune']['precision'])} ({v['tune']['tp']}/{v['tune']['tp'] + v['tune']['fp']})" if v.get("tune") else "-",
+                      (f"{f(v['held_out']['precision'])} ({v['held_out']['tp']}/{v['held_out']['tp'] + v['held_out']['fp']})"
+                       if v.get("held_out") and v["held_out"]["precision"] is not None else "-"),
+                      (f"{f(v['held_out']['recall'])} ({v['held_out']['tp']}/{v['held_out']['tp'] + v['held_out']['fn']})"
+                       if v.get("held_out") and v["held_out"]["recall"] is not None else "-")]
+                     for l, v in pol["labels"].items()]), "",
+              f"On the **{ho['n']} held-out recent issues** (last 12 months, with label truth), firstpass would "
+              f"comment on **{ho['posted']}**: {ho['with_labels']} with a label suggestion, {ho['with_missing']} with "
+              f"an ask, {ho['with_fixed']} with a fixed-in note. Suggested labels right: "
+              f"**{ho['labels_right']}/{ho['labels_suggested']} ({f(ho['label_precision'])})** "
+              f"(the issues carry {ho['truth_labels']} truth labels in all).\n"]
+        reps = rp["replies"]
+        composed = sum(1 for r in reps if r["reply"])
+        failed = sum(1 for r in reps if r["reply_error"])
+        L += ["## Reply composer (LLM)\n",
+              f"For the {len(reps)} most recent issues with a maintainer reply, the composer (`{rp['config'].get('llm_model', 'claude-haiku-5-5')}`) "
+              "turns the policy output into one comment: the model writes a greeting and one sentence per planned "
+              "item, and code assembles them and appends a fixed footer. Each sentence is validated: only that "
+              "item's issue numbers, versions and links; questions only in planned asks, and each ask must name its "
+              "field; no claims about maintainers or applied labels. Invalid output is retried once, then nothing is "
+              f"posted. Result: **{composed}** comments, {len(reps) - composed - failed} issues with nothing to post, "
+              f"{failed} dropped by validation. Side by side with the maintainers' replies: "
+              "[docs/sample_replies.md](sample_replies.md).\n"]
+    costs = [("Labels", v["cost"]) for k, v in llm_lab.items() if k == "loose"] + ([("Duplicate rerank", llm_dup["cost"])] if llm_dup else []) + \
+        ([("Sample replies: labels", dict(rp["cost"], calls=rp["cost"]["labels"], model=llm_lab.get("loose", {}).get("cost", {}).get("model"))),
+          ("Sample replies: composer", dict(rp["cost"], calls=rp["cost"]["compose"], model=None))] if rp else [])
     if costs:
         L += ["## LLM cost and latency\n",
               f"Model `{costs[0][1]['model']}` (prices in `firstpass/config.py`, from Anthropic's pricing page). "

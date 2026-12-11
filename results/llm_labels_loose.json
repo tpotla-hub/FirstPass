@@ -4,18 +4,18 @@
     "truth_days": 7,
     "embedding_model": "BAAI/bge-small-en-v1.5",
     "parse_version": 5,
-    "git_commit": "4af65f9",
+    "git_commit": "c099f6c",
     "snapshot": "2026-12-10T22:04:30+00:00",
     "rolling_start": "2019-01-01",
     "model_cutoff": "2026-07-01",
-    "generated": "2026-12-11T19:14:44+00:00",
+    "generated": "2026-12-11T19:41:00+00:00",
     "llm_model": "claude-haiku-5-5",
     "sample": null,
     "seed": 42,
     "neighbours": "hybrid k=10",
     "output_tokens_estimate": {
       "labels": 400,
-      "dup_rerank": 700
+      "dup_prob": 500
     }
   },
   "labels": {
@@ -2875,7 +2875,7 @@
   },
   "cost": {
     "model": "claude-haiku-5-5",
-    "total_recorded_spend_usd": 0.6843,
+    "total_recorded_spend_usd": 0.7237,
     "budget_usd": 3.0,
     "errors": [],
     "calls": {
@@ -2891,6 +2891,8037 @@
         "cache_read_input_tokens": 2180592,
         "output_tokens": 511595
       }
+    }
+  },
+  "scores": {
+    "7": {
+      "upstream bug": 0.5,
+      "bug": 0.35,
+      "not a bug": 0.15
+    },
+    "8": {
+      "bug": 0.75
+    },
+    "9": {
+      "documentation issue": 0.6,
+      "question": 0.6,
+      "enhancement": 0.2
+    },
+    "10": {
+      "bug": 0.7,
+      "not a bug": 0.15
+    },
+    "11": {
+      "enhancement": 0.85,
+      "question": 0.2
+    },
+    "12": {
+      "question": 0.85,
+      "enhancement": 0.15
+    },
+    "13": {
+      "question": 0.8,
+      "not a bug": 0.15
+    },
+    "17": {
+      "documentation issue": 0.8,
+      "enhancement": 0.3
+    },
+    "18": {
+      "enhancement": 0.4,
+      "invalid": 0.25
+    },
+    "19": {
+      "enhancement": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.12
+    },
+    "20": {
+      "enhancement": 0.8,
+      "question": 0.15
+    },
+    "24": {
+      "bug": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.1
+    },
+    "25": {
+      "not a bug": 0.4,
+      "enhancement": 0.3,
+      "upstream bug": 0.3,
+      "question": 0.15
+    },
+    "27": {
+      "upstream bug": 0.5,
+      "bug": 0.5
+    },
+    "32": {
+      "bug": 0.5,
+      "upstream bug": 0.45
+    },
+    "33": {
+      "bug": 0.55,
+      "upstream bug": 0.4
+    },
+    "34": {
+      "not a bug": 0.6,
+      "documentation issue": 0.35,
+      "enhancement": 0.15
+    },
+    "35": {
+      "question": 0.8,
+      "documentation issue": 0.2
+    },
+    "36": {
+      "enhancement": 0.85,
+      "question": 0.15
+    },
+    "37": {
+      "question": 0.1,
+      "invalid": 0.3,
+      "enhancement": 0.2
+    },
+    "38": {
+      "bug": 0.6,
+      "upstream bug": 0.45
+    },
+    "40": {
+      "enhancement": 0.1,
+      "invalid": 0.5
+    },
+    "46": {
+      "enhancement": 0.6,
+      "question": 0.3,
+      "not a bug": 0.1
+    },
+    "48": {
+      "question": 0.5,
+      "invalid": 0.2,
+      "enhancement": 0.15
+    },
+    "59": {
+      "enhancement": 0.9
+    },
+    "60": {
+      "enhancement": 0.8,
+      "question": 0.1
+    },
+    "61": {
+      "enhancement": 0.6,
+      "documentation issue": 0.15
+    },
+    "63": {
+      "enhancement": 0.8,
+      "bug": 0.3,
+      "question": 0.2
+    },
+    "65": {
+      "question": 0.3,
+      "enhancement": 0.25,
+      "invalid": 0.3,
+      "documentation issue": 0.1
+    },
+    "67": {
+      "bug": 0.8,
+      "upstream bug": 0.15
+    },
+    "77": {
+      "enhancement": 0.1,
+      "question": 0.35,
+      "invalid": 0.4
+    },
+    "89": {
+      "enhancement": 0.45,
+      "question": 0.5,
+      "invalid": 0.1
+    },
+    "93": {
+      "enhancement": 0.5,
+      "upstream bug": 0.4,
+      "question": 0.4,
+      "documentation issue": 0.3,
+      "bug": 0.3
+    },
+    "97": {
+      "enhancement": 0.8,
+      "question": 0.2
+    },
+    "98": {
+      "not a bug": 0.5,
+      "question": 0.55,
+      "upstream bug": 0.15,
+      "bug": 0.15
+    },
+    "100": {
+      "bug": 0.4,
+      "enhancement": 0.3,
+      "not a bug": 0.2
+    },
+    "107": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "not a bug": 0.1
+    },
+    "118": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "documentation issue": 0.2
+    },
+    "124": {
+      "enhancement": 0.9
+    },
+    "128": {
+      "enhancement": 0.9,
+      "invalid": 0.2
+    },
+    "147": {
+      "bug": 0.55,
+      "enhancement": 0.35
+    },
+    "148": {
+      "bug": 0.5,
+      "upstream bug": 0.5,
+      "enhancement": 0.2
+    },
+    "155": {
+      "question": 0.5,
+      "not a bug": 0.4,
+      "enhancement": 0.25
+    },
+    "156": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "invalid": 0.2
+    },
+    "163": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "not a bug": 0.15
+    },
+    "164": {
+      "question": 0.7,
+      "enhancement": 0.2,
+      "invalid": 0.1
+    },
+    "195": {
+      "enhancement": 0.45,
+      "not a bug": 0.4,
+      "question": 0.35,
+      "upstream bug": 0.15
+    },
+    "199": {
+      "enhancement": 0.93
+    },
+    "200": {
+      "bug": 0.85,
+      "upstream bug": 0.12
+    },
+    "215": {
+      "enhancement": 0.6,
+      "question": 0.35,
+      "not a bug": 0.15
+    },
+    "219": {
+      "question": 0.8,
+      "enhancement": 0.3,
+      "documentation issue": 0.25
+    },
+    "241": {
+      "upstream bug": 0.6,
+      "question": 0.4,
+      "not a bug": 0.3
+    },
+    "244": {
+      "question": 0.6,
+      "not a bug": 0.3,
+      "documentation issue": 0.15
+    },
+    "247": {
+      "not a bug": 0.5,
+      "question": 0.45,
+      "bug": 0.2
+    },
+    "257": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "documentation issue": 0.15,
+      "not a bug": 0.15
+    },
+    "258": {
+      "question": 0.6,
+      "bug": 0.35,
+      "documentation issue": 0.3,
+      "not a bug": 0.2
+    },
+    "259": {
+      "question": 0.8,
+      "not a bug": 0.35
+    },
+    "261": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "enhancement": 0.3
+    },
+    "266": {
+      "invalid": 0.6,
+      "not a bug": 0.5,
+      "question": 0.2
+    },
+    "267": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.2,
+      "documentation issue": 0.15
+    },
+    "270": {
+      "question": 0.8,
+      "enhancement": 0.3,
+      "documentation issue": 0.2
+    },
+    "272": {
+      "question": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.3,
+      "bug": 0.15
+    },
+    "274": {
+      "bug": 0.55,
+      "not a bug": 0.5,
+      "documentation issue": 0.3,
+      "enhancement": 0.3
+    },
+    "276": {
+      "question": 0.8,
+      "enhancement": 0.15
+    },
+    "278": {
+      "bug": 0.7,
+      "enhancement": 0.2,
+      "question": 0.2
+    },
+    "279": {
+      "question": 0.6,
+      "not a bug": 0.3,
+      "documentation issue": 0.15
+    },
+    "286": {
+      "enhancement": 0.85,
+      "not a bug": 0.2
+    },
+    "287": {
+      "question": 0.7,
+      "not a bug": 0.4,
+      "enhancement": 0.15
+    },
+    "288": {
+      "not a bug": 0.6,
+      "upstream bug": 0.25,
+      "question": 0.15
+    },
+    "289": {
+      "question": 0.6,
+      "enhancement": 0.4
+    },
+    "290": {
+      "bug": 0.5,
+      "upstream bug": 0.35,
+      "not a bug": 0.1
+    },
+    "291": {
+      "upstream bug": 0.5,
+      "not a bug": 0.25,
+      "bug": 0.15
+    },
+    "292": {
+      "upstream bug": 0.6,
+      "not a bug": 0.3
+    },
+    "297": {
+      "not a bug": 0.6,
+      "upstream bug": 0.3,
+      "question": 0.15
+    },
+    "304": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "invalid": 0.15
+    },
+    "311": {
+      "not a bug": 0.6,
+      "question": 0.4,
+      "bug": 0.2
+    },
+    "321": {
+      "question": 0.85,
+      "not a bug": 0.3
+    },
+    "331": {
+      "bug": 0.85
+    },
+    "332": {
+      "bug": 0.45,
+      "upstream bug": 0.4,
+      "not a bug": 0.2,
+      "documentation issue": 0.1
+    },
+    "333": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "enhancement": 0.25,
+      "bug": 0.15
+    },
+    "334": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "invalid": 0.2
+    },
+    "335": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.15
+    },
+    "336": {
+      "upstream bug": 0.35,
+      "not a bug": 0.3,
+      "question": 0.25,
+      "bug": 0.15
+    },
+    "337": {
+      "upstream bug": 0.35,
+      "not a bug": 0.3,
+      "bug": 0.25
+    },
+    "338": {
+      "question": 0.8,
+      "enhancement": 0.3,
+      "documentation issue": 0.1
+    },
+    "339": {
+      "not a bug": 0.6,
+      "bug": 0.5,
+      "question": 0.15
+    },
+    "340": {
+      "question": 0.8,
+      "not a bug": 0.4
+    },
+    "341": {
+      "question": 0.85,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "343": {
+      "question": 0.8,
+      "not a bug": 0.2,
+      "enhancement": 0.15
+    },
+    "344": {
+      "question": 0.8,
+      "enhancement": 0.35,
+      "documentation issue": 0.1
+    },
+    "345": {
+      "upstream bug": 0.6,
+      "question": 0.4,
+      "not a bug": 0.2
+    },
+    "346": {
+      "bug": 0.8,
+      "not a bug": 0.12
+    },
+    "350": {
+      "question": 0.8,
+      "not a bug": 0.3
+    },
+    "351": {
+      "question": 0.8,
+      "not a bug": 0.3,
+      "documentation issue": 0.15
+    },
+    "352": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "bug": 0.25
+    },
+    "353": {
+      "enhancement": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.3
+    },
+    "354": {
+      "bug": 0.8,
+      "enhancement": 0.1
+    },
+    "355": {
+      "not a bug": 0.5,
+      "bug": 0.35,
+      "upstream bug": 0.15
+    },
+    "356": {
+      "enhancement": 0.6,
+      "not a bug": 0.3,
+      "bug": 0.15
+    },
+    "358": {
+      "bug": 0.35,
+      "not a bug": 0.3,
+      "question": 0.25,
+      "documentation issue": 0.1
+    },
+    "359": {
+      "upstream bug": 0.45,
+      "bug": 0.5,
+      "not a bug": 0.3
+    },
+    "360": {
+      "documentation issue": 0.6,
+      "question": 0.6,
+      "enhancement": 0.15
+    },
+    "361": {
+      "not a bug": 0.45,
+      "upstream bug": 0.25,
+      "enhancement": 0.3,
+      "question": 0.1
+    },
+    "362": {
+      "bug": 0.6,
+      "upstream bug": 0.25,
+      "question": 0.15
+    },
+    "363": {
+      "upstream bug": 0.5,
+      "bug": 0.3,
+      "not a bug": 0.2
+    },
+    "364": {
+      "upstream bug": 0.6,
+      "not a bug": 0.25,
+      "bug": 0.3,
+      "question": 0.1
+    },
+    "365": {
+      "upstream bug": 0.55,
+      "question": 0.45,
+      "not a bug": 0.35,
+      "bug": 0.15
+    },
+    "366": {
+      "question": 0.5,
+      "documentation issue": 0.55,
+      "enhancement": 0.3,
+      "not a bug": 0.35,
+      "upstream bug": 0.15
+    },
+    "367": {
+      "not a bug": 0.6,
+      "question": 0.45,
+      "bug": 0.2,
+      "upstream bug": 0.1
+    },
+    "368": {
+      "question": 0.6,
+      "documentation issue": 0.4,
+      "not a bug": 0.3
+    },
+    "369": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "enhancement": 0.3,
+      "not a bug": 0.15
+    },
+    "370": {
+      "bug": 0.6,
+      "not a bug": 0.25,
+      "documentation issue": 0.1
+    },
+    "372": {
+      "not a bug": 0.5,
+      "bug": 0.4,
+      "question": 0.15
+    },
+    "373": {
+      "not a bug": 0.6,
+      "question": 0.55,
+      "invalid": 0.15
+    },
+    "374": {
+      "documentation issue": 0.7,
+      "bug": 0.3
+    },
+    "375": {
+      "question": 0.6,
+      "not a bug": 0.5,
+      "documentation issue": 0.25
+    },
+    "376": {
+      "enhancement": 0.55,
+      "question": 0.45
+    },
+    "377": {
+      "enhancement": 0.8,
+      "question": 0.25
+    },
+    "378": {
+      "enhancement": 0.7,
+      "not a bug": 0.3
+    },
+    "379": {
+      "not a bug": 0.6,
+      "question": 0.35
+    },
+    "380": {
+      "question": 0.9,
+      "documentation issue": 0.2
+    },
+    "381": {
+      "bug": 0.6,
+      "upstream bug": 0.5
+    },
+    "382": {
+      "question": 0.85,
+      "enhancement": 0.2
+    },
+    "383": {
+      "enhancement": 0.6,
+      "question": 0.3,
+      "not a bug": 0.3
+    },
+    "384": {
+      "question": 0.4,
+      "not a bug": 0.3,
+      "bug": 0.3,
+      "invalid": 0.2,
+      "documentation issue": 0.15
+    },
+    "385": {
+      "question": 0.6,
+      "not a bug": 0.4,
+      "enhancement": 0.15
+    },
+    "386": {
+      "upstream bug": 0.55,
+      "bug": 0.45,
+      "question": 0.3,
+      "not a bug": 0.15
+    },
+    "387": {
+      "not a bug": 0.5,
+      "bug": 0.3,
+      "question": 0.2,
+      "upstream bug": 0.1
+    },
+    "388": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "question": 0.3,
+      "bug": 0.2
+    },
+    "389": {
+      "bug": 0.5,
+      "upstream bug": 0.3,
+      "not a bug": 0.15
+    },
+    "390": {
+      "question": 0.5,
+      "not a bug": 0.35,
+      "enhancement": 0.25,
+      "bug": 0.1
+    },
+    "391": {
+      "question": 0.6,
+      "not a bug": 0.3,
+      "documentation issue": 0.15
+    },
+    "392": {
+      "documentation issue": 0.8,
+      "not a bug": 0.35,
+      "enhancement": 0.2
+    },
+    "393": {
+      "question": 0.9,
+      "enhancement": 0.15
+    },
+    "394": {
+      "bug": 0.6,
+      "upstream bug": 0.35,
+      "not a bug": 0.1
+    },
+    "395": {
+      "not a bug": 0.5,
+      "invalid": 0.3,
+      "upstream bug": 0.2,
+      "question": 0.15
+    },
+    "397": {
+      "upstream bug": 0.55,
+      "bug": 0.4,
+      "not a bug": 0.25,
+      "question": 0.15
+    },
+    "399": {
+      "not a bug": 0.6,
+      "bug": 0.25,
+      "question": 0.2
+    },
+    "400": {
+      "not a bug": 0.55,
+      "question": 0.3,
+      "bug": 0.15,
+      "documentation issue": 0.15
+    },
+    "401": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.1
+    },
+    "402": {
+      "question": 0.6,
+      "not a bug": 0.2,
+      "invalid": 0.15
+    },
+    "403": {
+      "enhancement": 0.6,
+      "question": 0.3,
+      "upstream bug": 0.2,
+      "not a bug": 0.15
+    },
+    "405": {
+      "bug": 0.85
+    },
+    "406": {
+      "question": 0.85,
+      "enhancement": 0.3,
+      "documentation issue": 0.1
+    },
+    "407": {
+      "bug": 0.5,
+      "upstream bug": 0.25,
+      "not a bug": 0.15
+    },
+    "408": {
+      "not a bug": 0.55,
+      "question": 0.5,
+      "enhancement": 0.2
+    },
+    "409": {
+      "question": 0.8,
+      "not a bug": 0.15,
+      "enhancement": 0.2
+    },
+    "410": {
+      "question": 0.7,
+      "not a bug": 0.15,
+      "enhancement": 0.1
+    },
+    "411": {
+      "bug": 0.7,
+      "upstream bug": 0.35
+    },
+    "412": {
+      "enhancement": 0.8,
+      "question": 0.3
+    },
+    "413": {
+      "enhancement": 0.85,
+      "question": 0.15
+    },
+    "414": {
+      "not a bug": 0.35,
+      "bug": 0.4,
+      "question": 0.3,
+      "invalid": 0.15
+    },
+    "415": {
+      "bug": 0.6,
+      "upstream bug": 0.3
+    },
+    "416": {
+      "enhancement": 0.8,
+      "question": 0.3
+    },
+    "417": {
+      "bug": 0.45,
+      "not a bug": 0.3,
+      "upstream bug": 0.2,
+      "question": 0.1
+    },
+    "418": {
+      "upstream bug": 0.45,
+      "bug": 0.5,
+      "not a bug": 0.15,
+      "question": 0.1
+    },
+    "419": {
+      "not a bug": 0.5,
+      "documentation issue": 0.45,
+      "question": 0.3
+    },
+    "420": {
+      "not a bug": 0.5,
+      "documentation issue": 0.35,
+      "question": 0.2,
+      "bug": 0.15
+    },
+    "421": {
+      "bug": 0.4,
+      "not a bug": 0.35,
+      "upstream bug": 0.2
+    },
+    "422": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "upstream bug": 0.15
+    },
+    "423": {
+      "question": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.25
+    },
+    "424": {
+      "not a bug": 0.5,
+      "bug": 0.35,
+      "invalid": 0.1
+    },
+    "425": {
+      "not a bug": 0.5,
+      "question": 0.55,
+      "bug": 0.25,
+      "documentation issue": 0.12
+    },
+    "427": {
+      "question": 0.8,
+      "enhancement": 0.3
+    },
+    "428": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "documentation issue": 0.15
+    },
+    "429": {
+      "not a bug": 0.55,
+      "question": 0.4,
+      "invalid": 0.2,
+      "bug": 0.2
+    },
+    "430": {
+      "not a bug": 0.6,
+      "invalid": 0.35,
+      "question": 0.2
+    },
+    "431": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.3,
+      "question": 0.1
+    },
+    "432": {
+      "enhancement": 0.55,
+      "bug": 0.25,
+      "question": 0.15,
+      "not a bug": 0.12
+    },
+    "433": {
+      "question": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "upstream bug": 0.1
+    },
+    "434": {
+      "enhancement": 0.9,
+      "question": 0.25,
+      "upstream bug": 0.1
+    },
+    "435": {
+      "question": 0.7,
+      "enhancement": 0.3,
+      "not a bug": 0.3,
+      "documentation issue": 0.2
+    },
+    "436": {
+      "question": 0.8,
+      "enhancement": 0.25
+    },
+    "437": {
+      "question": 0.6,
+      "enhancement": 0.5,
+      "not a bug": 0.2
+    },
+    "438": {
+      "question": 0.6,
+      "documentation issue": 0.4,
+      "enhancement": 0.2
+    },
+    "439": {
+      "question": 0.85,
+      "enhancement": 0.2,
+      "documentation issue": 0.1
+    },
+    "440": {
+      "question": 0.7,
+      "enhancement": 0.3,
+      "documentation issue": 0.2
+    },
+    "441": {
+      "question": 0.5,
+      "not a bug": 0.3,
+      "upstream bug": 0.25,
+      "bug": 0.15
+    },
+    "442": {
+      "question": 0.3,
+      "invalid": 0.35,
+      "enhancement": 0.2
+    },
+    "443": {
+      "enhancement": 0.6,
+      "documentation issue": 0.45
+    },
+    "444": {
+      "documentation issue": 0.8,
+      "question": 0.35,
+      "enhancement": 0.1
+    },
+    "445": {
+      "documentation issue": 0.6,
+      "enhancement": 0.3,
+      "question": 0.1
+    },
+    "446": {
+      "question": 0.45,
+      "enhancement": 0.5
+    },
+    "447": {
+      "question": 0.5,
+      "not a bug": 0.35,
+      "upstream bug": 0.2,
+      "bug": 0.15
+    },
+    "448": {
+      "question": 0.8,
+      "enhancement": 0.3,
+      "not a bug": 0.1
+    },
+    "450": {
+      "question": 0.8,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "451": {
+      "question": 0.85,
+      "enhancement": 0.25
+    },
+    "452": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "not a bug": 0.2
+    },
+    "453": {
+      "enhancement": 0.9,
+      "invalid": 0.1
+    },
+    "454": {
+      "question": 0.55,
+      "enhancement": 0.4
+    },
+    "455": {
+      "enhancement": 0.35,
+      "question": 0.4,
+      "invalid": 0.3
+    },
+    "456": {
+      "upstream bug": 0.6,
+      "not a bug": 0.25,
+      "bug": 0.15
+    },
+    "457": {
+      "not a bug": 0.5,
+      "documentation issue": 0.35,
+      "question": 0.2,
+      "invalid": 0.15
+    },
+    "458": {
+      "question": 0.6,
+      "not a bug": 0.5
+    },
+    "459": {
+      "question": 0.45,
+      "not a bug": 0.35,
+      "enhancement": 0.25,
+      "upstream bug": 0.2
+    },
+    "460": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "bug": 0.25,
+      "not a bug": 0.2
+    },
+    "461": {
+      "question": 0.5,
+      "not a bug": 0.3,
+      "documentation issue": 0.2
+    },
+    "462": {
+      "enhancement": 0.8,
+      "not a bug": 0.35,
+      "question": 0.15
+    },
+    "463": {
+      "not a bug": 0.6,
+      "bug": 0.35,
+      "question": 0.3,
+      "documentation issue": 0.2
+    },
+    "464": {
+      "not a bug": 0.5,
+      "question": 0.45,
+      "upstream bug": 0.15
+    },
+    "465": {
+      "not a bug": 0.45,
+      "bug": 0.4,
+      "upstream bug": 0.2
+    },
+    "466": {
+      "bug": 0.8,
+      "enhancement": 0.15
+    },
+    "467": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "upstream bug": 0.25,
+      "not a bug": 0.3
+    },
+    "468": {
+      "question": 0.8,
+      "not a bug": 0.2,
+      "enhancement": 0.15
+    },
+    "469": {
+      "not a bug": 0.5,
+      "question": 0.45,
+      "upstream bug": 0.15
+    },
+    "470": {
+      "enhancement": 0.6,
+      "question": 0.35
+    },
+    "471": {
+      "question": 0.85,
+      "not a bug": 0.3,
+      "documentation issue": 0.15
+    },
+    "472": {
+      "question": 0.8,
+      "upstream bug": 0.25,
+      "bug": 0.15,
+      "not a bug": 0.12
+    },
+    "473": {
+      "bug": 0.8,
+      "documentation issue": 0.15
+    },
+    "474": {
+      "bug": 0.45,
+      "not a bug": 0.3,
+      "question": 0.2,
+      "documentation issue": 0.15
+    },
+    "475": {
+      "question": 0.85,
+      "not a bug": 0.4
+    },
+    "476": {
+      "bug": 0.35,
+      "invalid": 0.3,
+      "not a bug": 0.2
+    },
+    "477": {
+      "documentation issue": 0.8,
+      "bug": 0.2
+    },
+    "478": {
+      "bug": 0.6,
+      "upstream bug": 0.35
+    },
+    "479": {
+      "question": 0.6,
+      "enhancement": 0.4,
+      "not a bug": 0.2
+    },
+    "480": {
+      "question": 0.7,
+      "enhancement": 0.35,
+      "not a bug": 0.25,
+      "bug": 0.2
+    },
+    "481": {
+      "documentation issue": 0.9,
+      "not a bug": 0.1
+    },
+    "482": {
+      "bug": 0.85,
+      "upstream bug": 0.1
+    },
+    "483": {
+      "bug": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.25
+    },
+    "484": {
+      "question": 0.6,
+      "not a bug": 0.45,
+      "bug": 0.15
+    },
+    "485": {
+      "enhancement": 0.6,
+      "not a bug": 0.3,
+      "bug": 0.25,
+      "documentation issue": 0.15
+    },
+    "487": {
+      "question": 0.9,
+      "enhancement": 0.25
+    },
+    "489": {
+      "question": 0.8,
+      "documentation issue": 0.2,
+      "not a bug": 0.15
+    },
+    "490": {
+      "question": 0.85,
+      "enhancement": 0.3,
+      "documentation issue": 0.2
+    },
+    "491": {
+      "question": 0.8,
+      "enhancement": 0.25
+    },
+    "492": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "question": 0.3,
+      "bug": 0.25
+    },
+    "493": {
+      "question": 0.6,
+      "not a bug": 0.25,
+      "upstream bug": 0.15,
+      "bug": 0.1
+    },
+    "494": {
+      "question": 0.45,
+      "not a bug": 0.4,
+      "bug": 0.2,
+      "upstream bug": 0.1,
+      "enhancement": 0.15
+    },
+    "495": {
+      "question": 0.7,
+      "not a bug": 0.2,
+      "enhancement": 0.1
+    },
+    "496": {
+      "bug": 0.5,
+      "not a bug": 0.3,
+      "enhancement": 0.25,
+      "upstream bug": 0.1
+    },
+    "497": {
+      "question": 0.6,
+      "upstream bug": 0.4,
+      "not a bug": 0.3
+    },
+    "498": {
+      "enhancement": 0.7,
+      "upstream bug": 0.3,
+      "question": 0.2
+    },
+    "499": {
+      "question": 0.8,
+      "not a bug": 0.4,
+      "enhancement": 0.2,
+      "documentation issue": 0.15
+    },
+    "500": {
+      "not a bug": 0.6,
+      "bug": 0.3,
+      "question": 0.15,
+      "upstream bug": 0.1
+    },
+    "501": {
+      "upstream bug": 0.4,
+      "not a bug": 0.4,
+      "question": 0.15
+    },
+    "502": {
+      "bug": 0.8,
+      "enhancement": 0.2
+    },
+    "503": {
+      "bug": 0.6,
+      "enhancement": 0.45,
+      "not a bug": 0.1
+    },
+    "504": {
+      "upstream bug": 0.4,
+      "enhancement": 0.4,
+      "not a bug": 0.15
+    },
+    "505": {
+      "question": 0.8,
+      "enhancement": 0.35
+    },
+    "506": {
+      "question": 0.5,
+      "not a bug": 0.35,
+      "upstream bug": 0.25,
+      "bug": 0.2
+    },
+    "508": {
+      "not a bug": 0.55,
+      "question": 0.6,
+      "documentation issue": 0.15
+    },
+    "509": {
+      "question": 0.6,
+      "not a bug": 0.3,
+      "enhancement": 0.12
+    },
+    "511": {
+      "enhancement": 0.35,
+      "bug": 0.4,
+      "not a bug": 0.2,
+      "question": 0.15
+    },
+    "512": {
+      "bug": 0.55,
+      "upstream bug": 0.4,
+      "not a bug": 0.15
+    },
+    "513": {
+      "question": 0.5,
+      "not a bug": 0.4,
+      "upstream bug": 0.2
+    },
+    "514": {
+      "not a bug": 0.6,
+      "documentation issue": 0.35,
+      "bug": 0.15
+    },
+    "515": {
+      "question": 0.8,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "516": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "question": 0.2
+    },
+    "517": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "enhancement": 0.25,
+      "question": 0.2,
+      "bug": 0.2
+    },
+    "518": {
+      "enhancement": 0.35,
+      "bug": 0.4,
+      "question": 0.2
+    },
+    "519": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.1
+    },
+    "520": {
+      "bug": 0.8,
+      "upstream bug": 0.3
+    },
+    "521": {
+      "question": 0.8,
+      "invalid": 0.2
+    },
+    "522": {
+      "question": 0.35,
+      "not a bug": 0.35,
+      "bug": 0.3,
+      "upstream bug": 0.1
+    },
+    "523": {
+      "not a bug": 0.7,
+      "invalid": 0.25,
+      "bug": 0.15
+    },
+    "524": {
+      "question": 0.6,
+      "not a bug": 0.5,
+      "bug": 0.3
+    },
+    "525": {
+      "bug": 0.7,
+      "enhancement": 0.2,
+      "documentation issue": 0.12
+    },
+    "527": {
+      "question": 0.9,
+      "enhancement": 0.2
+    },
+    "528": {
+      "bug": 0.45,
+      "not a bug": 0.35,
+      "upstream bug": 0.1
+    },
+    "530": {
+      "question": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "531": {
+      "question": 0.85,
+      "documentation issue": 0.25
+    },
+    "532": {
+      "upstream bug": 0.5,
+      "bug": 0.4,
+      "not a bug": 0.2
+    },
+    "533": {
+      "not a bug": 0.6,
+      "bug": 0.5,
+      "upstream bug": 0.1
+    },
+    "534": {
+      "not a bug": 0.6,
+      "question": 0.5,
+      "documentation issue": 0.1
+    },
+    "535": {
+      "enhancement": 0.85,
+      "question": 0.2,
+      "documentation issue": 0.1
+    },
+    "536": {
+      "bug": 0.7,
+      "not a bug": 0.2,
+      "documentation issue": 0.1
+    },
+    "537": {
+      "upstream bug": 0.5,
+      "bug": 0.5,
+      "not a bug": 0.2,
+      "enhancement": 0.15
+    },
+    "538": {
+      "bug": 0.5,
+      "question": 0.4,
+      "not a bug": 0.25
+    },
+    "539": {
+      "documentation issue": 0.9,
+      "invalid": 0.2
+    },
+    "540": {
+      "bug": 0.5,
+      "not a bug": 0.25,
+      "upstream bug": 0.2
+    },
+    "541": {
+      "not a bug": 0.8,
+      "question": 0.6,
+      "enhancement": 0.1
+    },
+    "542": {
+      "enhancement": 0.85,
+      "upstream bug": 0.1
+    },
+    "543": {
+      "not a bug": 0.7,
+      "question": 0.4,
+      "documentation issue": 0.1
+    },
+    "544": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.25,
+      "invalid": 0.15
+    },
+    "545": {
+      "bug": 0.55,
+      "not a bug": 0.3,
+      "upstream bug": 0.15
+    },
+    "546": {
+      "question": 0.5,
+      "not a bug": 0.35,
+      "enhancement": 0.2
+    },
+    "547": {
+      "not a bug": 0.6,
+      "question": 0.5
+    },
+    "548": {
+      "documentation issue": 0.9,
+      "enhancement": 0.2
+    },
+    "549": {
+      "enhancement": 0.9
+    },
+    "551": {
+      "question": 0.8,
+      "invalid": 0.25,
+      "enhancement": 0.1
+    },
+    "553": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "bug": 0.15
+    },
+    "554": {
+      "question": 0.6,
+      "not a bug": 0.4
+    },
+    "555": {
+      "question": 0.8,
+      "enhancement": 0.25
+    },
+    "556": {
+      "upstream bug": 0.5,
+      "bug": 0.5,
+      "not a bug": 0.15,
+      "enhancement": 0.1
+    },
+    "557": {
+      "upstream bug": 0.75,
+      "bug": 0.35,
+      "not a bug": 0.15,
+      "question": 0.1
+    },
+    "558": {
+      "enhancement": 0.5,
+      "question": 0.5
+    },
+    "559": {
+      "bug": 0.55,
+      "upstream bug": 0.3,
+      "not a bug": 0.1
+    },
+    "560": {
+      "documentation issue": 0.8,
+      "question": 0.35
+    },
+    "561": {
+      "bug": 0.6,
+      "upstream bug": 0.25,
+      "not a bug": 0.1
+    },
+    "562": {
+      "question": 0.6,
+      "not a bug": 0.5,
+      "enhancement": 0.15
+    },
+    "563": {
+      "not a bug": 0.4,
+      "question": 0.3,
+      "bug": 0.3,
+      "enhancement": 0.25
+    },
+    "564": {
+      "question": 0.85,
+      "not a bug": 0.3,
+      "enhancement": 0.1
+    },
+    "565": {
+      "bug": 0.75,
+      "not a bug": 0.2
+    },
+    "566": {
+      "bug": 0.8,
+      "upstream bug": 0.12
+    },
+    "567": {
+      "upstream bug": 0.35,
+      "not a bug": 0.5,
+      "question": 0.35
+    },
+    "568": {
+      "bug": 0.85
+    },
+    "569": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "bug": 0.15
+    },
+    "570": {
+      "question": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.3
+    },
+    "571": {
+      "enhancement": 0.85,
+      "question": 0.2
+    },
+    "572": {
+      "question": 0.6,
+      "not a bug": 0.4
+    },
+    "573": {
+      "question": 0.4,
+      "upstream bug": 0.35,
+      "not a bug": 0.35,
+      "bug": 0.15
+    },
+    "574": {
+      "bug": 0.4,
+      "upstream bug": 0.45,
+      "not a bug": 0.25,
+      "question": 0.1
+    },
+    "575": {
+      "not a bug": 0.45,
+      "upstream bug": 0.3,
+      "bug": 0.25,
+      "question": 0.15
+    },
+    "576": {
+      "question": 0.8,
+      "enhancement": 0.3
+    },
+    "578": {
+      "question": 0.8,
+      "enhancement": 0.3,
+      "documentation issue": 0.15
+    },
+    "580": {
+      "enhancement": 0.8,
+      "upstream bug": 0.2,
+      "question": 0.15
+    },
+    "581": {
+      "question": 0.9,
+      "enhancement": 0.3,
+      "documentation issue": 0.2
+    },
+    "582": {
+      "question": 0.85,
+      "enhancement": 0.25,
+      "not a bug": 0.3,
+      "documentation issue": 0.15
+    },
+    "583": {
+      "bug": 0.6,
+      "not a bug": 0.3,
+      "question": 0.15
+    },
+    "584": {
+      "question": 0.6,
+      "enhancement": 0.35
+    },
+    "585": {
+      "question": 0.8,
+      "not a bug": 0.25,
+      "enhancement": 0.1
+    },
+    "588": {
+      "bug": 0.85,
+      "not a bug": 0.1
+    },
+    "589": {
+      "question": 0.8,
+      "enhancement": 0.25,
+      "documentation issue": 0.15
+    },
+    "590": {
+      "upstream bug": 0.5,
+      "bug": 0.3,
+      "question": 0.3
+    },
+    "592": {
+      "question": 0.85,
+      "not a bug": 0.25,
+      "documentation issue": 0.15
+    },
+    "593": {
+      "question": 0.7,
+      "not a bug": 0.4,
+      "bug": 0.1
+    },
+    "594": {
+      "question": 0.85,
+      "enhancement": 0.12
+    },
+    "595": {
+      "question": 0.8,
+      "enhancement": 0.3,
+      "invalid": 0.15
+    },
+    "596": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "invalid": 0.2
+    },
+    "597": {
+      "enhancement": 0.8,
+      "invalid": 0.15
+    },
+    "598": {
+      "enhancement": 0.6,
+      "invalid": 0.25
+    },
+    "599": {
+      "question": 0.8,
+      "enhancement": 0.25,
+      "not a bug": 0.1
+    },
+    "600": {
+      "bug": 0.6,
+      "documentation issue": 0.1
+    },
+    "602": {
+      "question": 0.45,
+      "not a bug": 0.35,
+      "upstream bug": 0.25,
+      "bug": 0.15
+    },
+    "604": {
+      "question": 0.5,
+      "not a bug": 0.4,
+      "bug": 0.15
+    },
+    "605": {
+      "upstream bug": 0.6,
+      "bug": 0.55,
+      "not a bug": 0.1
+    },
+    "606": {
+      "question": 0.6,
+      "enhancement": 0.45,
+      "upstream bug": 0.35,
+      "not a bug": 0.25,
+      "documentation issue": 0.15
+    },
+    "607": {
+      "upstream bug": 0.6,
+      "bug": 0.3,
+      "not a bug": 0.15
+    },
+    "608": {
+      "question": 0.6,
+      "enhancement": 0.35
+    },
+    "609": {
+      "bug": 0.6,
+      "not a bug": 0.3,
+      "upstream bug": 0.2
+    },
+    "610": {
+      "question": 0.8,
+      "enhancement": 0.3,
+      "not a bug": 0.2
+    },
+    "611": {
+      "question": 0.8,
+      "not a bug": 0.3,
+      "upstream bug": 0.15
+    },
+    "612": {
+      "question": 0.8,
+      "enhancement": 0.25,
+      "documentation issue": 0.15
+    },
+    "613": {
+      "question": 0.9
+    },
+    "614": {
+      "question": 0.9,
+      "enhancement": 0.2
+    },
+    "615": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.2
+    },
+    "616": {
+      "upstream bug": 0.35,
+      "bug": 0.3,
+      "question": 0.3,
+      "not a bug": 0.15
+    },
+    "617": {
+      "question": 0.9,
+      "enhancement": 0.2
+    },
+    "619": {
+      "question": 0.6,
+      "not a bug": 0.4
+    },
+    "620": {
+      "question": 0.6,
+      "not a bug": 0.4,
+      "enhancement": 0.15
+    },
+    "621": {
+      "question": 0.85,
+      "not a bug": 0.3,
+      "invalid": 0.1
+    },
+    "622": {
+      "bug": 0.85,
+      "enhancement": 0.2
+    },
+    "623": {
+      "enhancement": 0.7,
+      "bug": 0.3,
+      "question": 0.2
+    },
+    "624": {
+      "question": 0.5,
+      "upstream bug": 0.3,
+      "not a bug": 0.25,
+      "bug": 0.15
+    },
+    "628": {
+      "question": 0.8,
+      "not a bug": 0.15,
+      "enhancement": 0.2
+    },
+    "629": {
+      "bug": 0.7,
+      "documentation issue": 0.2
+    },
+    "630": {
+      "not a bug": 0.6,
+      "documentation issue": 0.35,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "631": {
+      "bug": 0.9
+    },
+    "632": {
+      "question": 0.8,
+      "not a bug": 0.3,
+      "documentation issue": 0.2
+    },
+    "633": {
+      "question": 0.9,
+      "enhancement": 0.2
+    },
+    "634": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "documentation issue": 0.15,
+      "not a bug": 0.2
+    },
+    "635": {
+      "question": 0.85,
+      "enhancement": 0.3,
+      "documentation issue": 0.15
+    },
+    "636": {
+      "question": 0.8,
+      "not a bug": 0.3,
+      "documentation issue": 0.3,
+      "enhancement": 0.1
+    },
+    "637": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "enhancement": 0.2
+    },
+    "638": {
+      "question": 0.85,
+      "documentation issue": 0.15
+    },
+    "639": {
+      "enhancement": 0.4,
+      "not a bug": 0.4,
+      "question": 0.35
+    },
+    "640": {
+      "question": 0.8,
+      "enhancement": 0.3
+    },
+    "641": {
+      "question": 0.6,
+      "not a bug": 0.25,
+      "enhancement": 0.25
+    },
+    "642": {
+      "question": 0.6,
+      "not a bug": 0.5,
+      "upstream bug": 0.25
+    },
+    "643": {
+      "question": 0.8,
+      "not a bug": 0.2,
+      "enhancement": 0.15
+    },
+    "644": {
+      "question": 0.85,
+      "invalid": 0.3,
+      "enhancement": 0.15
+    },
+    "645": {
+      "documentation issue": 0.6,
+      "not a bug": 0.5,
+      "bug": 0.25,
+      "question": 0.3,
+      "enhancement": 0.15
+    },
+    "646": {
+      "question": 0.8,
+      "invalid": 0.35
+    },
+    "647": {
+      "documentation issue": 0.8,
+      "enhancement": 0.35,
+      "invalid": 0.15
+    },
+    "648": {
+      "question": 0.6,
+      "not a bug": 0.4,
+      "invalid": 0.1
+    },
+    "649": {
+      "question": 0.6,
+      "enhancement": 0.35
+    },
+    "650": {
+      "question": 0.8,
+      "enhancement": 0.3,
+      "not a bug": 0.2
+    },
+    "651": {
+      "upstream bug": 0.45,
+      "bug": 0.35,
+      "question": 0.3,
+      "not a bug": 0.15
+    },
+    "653": {
+      "question": 0.85,
+      "enhancement": 0.15
+    },
+    "654": {
+      "question": 0.8,
+      "not a bug": 0.35,
+      "documentation issue": 0.2
+    },
+    "655": {
+      "question": 0.8,
+      "enhancement": 0.3,
+      "documentation issue": 0.35,
+      "not a bug": 0.25
+    },
+    "656": {
+      "upstream bug": 0.55,
+      "question": 0.6,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "657": {
+      "upstream bug": 0.6,
+      "bug": 0.5,
+      "not a bug": 0.1
+    },
+    "658": {
+      "question": 0.8,
+      "not a bug": 0.2,
+      "enhancement": 0.1
+    },
+    "659": {
+      "question": 0.85,
+      "enhancement": 0.15
+    },
+    "660": {
+      "not a bug": 0.55,
+      "question": 0.3,
+      "bug": 0.15
+    },
+    "661": {
+      "bug": 0.5,
+      "question": 0.4,
+      "not a bug": 0.3
+    },
+    "662": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.15
+    },
+    "664": {
+      "question": 0.8,
+      "not a bug": 0.3
+    },
+    "665": {
+      "question": 0.6,
+      "not a bug": 0.4,
+      "enhancement": 0.1
+    },
+    "666": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "upstream bug": 0.2
+    },
+    "667": {
+      "question": 0.6,
+      "invalid": 0.3,
+      "enhancement": 0.15
+    },
+    "668": {
+      "documentation issue": 0.6,
+      "bug": 0.45,
+      "not a bug": 0.2
+    },
+    "669": {
+      "bug": 0.4,
+      "upstream bug": 0.3,
+      "not a bug": 0.3,
+      "question": 0.15
+    },
+    "670": {
+      "not a bug": 0.4,
+      "question": 0.35,
+      "upstream bug": 0.15,
+      "bug": 0.1
+    },
+    "671": {
+      "not a bug": 0.5,
+      "question": 0.4,
+      "invalid": 0.15
+    },
+    "672": {
+      "question": 0.9,
+      "enhancement": 0.15
+    },
+    "673": {
+      "question": 0.75,
+      "not a bug": 0.25,
+      "enhancement": 0.1
+    },
+    "674": {
+      "bug": 0.8,
+      "upstream bug": 0.25,
+      "enhancement": 0.1
+    },
+    "675": {
+      "not a bug": 0.6,
+      "enhancement": 0.25,
+      "bug": 0.2
+    },
+    "677": {
+      "question": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.25,
+      "bug": 0.15
+    },
+    "678": {
+      "question": 0.85,
+      "not a bug": 0.15,
+      "enhancement": 0.1
+    },
+    "680": {
+      "enhancement": 0.9
+    },
+    "681": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.2
+    },
+    "683": {
+      "question": 0.85,
+      "enhancement": 0.2,
+      "invalid": 0.1
+    },
+    "685": {
+      "question": 0.8,
+      "enhancement": 0.35,
+      "not a bug": 0.2
+    },
+    "686": {
+      "bug": 0.7,
+      "not a bug": 0.2
+    },
+    "687": {
+      "question": 0.8,
+      "enhancement": 0.4,
+      "documentation issue": 0.1
+    },
+    "688": {
+      "not a bug": 0.6,
+      "bug": 0.3,
+      "question": 0.25
+    },
+    "689": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "documentation issue": 0.1
+    },
+    "691": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "documentation issue": 0.35,
+      "not a bug": 0.15
+    },
+    "692": {
+      "upstream bug": 0.4,
+      "bug": 0.35,
+      "not a bug": 0.25,
+      "question": 0.15
+    },
+    "693": {
+      "question": 0.85,
+      "not a bug": 0.3
+    },
+    "695": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "invalid": 0.2
+    },
+    "696": {
+      "not a bug": 0.5,
+      "enhancement": 0.4,
+      "upstream bug": 0.2,
+      "documentation issue": 0.2
+    },
+    "697": {
+      "enhancement": 0.6,
+      "question": 0.45,
+      "not a bug": 0.2
+    },
+    "698": {
+      "question": 0.9,
+      "not a bug": 0.2
+    },
+    "699": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "enhancement": 0.15
+    },
+    "700": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.1
+    },
+    "702": {
+      "question": 0.6,
+      "not a bug": 0.4,
+      "upstream bug": 0.2
+    },
+    "703": {
+      "question": 0.9,
+      "enhancement": 0.15
+    },
+    "704": {
+      "question": 0.8,
+      "documentation issue": 0.3,
+      "enhancement": 0.15
+    },
+    "707": {
+      "not a bug": 0.6,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "708": {
+      "question": 0.8,
+      "enhancement": 0.2
+    },
+    "709": {
+      "enhancement": 0.6,
+      "question": 0.6,
+      "documentation issue": 0.1
+    },
+    "710": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "enhancement": 0.1
+    },
+    "711": {
+      "question": 0.35,
+      "bug": 0.3,
+      "not a bug": 0.35,
+      "enhancement": 0.2
+    },
+    "712": {
+      "not a bug": 0.6,
+      "question": 0.55,
+      "invalid": 0.15,
+      "documentation issue": 0.1
+    },
+    "713": {
+      "enhancement": 0.85,
+      "question": 0.15
+    },
+    "714": {
+      "bug": 0.4,
+      "not a bug": 0.35,
+      "upstream bug": 0.2,
+      "question": 0.1
+    },
+    "715": {
+      "question": 0.6,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "716": {
+      "enhancement": 0.7,
+      "question": 0.15
+    },
+    "718": {
+      "question": 0.75,
+      "enhancement": 0.25
+    },
+    "722": {
+      "upstream bug": 0.45,
+      "not a bug": 0.3,
+      "bug": 0.2,
+      "question": 0.1
+    },
+    "723": {
+      "upstream bug": 0.5,
+      "not a bug": 0.25,
+      "bug": 0.2,
+      "question": 0.1
+    },
+    "724": {
+      "bug": 0.8,
+      "enhancement": 0.15
+    },
+    "725": {
+      "upstream bug": 0.35,
+      "not a bug": 0.35,
+      "question": 0.3,
+      "bug": 0.2
+    },
+    "726": {
+      "upstream bug": 0.4,
+      "bug": 0.3,
+      "not a bug": 0.2,
+      "question": 0.15
+    },
+    "727": {
+      "question": 0.8,
+      "not a bug": 0.3,
+      "documentation issue": 0.2,
+      "enhancement": 0.15
+    },
+    "728": {
+      "bug": 0.7,
+      "not a bug": 0.3
+    },
+    "729": {
+      "upstream bug": 0.45,
+      "not a bug": 0.3,
+      "question": 0.15
+    },
+    "730": {
+      "question": 0.6,
+      "not a bug": 0.4
+    },
+    "731": {
+      "question": 0.6,
+      "not a bug": 0.4,
+      "enhancement": 0.15
+    },
+    "732": {
+      "bug": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.1
+    },
+    "733": {
+      "not a bug": 0.7,
+      "documentation issue": 0.3,
+      "question": 0.2
+    },
+    "734": {
+      "question": 0.8,
+      "not a bug": 0.3,
+      "documentation issue": 0.15
+    },
+    "735": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.2
+    },
+    "736": {
+      "not a bug": 0.6,
+      "enhancement": 0.35,
+      "question": 0.15,
+      "bug": 0.12
+    },
+    "738": {
+      "question": 0.85,
+      "documentation issue": 0.2
+    },
+    "739": {
+      "question": 0.5,
+      "not a bug": 0.25,
+      "upstream bug": 0.2,
+      "bug": 0.2
+    },
+    "740": {
+      "question": 0.6,
+      "not a bug": 0.5,
+      "bug": 0.2
+    },
+    "741": {
+      "question": 0.5,
+      "upstream bug": 0.3,
+      "not a bug": 0.3
+    },
+    "742": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "question": 0.1
+    },
+    "743": {
+      "question": 0.85,
+      "enhancement": 0.3,
+      "not a bug": 0.25
+    },
+    "745": {
+      "question": 0.7,
+      "not a bug": 0.35,
+      "upstream bug": 0.25
+    },
+    "746": {
+      "not a bug": 0.7,
+      "question": 0.45
+    },
+    "747": {
+      "question": 0.6,
+      "not a bug": 0.3,
+      "bug": 0.2
+    },
+    "749": {
+      "question": 0.6,
+      "not a bug": 0.4,
+      "enhancement": 0.2
+    },
+    "750": {
+      "question": 0.6,
+      "not a bug": 0.3,
+      "enhancement": 0.1
+    },
+    "751": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "enhancement": 0.15
+    },
+    "758": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "documentation issue": 0.2
+    },
+    "759": {
+      "upstream bug": 0.6,
+      "not a bug": 0.3,
+      "bug": 0.2
+    },
+    "760": {
+      "enhancement": 0.5,
+      "question": 0.6
+    },
+    "762": {
+      "bug": 0.5,
+      "upstream bug": 0.25,
+      "not a bug": 0.2
+    },
+    "768": {
+      "documentation issue": 0.85,
+      "bug": 0.3
+    },
+    "771": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "question": 0.12
+    },
+    "777": {
+      "not a bug": 0.7,
+      "bug": 0.25,
+      "documentation issue": 0.2
+    },
+    "778": {
+      "bug": 0.5,
+      "not a bug": 0.3,
+      "question": 0.2
+    },
+    "779": {
+      "bug": 0.8
+    },
+    "780": {
+      "documentation issue": 0.5,
+      "bug": 0.4,
+      "not a bug": 0.3,
+      "enhancement": 0.1
+    },
+    "785": {
+      "bug": 0.8,
+      "upstream bug": 0.1,
+      "question": 0.1
+    },
+    "789": {
+      "not a bug": 0.8,
+      "question": 0.4
+    },
+    "792": {
+      "upstream bug": 0.55,
+      "bug": 0.35,
+      "not a bug": 0.12
+    },
+    "793": {
+      "upstream bug": 0.5,
+      "bug": 0.35,
+      "not a bug": 0.15
+    },
+    "802": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.15
+    },
+    "803": {
+      "upstream bug": 0.45,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "question": 0.1
+    },
+    "804": {
+      "enhancement": 0.88
+    },
+    "805": {
+      "invalid": 0.6,
+      "not a bug": 0.35,
+      "documentation issue": 0.1
+    },
+    "808": {
+      "not a bug": 0.6,
+      "question": 0.4
+    },
+    "809": {
+      "bug": 0.35,
+      "not a bug": 0.5,
+      "question": 0.3
+    },
+    "811": {
+      "not a bug": 0.55,
+      "question": 0.5
+    },
+    "812": {
+      "bug": 0.5,
+      "upstream bug": 0.4,
+      "not a bug": 0.2
+    },
+    "813": {
+      "documentation issue": 0.9,
+      "bug": 0.2
+    },
+    "814": {
+      "bug": 0.5,
+      "upstream bug": 0.4
+    },
+    "816": {
+      "question": 0.85,
+      "enhancement": 0.15
+    },
+    "818": {
+      "bug": 0.92
+    },
+    "822": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.2
+    },
+    "823": {
+      "not a bug": 0.35,
+      "bug": 0.3,
+      "upstream bug": 0.3,
+      "invalid": 0.1
+    },
+    "826": {
+      "not a bug": 0.4,
+      "upstream bug": 0.35,
+      "bug": 0.3
+    },
+    "831": {
+      "bug": 0.7,
+      "not a bug": 0.2
+    },
+    "834": {
+      "bug": 0.5,
+      "enhancement": 0.5
+    },
+    "836": {
+      "enhancement": 0.85
+    },
+    "837": {
+      "bug": 0.6,
+      "documentation issue": 0.4,
+      "not a bug": 0.2
+    },
+    "838": {
+      "bug": 0.7,
+      "not a bug": 0.25
+    },
+    "847": {
+      "enhancement": 0.8,
+      "question": 0.25
+    },
+    "848": {
+      "enhancement": 0.7,
+      "question": 0.25,
+      "not a bug": 0.15
+    },
+    "856": {
+      "upstream bug": 0.45,
+      "not a bug": 0.35,
+      "bug": 0.25
+    },
+    "864": {
+      "bug": 0.9
+    },
+    "866": {
+      "upstream bug": 0.6,
+      "bug": 0.5,
+      "not a bug": 0.1
+    },
+    "871": {
+      "enhancement": 0.85,
+      "question": 0.15
+    },
+    "872": {
+      "question": 0.7,
+      "not a bug": 0.4
+    },
+    "877": {
+      "not a bug": 0.5,
+      "bug": 0.25,
+      "question": 0.15,
+      "documentation issue": 0.1
+    },
+    "878": {
+      "bug": 0.8,
+      "upstream bug": 0.2,
+      "not a bug": 0.1
+    },
+    "879": {
+      "enhancement": 0.9
+    },
+    "885": {
+      "bug": 0.85,
+      "enhancement": 0.25
+    },
+    "886": {
+      "not a bug": 0.6,
+      "question": 0.4
+    },
+    "887": {
+      "not a bug": 0.45,
+      "question": 0.4,
+      "bug": 0.2,
+      "invalid": 0.15
+    },
+    "888": {
+      "bug": 0.7,
+      "enhancement": 0.15
+    },
+    "894": {
+      "bug": 0.8,
+      "not a bug": 0.1
+    },
+    "895": {
+      "bug": 0.6,
+      "upstream bug": 0.3
+    },
+    "896": {
+      "enhancement": 0.7,
+      "not a bug": 0.3,
+      "bug": 0.15
+    },
+    "897": {
+      "not a bug": 0.5,
+      "enhancement": 0.35,
+      "upstream bug": 0.2,
+      "question": 0.2
+    },
+    "899": {
+      "question": 0.8,
+      "enhancement": 0.25,
+      "documentation issue": 0.15
+    },
+    "901": {
+      "upstream bug": 0.55,
+      "bug": 0.45,
+      "not a bug": 0.1
+    },
+    "903": {
+      "enhancement": 0.8,
+      "question": 0.25,
+      "not a bug": 0.1
+    },
+    "904": {
+      "bug": 0.5,
+      "question": 0.35,
+      "enhancement": 0.3,
+      "not a bug": 0.2
+    },
+    "906": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.15
+    },
+    "909": {
+      "question": 0.8,
+      "enhancement": 0.4,
+      "documentation issue": 0.1
+    },
+    "919": {
+      "not a bug": 0.45,
+      "bug": 0.3,
+      "upstream bug": 0.2,
+      "question": 0.2
+    },
+    "920": {
+      "bug": 0.5,
+      "not a bug": 0.4
+    },
+    "921": {
+      "bug": 0.5,
+      "not a bug": 0.3,
+      "upstream bug": 0.2,
+      "question": 0.1
+    },
+    "922": {
+      "bug": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.1
+    },
+    "925": {
+      "bug": 0.4,
+      "question": 0.3,
+      "not a bug": 0.3,
+      "upstream bug": 0.2
+    },
+    "927": {
+      "bug": 0.8,
+      "upstream bug": 0.1
+    },
+    "929": {
+      "upstream bug": 0.5,
+      "bug": 0.6,
+      "not a bug": 0.2,
+      "question": 0.1
+    },
+    "930": {
+      "upstream bug": 0.6,
+      "bug": 0.5
+    },
+    "933": {
+      "question": 0.45,
+      "not a bug": 0.3,
+      "bug": 0.25,
+      "upstream bug": 0.25
+    },
+    "934": {
+      "not a bug": 0.8,
+      "question": 0.35,
+      "enhancement": 0.1
+    },
+    "935": {
+      "question": 0.8,
+      "enhancement": 0.25
+    },
+    "941": {
+      "not a bug": 0.6,
+      "bug": 0.25,
+      "documentation issue": 0.2,
+      "question": 0.15
+    },
+    "943": {
+      "not a bug": 0.5,
+      "documentation issue": 0.45,
+      "bug": 0.3,
+      "enhancement": 0.3,
+      "upstream bug": 0.1
+    },
+    "945": {
+      "enhancement": 0.35,
+      "question": 0.55,
+      "documentation issue": 0.1
+    },
+    "950": {
+      "enhancement": 0.75,
+      "bug": 0.2,
+      "question": 0.1
+    },
+    "953": {
+      "question": 0.55,
+      "enhancement": 0.4,
+      "not a bug": 0.2
+    },
+    "954": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "bug": 0.3,
+      "question": 0.15
+    },
+    "955": {
+      "not a bug": 0.5,
+      "question": 0.45,
+      "invalid": 0.15
+    },
+    "958": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "upstream bug": 0.2,
+      "bug": 0.15
+    },
+    "960": {
+      "bug": 0.4,
+      "not a bug": 0.3,
+      "question": 0.25
+    },
+    "962": {
+      "bug": 0.4,
+      "not a bug": 0.4,
+      "question": 0.2,
+      "upstream bug": 0.15
+    },
+    "972": {
+      "bug": 0.85
+    },
+    "985": {
+      "question": 0.85,
+      "documentation issue": 0.2
+    },
+    "989": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.2
+    },
+    "990": {
+      "upstream bug": 0.45,
+      "not a bug": 0.4,
+      "bug": 0.3,
+      "question": 0.2
+    },
+    "991": {
+      "bug": 0.5,
+      "not a bug": 0.45,
+      "question": 0.3
+    },
+    "993": {
+      "question": 0.6,
+      "not a bug": 0.45,
+      "enhancement": 0.15
+    },
+    "995": {
+      "question": 0.8,
+      "enhancement": 0.25,
+      "not a bug": 0.1
+    },
+    "998": {
+      "bug": 0.5,
+      "documentation issue": 0.45
+    },
+    "1001": {
+      "bug": 0.6,
+      "enhancement": 0.35
+    },
+    "1002": {
+      "enhancement": 0.8,
+      "documentation issue": 0.1
+    },
+    "1007": {
+      "upstream bug": 0.6,
+      "bug": 0.2,
+      "not a bug": 0.15
+    },
+    "1009": {
+      "bug": 0.5,
+      "upstream bug": 0.35,
+      "not a bug": 0.15
+    },
+    "1012": {
+      "question": 0.45,
+      "not a bug": 0.35,
+      "bug": 0.2
+    },
+    "1013": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "bug": 0.2,
+      "upstream bug": 0.12
+    },
+    "1014": {
+      "bug": 0.8,
+      "upstream bug": 0.25
+    },
+    "1016": {
+      "not a bug": 0.4,
+      "enhancement": 0.35,
+      "bug": 0.3,
+      "question": 0.15
+    },
+    "1017": {
+      "question": 0.6,
+      "not a bug": 0.4
+    },
+    "1018": {
+      "enhancement": 0.85,
+      "bug": 0.2,
+      "question": 0.1
+    },
+    "1022": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.1
+    },
+    "1024": {
+      "bug": 0.6,
+      "not a bug": 0.2
+    },
+    "1028": {
+      "not a bug": 0.5,
+      "enhancement": 0.35,
+      "question": 0.25,
+      "documentation issue": 0.1
+    },
+    "1031": {
+      "not a bug": 0.45,
+      "bug": 0.4,
+      "question": 0.15
+    },
+    "1033": {
+      "not a bug": 0.5,
+      "question": 0.55,
+      "bug": 0.25,
+      "upstream bug": 0.15,
+      "enhancement": 0.15
+    },
+    "1035": {
+      "question": 0.8,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "1036": {
+      "upstream bug": 0.55,
+      "bug": 0.4,
+      "not a bug": 0.1
+    },
+    "1037": {
+      "enhancement": 0.8,
+      "bug": 0.25
+    },
+    "1041": {
+      "enhancement": 0.7,
+      "question": 0.35
+    },
+    "1042": {
+      "enhancement": 0.85,
+      "not a bug": 0.15
+    },
+    "1043": {
+      "not a bug": 0.5,
+      "bug": 0.3,
+      "documentation issue": 0.2,
+      "enhancement": 0.1
+    },
+    "1045": {
+      "not a bug": 0.7,
+      "question": 0.25
+    },
+    "1050": {
+      "not a bug": 0.4,
+      "question": 0.3,
+      "bug": 0.25,
+      "invalid": 0.15
+    },
+    "1053": {
+      "bug": 0.8,
+      "upstream bug": 0.15
+    },
+    "1054": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.2
+    },
+    "1056": {
+      "not a bug": 0.5,
+      "invalid": 0.3,
+      "question": 0.3
+    },
+    "1057": {
+      "bug": 0.75,
+      "not a bug": 0.15
+    },
+    "1058": {
+      "enhancement": 0.85,
+      "question": 0.15
+    },
+    "1061": {
+      "upstream bug": 0.45,
+      "not a bug": 0.4,
+      "question": 0.3,
+      "bug": 0.2
+    },
+    "1062": {
+      "upstream bug": 0.45,
+      "not a bug": 0.3,
+      "question": 0.2,
+      "bug": 0.2
+    },
+    "1063": {
+      "enhancement": 0.92,
+      "documentation issue": 0.1
+    },
+    "1064": {
+      "question": 0.5,
+      "enhancement": 0.3,
+      "invalid": 0.15,
+      "not a bug": 0.15
+    },
+    "1066": {
+      "not a bug": 0.6,
+      "question": 0.25,
+      "documentation issue": 0.15
+    },
+    "1067": {
+      "bug": 0.7,
+      "enhancement": 0.3,
+      "upstream bug": 0.15
+    },
+    "1068": {
+      "not a bug": 0.45,
+      "upstream bug": 0.3,
+      "question": 0.2
+    },
+    "1070": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "bug": 0.2
+    },
+    "1076": {
+      "not a bug": 0.6,
+      "question": 0.45
+    },
+    "1078": {
+      "bug": 0.5,
+      "not a bug": 0.2,
+      "upstream bug": 0.2
+    },
+    "1080": {
+      "question": 0.8,
+      "not a bug": 0.15,
+      "enhancement": 0.2
+    },
+    "1081": {
+      "bug": 0.55,
+      "upstream bug": 0.2,
+      "not a bug": 0.15
+    },
+    "1082": {
+      "upstream bug": 0.45,
+      "not a bug": 0.4,
+      "question": 0.3,
+      "bug": 0.2
+    },
+    "1085": {
+      "bug": 0.5,
+      "not a bug": 0.35,
+      "enhancement": 0.25,
+      "documentation issue": 0.2
+    },
+    "1088": {
+      "question": 0.5,
+      "not a bug": 0.4,
+      "bug": 0.15
+    },
+    "1091": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "question": 0.2,
+      "enhancement": 0.15
+    },
+    "1092": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.3
+    },
+    "1095": {
+      "not a bug": 0.4,
+      "bug": 0.35,
+      "upstream bug": 0.25
+    },
+    "1101": {
+      "enhancement": 0.35,
+      "question": 0.6
+    },
+    "1103": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "upstream bug": 0.15
+    },
+    "1106": {
+      "upstream bug": 0.45,
+      "bug": 0.35,
+      "not a bug": 0.2
+    },
+    "1107": {
+      "enhancement": 0.5,
+      "question": 0.5,
+      "not a bug": 0.2
+    },
+    "1108": {
+      "not a bug": 0.45,
+      "upstream bug": 0.25,
+      "question": 0.15,
+      "bug": 0.1
+    },
+    "1111": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "question": 0.3,
+      "bug": 0.25
+    },
+    "1117": {
+      "not a bug": 0.6,
+      "question": 0.25,
+      "bug": 0.15
+    },
+    "1119": {
+      "bug": 0.6,
+      "upstream bug": 0.2,
+      "not a bug": 0.15,
+      "question": 0.1
+    },
+    "1123": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "bug": 0.15
+    },
+    "1124": {
+      "not a bug": 0.7,
+      "question": 0.3
+    },
+    "1125": {
+      "upstream bug": 0.5,
+      "bug": 0.45,
+      "not a bug": 0.2,
+      "question": 0.15
+    },
+    "1127": {
+      "upstream bug": 0.55,
+      "bug": 0.35,
+      "not a bug": 0.15
+    },
+    "1136": {
+      "not a bug": 0.5,
+      "bug": 0.45,
+      "question": 0.15
+    },
+    "1146": {
+      "bug": 0.8,
+      "upstream bug": 0.15
+    },
+    "1147": {
+      "bug": 0.4,
+      "upstream bug": 0.35,
+      "not a bug": 0.3
+    },
+    "1148": {
+      "not a bug": 0.5,
+      "upstream bug": 0.35,
+      "question": 0.12
+    },
+    "1152": {
+      "bug": 0.55,
+      "upstream bug": 0.3,
+      "not a bug": 0.2
+    },
+    "1154": {
+      "bug": 0.4,
+      "upstream bug": 0.4,
+      "not a bug": 0.15
+    },
+    "1155": {
+      "not a bug": 0.8,
+      "question": 0.3,
+      "invalid": 0.15
+    },
+    "1158": {
+      "question": 0.85,
+      "enhancement": 0.15
+    },
+    "1159": {
+      "upstream bug": 0.6,
+      "not a bug": 0.3,
+      "bug": 0.2
+    },
+    "1167": {
+      "not a bug": 0.55,
+      "question": 0.4,
+      "bug": 0.25,
+      "upstream bug": 0.2
+    },
+    "1169": {
+      "upstream bug": 0.6,
+      "bug": 0.25,
+      "not a bug": 0.1
+    },
+    "1178": {
+      "upstream bug": 0.6,
+      "not a bug": 0.35,
+      "bug": 0.2
+    },
+    "1179": {
+      "enhancement": 0.6,
+      "question": 0.5
+    },
+    "1184": {
+      "bug": 0.7,
+      "not a bug": 0.15
+    },
+    "1187": {
+      "question": 0.5,
+      "enhancement": 0.4,
+      "not a bug": 0.2
+    },
+    "1190": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "invalid": 0.25
+    },
+    "1191": {
+      "upstream bug": 0.5,
+      "bug": 0.4,
+      "question": 0.15
+    },
+    "1199": {
+      "bug": 0.75,
+      "upstream bug": 0.3,
+      "not a bug": 0.15
+    },
+    "1209": {
+      "not a bug": 0.7,
+      "question": 0.25
+    },
+    "1210": {
+      "bug": 0.5,
+      "not a bug": 0.3,
+      "question": 0.1
+    },
+    "1212": {
+      "upstream bug": 0.5,
+      "question": 0.35,
+      "bug": 0.3,
+      "not a bug": 0.25
+    },
+    "1219": {
+      "not a bug": 0.5,
+      "upstream bug": 0.25,
+      "bug": 0.2,
+      "question": 0.12
+    },
+    "1226": {
+      "enhancement": 0.45,
+      "not a bug": 0.3,
+      "bug": 0.25
+    },
+    "1227": {
+      "enhancement": 0.6,
+      "bug": 0.4
+    },
+    "1230": {
+      "question": 0.6,
+      "not a bug": 0.4,
+      "enhancement": 0.15
+    },
+    "1232": {
+      "question": 0.55,
+      "enhancement": 0.4,
+      "not a bug": 0.15
+    },
+    "1234": {
+      "bug": 0.6,
+      "upstream bug": 0.25,
+      "not a bug": 0.15
+    },
+    "1236": {
+      "enhancement": 0.85,
+      "documentation issue": 0.15
+    },
+    "1237": {
+      "upstream bug": 0.35,
+      "bug": 0.3,
+      "not a bug": 0.2,
+      "question": 0.1
+    },
+    "1239": {
+      "question": 0.55,
+      "not a bug": 0.45
+    },
+    "1241": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "question": 0.3,
+      "bug": 0.15
+    },
+    "1242": {
+      "not a bug": 0.8,
+      "invalid": 0.15,
+      "enhancement": 0.1
+    },
+    "1244": {
+      "bug": 0.8,
+      "documentation issue": 0.15
+    },
+    "1246": {
+      "not a bug": 0.7,
+      "documentation issue": 0.3,
+      "question": 0.15
+    },
+    "1247": {
+      "bug": 0.5,
+      "upstream bug": 0.35,
+      "not a bug": 0.25
+    },
+    "1252": {
+      "bug": 0.8,
+      "upstream bug": 0.05
+    },
+    "1257": {
+      "question": 0.4,
+      "bug": 0.35,
+      "not a bug": 0.2
+    },
+    "1263": {
+      "not a bug": 0.45,
+      "upstream bug": 0.35,
+      "question": 0.15,
+      "bug": 0.1
+    },
+    "1264": {
+      "not a bug": 0.5,
+      "bug": 0.4,
+      "question": 0.15,
+      "invalid": 0.1
+    },
+    "1266": {
+      "bug": 0.8,
+      "not a bug": 0.2
+    },
+    "1271": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "invalid": 0.15
+    },
+    "1273": {
+      "enhancement": 0.7,
+      "question": 0.15
+    },
+    "1278": {
+      "question": 0.8,
+      "enhancement": 0.2,
+      "invalid": 0.1
+    },
+    "1284": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.15
+    },
+    "1286": {
+      "bug": 0.5,
+      "upstream bug": 0.45
+    },
+    "1287": {
+      "upstream bug": 0.6,
+      "bug": 0.45
+    },
+    "1290": {
+      "bug": 0.5,
+      "upstream bug": 0.35,
+      "not a bug": 0.2
+    },
+    "1291": {
+      "upstream bug": 0.4,
+      "not a bug": 0.3,
+      "bug": 0.2
+    },
+    "1292": {
+      "not a bug": 0.6,
+      "bug": 0.3,
+      "upstream bug": 0.1
+    },
+    "1293": {
+      "enhancement": 0.85,
+      "bug": 0.3
+    },
+    "1296": {
+      "bug": 0.5,
+      "not a bug": 0.4
+    },
+    "1303": {
+      "upstream bug": 0.6,
+      "bug": 0.2,
+      "not a bug": 0.15,
+      "enhancement": 0.15
+    },
+    "1308": {
+      "invalid": 0.35,
+      "question": 0.3,
+      "bug": 0.2,
+      "not a bug": 0.15
+    },
+    "1309": {
+      "enhancement": 0.8,
+      "question": 0.3
+    },
+    "1310": {
+      "enhancement": 0.9,
+      "question": 0.15
+    },
+    "1311": {
+      "not a bug": 0.55,
+      "upstream bug": 0.2,
+      "question": 0.3,
+      "enhancement": 0.25
+    },
+    "1313": {
+      "enhancement": 0.35,
+      "question": 0.3,
+      "invalid": 0.25
+    },
+    "1314": {
+      "not a bug": 0.6,
+      "upstream bug": 0.25,
+      "question": 0.3
+    },
+    "1317": {
+      "upstream bug": 0.45,
+      "not a bug": 0.35,
+      "question": 0.2,
+      "bug": 0.15
+    },
+    "1318": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "invalid": 0.15
+    },
+    "1320": {
+      "bug": 0.35,
+      "not a bug": 0.3,
+      "question": 0.35,
+      "enhancement": 0.15
+    },
+    "1322": {
+      "not a bug": 0.8,
+      "documentation issue": 0.3,
+      "question": 0.2
+    },
+    "1324": {
+      "documentation issue": 0.9,
+      "bug": 0.2
+    },
+    "1328": {
+      "invalid": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "1330": {
+      "question": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "upstream bug": 0.1
+    },
+    "1331": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "upstream bug": 0.1
+    },
+    "1334": {
+      "upstream bug": 0.35,
+      "not a bug": 0.45,
+      "bug": 0.2,
+      "question": 0.2
+    },
+    "1336": {
+      "bug": 0.6,
+      "upstream bug": 0.4,
+      "not a bug": 0.2
+    },
+    "1337": {
+      "bug": 0.4,
+      "not a bug": 0.35,
+      "question": 0.2,
+      "upstream bug": 0.1
+    },
+    "1342": {
+      "not a bug": 0.6,
+      "bug": 0.3,
+      "question": 0.2,
+      "upstream bug": 0.1
+    },
+    "1343": {
+      "question": 0.75,
+      "invalid": 0.35,
+      "not a bug": 0.15
+    },
+    "1351": {
+      "bug": 0.75,
+      "upstream bug": 0.3,
+      "not a bug": 0.1
+    },
+    "1353": {
+      "bug": 0.7,
+      "upstream bug": 0.25,
+      "not a bug": 0.15
+    },
+    "1355": {
+      "not a bug": 0.5,
+      "enhancement": 0.35,
+      "question": 0.1
+    },
+    "1359": {
+      "not a bug": 0.8,
+      "question": 0.3
+    },
+    "1360": {
+      "documentation issue": 0.9
+    },
+    "1364": {
+      "bug": 0.5,
+      "not a bug": 0.35,
+      "documentation issue": 0.2,
+      "question": 0.15
+    },
+    "1371": {
+      "not a bug": 0.45,
+      "upstream bug": 0.4,
+      "bug": 0.15
+    },
+    "1376": {
+      "enhancement": 0.7,
+      "question": 0.35,
+      "invalid": 0.1
+    },
+    "1377": {
+      "enhancement": 0.45,
+      "not a bug": 0.4,
+      "question": 0.3,
+      "upstream bug": 0.15
+    },
+    "1384": {
+      "not a bug": 0.6,
+      "upstream bug": 0.25,
+      "question": 0.12
+    },
+    "1387": {
+      "not a bug": 0.6,
+      "upstream bug": 0.3,
+      "question": 0.3,
+      "bug": 0.2
+    },
+    "1388": {
+      "bug": 0.6,
+      "upstream bug": 0.35,
+      "not a bug": 0.1
+    },
+    "1389": {
+      "upstream bug": 0.5,
+      "bug": 0.4,
+      "not a bug": 0.25
+    },
+    "1390": {
+      "upstream bug": 0.4,
+      "bug": 0.3,
+      "not a bug": 0.3,
+      "question": 0.15
+    },
+    "1391": {
+      "not a bug": 0.45,
+      "upstream bug": 0.25,
+      "question": 0.2,
+      "bug": 0.15,
+      "invalid": 0.1
+    },
+    "1392": {
+      "bug": 0.5,
+      "not a bug": 0.35,
+      "upstream bug": 0.1
+    },
+    "1396": {
+      "question": 0.8,
+      "not a bug": 0.2
+    },
+    "1397": {
+      "upstream bug": 0.45,
+      "not a bug": 0.5,
+      "question": 0.1
+    },
+    "1398": {
+      "enhancement": 0.6,
+      "not a bug": 0.3,
+      "bug": 0.2
+    },
+    "1399": {
+      "not a bug": 0.8,
+      "question": 0.35
+    },
+    "1400": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "documentation issue": 0.2,
+      "bug": 0.15
+    },
+    "1401": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "enhancement": 0.15
+    },
+    "1402": {
+      "upstream bug": 0.6,
+      "bug": 0.4,
+      "not a bug": 0.2
+    },
+    "1408": {
+      "enhancement": 0.85,
+      "question": 0.3
+    },
+    "1411": {
+      "upstream bug": 0.4,
+      "not a bug": 0.3,
+      "bug": 0.25
+    },
+    "1414": {
+      "not a bug": 0.4,
+      "upstream bug": 0.25,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "1415": {
+      "not a bug": 0.4,
+      "question": 0.3,
+      "bug": 0.2,
+      "documentation issue": 0.1
+    },
+    "1416": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "documentation issue": 0.15
+    },
+    "1417": {
+      "bug": 0.7,
+      "not a bug": 0.3,
+      "upstream bug": 0.1
+    },
+    "1418": {
+      "bug": 0.55,
+      "upstream bug": 0.2,
+      "question": 0.2,
+      "not a bug": 0.1
+    },
+    "1419": {
+      "enhancement": 0.6,
+      "question": 0.35
+    },
+    "1430": {
+      "not a bug": 0.5,
+      "bug": 0.3,
+      "upstream bug": 0.2,
+      "question": 0.15
+    },
+    "1433": {
+      "bug": 0.5,
+      "upstream bug": 0.45,
+      "question": 0.1
+    },
+    "1434": {
+      "bug": 0.9
+    },
+    "1435": {
+      "not a bug": 0.45,
+      "upstream bug": 0.3,
+      "enhancement": 0.25,
+      "bug": 0.2
+    },
+    "1436": {
+      "question": 0.85,
+      "documentation issue": 0.1
+    },
+    "1445": {
+      "enhancement": 0.8,
+      "question": 0.35,
+      "upstream bug": 0.1
+    },
+    "1450": {
+      "question": 0.8,
+      "enhancement": 0.25
+    },
+    "1460": {
+      "enhancement": 0.5,
+      "question": 0.6
+    },
+    "1468": {
+      "upstream bug": 0.35,
+      "not a bug": 0.3,
+      "question": 0.2,
+      "bug": 0.15
+    },
+    "1473": {
+      "enhancement": 0.8,
+      "question": 0.2
+    },
+    "1474": {
+      "bug": 0.5,
+      "upstream bug": 0.3,
+      "not a bug": 0.15,
+      "question": 0.2
+    },
+    "1479": {
+      "not a bug": 0.4,
+      "invalid": 0.35,
+      "question": 0.25
+    },
+    "1484": {
+      "bug": 0.6,
+      "documentation issue": 0.6,
+      "enhancement": 0.15,
+      "question": 0.15
+    },
+    "1489": {
+      "upstream bug": 0.45,
+      "not a bug": 0.3,
+      "question": 0.3
+    },
+    "1490": {
+      "bug": 0.5,
+      "upstream bug": 0.35,
+      "not a bug": 0.2
+    },
+    "1491": {
+      "enhancement": 0.8,
+      "question": 0.3
+    },
+    "1494": {
+      "not a bug": 0.55,
+      "question": 0.45,
+      "documentation issue": 0.15
+    },
+    "1503": {
+      "enhancement": 0.4,
+      "not a bug": 0.35,
+      "question": 0.25,
+      "upstream bug": 0.15
+    },
+    "1505": {
+      "bug": 0.6,
+      "upstream bug": 0.35
+    },
+    "1507": {
+      "bug": 0.6,
+      "upstream bug": 0.4
+    },
+    "1509": {
+      "not a bug": 0.45,
+      "bug": 0.35,
+      "question": 0.2
+    },
+    "1510": {
+      "upstream bug": 0.5,
+      "bug": 0.45,
+      "not a bug": 0.3
+    },
+    "1518": {
+      "upstream bug": 0.35,
+      "not a bug": 0.3,
+      "bug": 0.25,
+      "question": 0.15
+    },
+    "1521": {
+      "bug": 0.85,
+      "upstream bug": 0.15
+    },
+    "1523": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "question": 0.3
+    },
+    "1528": {
+      "enhancement": 0.8,
+      "not a bug": 0.2,
+      "bug": 0.15
+    },
+    "1536": {
+      "not a bug": 0.6,
+      "question": 0.4,
+      "bug": 0.2
+    },
+    "1537": {
+      "invalid": 0.8,
+      "not a bug": 0.35,
+      "documentation issue": 0.2
+    },
+    "1542": {
+      "bug": 0.5,
+      "upstream bug": 0.25,
+      "not a bug": 0.15,
+      "question": 0.12
+    },
+    "1543": {
+      "bug": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.15
+    },
+    "1550": {
+      "bug": 0.85,
+      "enhancement": 0.2
+    },
+    "1552": {
+      "bug": 0.6,
+      "not a bug": 0.25,
+      "question": 0.1
+    },
+    "1555": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "invalid": 0.2
+    },
+    "1557": {
+      "upstream bug": 0.4,
+      "not a bug": 0.45,
+      "enhancement": 0.35,
+      "bug": 0.25
+    },
+    "1562": {
+      "enhancement": 0.6,
+      "not a bug": 0.35,
+      "question": 0.15
+    },
+    "1578": {
+      "enhancement": 0.7,
+      "question": 0.4
+    },
+    "1583": {
+      "bug": 0.8,
+      "upstream bug": 0.1
+    },
+    "1587": {
+      "not a bug": 0.5,
+      "bug": 0.35,
+      "upstream bug": 0.2,
+      "question": 0.1
+    },
+    "1588": {
+      "not a bug": 0.6,
+      "bug": 0.35,
+      "documentation issue": 0.35
+    },
+    "1589": {
+      "question": 0.6,
+      "not a bug": 0.4
+    },
+    "1591": {
+      "bug": 0.45,
+      "enhancement": 0.35,
+      "not a bug": 0.25
+    },
+    "1592": {
+      "bug": 0.5,
+      "not a bug": 0.45,
+      "enhancement": 0.15
+    },
+    "1600": {
+      "question": 0.4,
+      "not a bug": 0.3,
+      "bug": 0.25,
+      "upstream bug": 0.2
+    },
+    "1601": {
+      "enhancement": 0.6,
+      "not a bug": 0.3,
+      "upstream bug": 0.2,
+      "bug": 0.15
+    },
+    "1602": {
+      "not a bug": 0.4,
+      "bug": 0.35,
+      "question": 0.2,
+      "upstream bug": 0.15
+    },
+    "1604": {
+      "bug": 0.5,
+      "upstream bug": 0.35,
+      "not a bug": 0.1
+    },
+    "1605": {
+      "bug": 0.6,
+      "not a bug": 0.35,
+      "documentation issue": 0.3
+    },
+    "1606": {
+      "bug": 0.8
+    },
+    "1607": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "upstream bug": 0.2
+    },
+    "1609": {
+      "enhancement": 0.85,
+      "invalid": 0.1
+    },
+    "1611": {
+      "not a bug": 0.45,
+      "question": 0.45,
+      "documentation issue": 0.1
+    },
+    "1615": {
+      "bug": 0.4,
+      "not a bug": 0.35,
+      "upstream bug": 0.25
+    },
+    "1616": {
+      "not a bug": 0.6,
+      "bug": 0.25,
+      "upstream bug": 0.2
+    },
+    "1617": {
+      "question": 0.5,
+      "not a bug": 0.3,
+      "invalid": 0.2,
+      "bug": 0.1
+    },
+    "1620": {
+      "bug": 0.7,
+      "upstream bug": 0.25,
+      "not a bug": 0.1
+    },
+    "1621": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.2
+    },
+    "1624": {
+      "not a bug": 0.6,
+      "question": 0.2,
+      "upstream bug": 0.12
+    },
+    "1626": {
+      "upstream bug": 0.4,
+      "not a bug": 0.25,
+      "bug": 0.15
+    },
+    "1628": {
+      "upstream bug": 0.5,
+      "bug": 0.25,
+      "not a bug": 0.15
+    },
+    "1632": {
+      "question": 0.85,
+      "enhancement": 0.2
+    },
+    "1635": {
+      "question": 0.6,
+      "not a bug": 0.25,
+      "enhancement": 0.15
+    },
+    "1639": {
+      "not a bug": 0.85,
+      "question": 0.25
+    },
+    "1641": {
+      "enhancement": 0.8,
+      "documentation issue": 0.15,
+      "question": 0.2
+    },
+    "1644": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.1
+    },
+    "1645": {
+      "bug": 0.8,
+      "documentation issue": 0.3,
+      "not a bug": 0.1
+    },
+    "1646": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "question": 0.25,
+      "bug": 0.15
+    },
+    "1649": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.15
+    },
+    "1651": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "bug": 0.2,
+      "invalid": 0.1
+    },
+    "1652": {
+      "bug": 0.5,
+      "not a bug": 0.3,
+      "documentation issue": 0.3,
+      "upstream bug": 0.15
+    },
+    "1664": {
+      "not a bug": 0.45,
+      "upstream bug": 0.35,
+      "bug": 0.3
+    },
+    "1683": {
+      "bug": 0.7,
+      "not a bug": 0.2
+    },
+    "1684": {
+      "bug": 0.55,
+      "upstream bug": 0.3,
+      "not a bug": 0.2,
+      "question": 0.1
+    },
+    "1686": {
+      "bug": 0.8,
+      "enhancement": 0.1
+    },
+    "1690": {
+      "documentation issue": 0.6,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "1693": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.2,
+      "upstream bug": 0.1
+    },
+    "1698": {
+      "enhancement": 0.9
+    },
+    "1701": {
+      "bug": 0.5,
+      "not a bug": 0.35,
+      "upstream bug": 0.25,
+      "question": 0.1
+    },
+    "1711": {
+      "question": 0.5,
+      "not a bug": 0.4,
+      "bug": 0.25
+    },
+    "1712": {
+      "not a bug": 0.6,
+      "question": 0.5,
+      "upstream bug": 0.15,
+      "enhancement": 0.15
+    },
+    "1717": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "question": 0.2
+    },
+    "1718": {
+      "question": 0.45,
+      "not a bug": 0.3,
+      "invalid": 0.3,
+      "enhancement": 0.15
+    },
+    "1719": {
+      "not a bug": 0.5,
+      "question": 0.45,
+      "enhancement": 0.2,
+      "upstream bug": 0.15
+    },
+    "1727": {
+      "question": 0.6,
+      "invalid": 0.3,
+      "enhancement": 0.15
+    },
+    "1728": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "upstream bug": 0.15,
+      "enhancement": 0.15
+    },
+    "1733": {
+      "bug": 0.85,
+      "not a bug": 0.1
+    },
+    "1741": {
+      "not a bug": 0.55,
+      "question": 0.5,
+      "enhancement": 0.15
+    },
+    "1743": {
+      "invalid": 0.45,
+      "documentation issue": 0.4,
+      "not a bug": 0.2
+    },
+    "1745": {
+      "question": 0.8,
+      "enhancement": 0.3,
+      "documentation issue": 0.15
+    },
+    "1746": {
+      "question": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "invalid": 0.1
+    },
+    "1749": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "bug": 0.25,
+      "invalid": 0.1
+    },
+    "1754": {
+      "question": 0.35,
+      "not a bug": 0.35,
+      "bug": 0.3,
+      "invalid": 0.15
+    },
+    "1758": {
+      "not a bug": 0.8,
+      "bug": 0.15,
+      "documentation issue": 0.1
+    },
+    "1761": {
+      "question": 0.6,
+      "enhancement": 0.4,
+      "not a bug": 0.15
+    },
+    "1762": {
+      "enhancement": 0.9,
+      "question": 0.15
+    },
+    "1763": {
+      "not a bug": 0.55,
+      "question": 0.35,
+      "enhancement": 0.2
+    },
+    "1768": {
+      "upstream bug": 0.45,
+      "not a bug": 0.35,
+      "bug": 0.15,
+      "question": 0.1
+    },
+    "1771": {
+      "bug": 0.6,
+      "not a bug": 0.3
+    },
+    "1772": {
+      "not a bug": 0.8,
+      "question": 0.35,
+      "documentation issue": 0.1
+    },
+    "1780": {
+      "upstream bug": 0.45,
+      "enhancement": 0.35,
+      "not a bug": 0.25
+    },
+    "1782": {
+      "bug": 0.8,
+      "not a bug": 0.2
+    },
+    "1787": {
+      "bug": 0.5,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "1788": {
+      "enhancement": 0.85,
+      "bug": 0.15
+    },
+    "1789": {
+      "enhancement": 0.7,
+      "documentation issue": 0.2
+    },
+    "1790": {
+      "enhancement": 0.8,
+      "invalid": 0.1
+    },
+    "1791": {
+      "bug": 0.35,
+      "upstream bug": 0.2,
+      "not a bug": 0.3,
+      "question": 0.2
+    },
+    "1793": {
+      "not a bug": 0.55,
+      "upstream bug": 0.3,
+      "bug": 0.1
+    },
+    "1800": {
+      "upstream bug": 0.4,
+      "not a bug": 0.4,
+      "bug": 0.15
+    },
+    "1805": {
+      "enhancement": 0.45,
+      "not a bug": 0.4,
+      "question": 0.2,
+      "documentation issue": 0.15
+    },
+    "1808": {
+      "documentation issue": 0.35,
+      "not a bug": 0.6,
+      "question": 0.45
+    },
+    "1822": {
+      "documentation issue": 0.55,
+      "not a bug": 0.3,
+      "question": 0.25,
+      "bug": 0.15
+    },
+    "1824": {
+      "bug": 0.65,
+      "upstream bug": 0.35
+    },
+    "1826": {
+      "enhancement": 0.6,
+      "question": 0.5,
+      "not a bug": 0.25
+    },
+    "1828": {
+      "question": 0.6,
+      "not a bug": 0.3,
+      "bug": 0.1
+    },
+    "1830": {
+      "not a bug": 0.5,
+      "question": 0.45,
+      "enhancement": 0.1
+    },
+    "1838": {
+      "not a bug": 0.4,
+      "question": 0.35,
+      "upstream bug": 0.3,
+      "invalid": 0.15
+    },
+    "1854": {
+      "bug": 0.8,
+      "not a bug": 0.2
+    },
+    "1856": {
+      "not a bug": 0.5,
+      "question": 0.4,
+      "enhancement": 0.15,
+      "upstream bug": 0.12
+    },
+    "1863": {
+      "bug": 0.6,
+      "upstream bug": 0.3
+    },
+    "1868": {
+      "upstream bug": 0.55,
+      "bug": 0.4,
+      "not a bug": 0.3,
+      "question": 0.2
+    },
+    "1869": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "question": 0.1,
+      "not a bug": 0.15
+    },
+    "1870": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "documentation issue": 0.2
+    },
+    "1881": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "not a bug": 0.25
+    },
+    "1883": {
+      "question": 0.65,
+      "enhancement": 0.25,
+      "not a bug": 0.15
+    },
+    "1885": {
+      "question": 0.8,
+      "not a bug": 0.35,
+      "enhancement": 0.12
+    },
+    "1886": {
+      "upstream bug": 0.5,
+      "bug": 0.3,
+      "not a bug": 0.15
+    },
+    "1887": {
+      "not a bug": 0.6,
+      "question": 0.5,
+      "enhancement": 0.2
+    },
+    "1888": {
+      "not a bug": 0.6,
+      "question": 0.2,
+      "bug": 0.15,
+      "upstream bug": 0.1
+    },
+    "1890": {
+      "bug": 0.35,
+      "upstream bug": 0.3,
+      "not a bug": 0.3,
+      "question": 0.1
+    },
+    "1891": {
+      "question": 0.85,
+      "enhancement": 0.15
+    },
+    "1893": {
+      "question": 0.7,
+      "enhancement": 0.25
+    },
+    "1907": {
+      "bug": 0.35,
+      "upstream bug": 0.25,
+      "not a bug": 0.3
+    },
+    "1908": {
+      "upstream bug": 0.6,
+      "bug": 0.4
+    },
+    "1909": {
+      "not a bug": 0.5,
+      "bug": 0.35,
+      "documentation issue": 0.3,
+      "question": 0.1
+    },
+    "1911": {
+      "enhancement": 0.85
+    },
+    "1912": {
+      "upstream bug": 0.5,
+      "not a bug": 0.4,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "1913": {
+      "documentation issue": 0.6,
+      "not a bug": 0.35,
+      "enhancement": 0.2
+    },
+    "1916": {
+      "upstream bug": 0.4,
+      "bug": 0.35,
+      "not a bug": 0.25,
+      "question": 0.1
+    },
+    "1917": {
+      "enhancement": 0.85,
+      "bug": 0.15
+    },
+    "1918": {
+      "bug": 0.6,
+      "not a bug": 0.3,
+      "upstream bug": 0.1
+    },
+    "1919": {
+      "not a bug": 0.35,
+      "question": 0.45,
+      "upstream bug": 0.3,
+      "bug": 0.2
+    },
+    "1921": {
+      "not a bug": 0.7,
+      "question": 0.25,
+      "documentation issue": 0.15
+    },
+    "1927": {
+      "question": 0.8,
+      "enhancement": 0.25
+    },
+    "1933": {
+      "question": 0.6,
+      "upstream bug": 0.3,
+      "bug": 0.2,
+      "not a bug": 0.2,
+      "enhancement": 0.2
+    },
+    "1935": {
+      "bug": 0.45,
+      "not a bug": 0.3,
+      "enhancement": 0.3,
+      "question": 0.2
+    },
+    "1936": {
+      "bug": 0.75,
+      "upstream bug": 0.15,
+      "not a bug": 0.1
+    },
+    "1937": {
+      "bug": 0.4,
+      "upstream bug": 0.35,
+      "not a bug": 0.25,
+      "invalid": 0.15
+    },
+    "1940": {
+      "question": 0.8,
+      "invalid": 0.2
+    },
+    "1941": {
+      "upstream bug": 0.5,
+      "bug": 0.5,
+      "not a bug": 0.15,
+      "question": 0.1
+    },
+    "1943": {
+      "upstream bug": 0.6,
+      "not a bug": 0.35,
+      "question": 0.15
+    },
+    "1945": {
+      "upstream bug": 0.6,
+      "bug": 0.5,
+      "not a bug": 0.1
+    },
+    "1946": {
+      "documentation issue": 0.8,
+      "bug": 0.3
+    },
+    "1947": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.2,
+      "enhancement": 0.15
+    },
+    "1954": {
+      "question": 0.6,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "1959": {
+      "enhancement": 0.8,
+      "not a bug": 0.25,
+      "question": 0.2
+    },
+    "1965": {
+      "upstream bug": 0.5,
+      "bug": 0.5,
+      "not a bug": 0.25,
+      "question": 0.15
+    },
+    "1966": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "question": 0.3
+    },
+    "1968": {
+      "not a bug": 0.7,
+      "question": 0.25,
+      "documentation issue": 0.15
+    },
+    "1971": {
+      "bug": 0.5,
+      "upstream bug": 0.45
+    },
+    "1975": {
+      "documentation issue": 0.85,
+      "not a bug": 0.2,
+      "bug": 0.1
+    },
+    "1977": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "bug": 0.2
+    },
+    "1988": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "upstream bug": 0.15,
+      "bug": 0.1
+    },
+    "1989": {
+      "not a bug": 0.55,
+      "question": 0.35,
+      "documentation issue": 0.15
+    },
+    "1994": {
+      "documentation issue": 0.45,
+      "enhancement": 0.3,
+      "question": 0.3,
+      "not a bug": 0.15
+    },
+    "1995": {
+      "not a bug": 0.6,
+      "question": 0.4,
+      "enhancement": 0.2,
+      "upstream bug": 0.15
+    },
+    "2007": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "enhancement": 0.25,
+      "bug": 0.2
+    },
+    "2011": {
+      "enhancement": 0.9,
+      "question": 0.2
+    },
+    "2013": {
+      "not a bug": 0.5,
+      "bug": 0.3,
+      "question": 0.2
+    },
+    "2021": {
+      "not a bug": 0.75,
+      "question": 0.25,
+      "documentation issue": 0.12
+    },
+    "2023": {
+      "question": 0.6,
+      "invalid": 0.3,
+      "enhancement": 0.15
+    },
+    "2033": {
+      "enhancement": 0.5,
+      "question": 0.5
+    },
+    "2039": {
+      "bug": 0.9,
+      "enhancement": 0.1
+    },
+    "2045": {
+      "bug": 0.55,
+      "upstream bug": 0.45,
+      "not a bug": 0.15
+    },
+    "2048": {
+      "bug": 0.6,
+      "upstream bug": 0.35,
+      "not a bug": 0.12
+    },
+    "2057": {
+      "bug": 0.45,
+      "upstream bug": 0.4,
+      "not a bug": 0.12
+    },
+    "2058": {
+      "not a bug": 0.6,
+      "question": 0.4,
+      "bug": 0.2
+    },
+    "2061": {
+      "documentation issue": 0.85,
+      "not a bug": 0.1
+    },
+    "2062": {
+      "bug": 0.4,
+      "upstream bug": 0.3,
+      "not a bug": 0.3,
+      "question": 0.1
+    },
+    "2064": {
+      "question": 0.7,
+      "enhancement": 0.3,
+      "documentation issue": 0.35
+    },
+    "2076": {
+      "upstream bug": 0.45,
+      "bug": 0.35,
+      "question": 0.25
+    },
+    "2077": {
+      "question": 0.6,
+      "enhancement": 0.35
+    },
+    "2078": {
+      "question": 0.7,
+      "not a bug": 0.2,
+      "enhancement": 0.12
+    },
+    "2083": {
+      "not a bug": 0.4,
+      "question": 0.3,
+      "bug": 0.35,
+      "upstream bug": 0.1
+    },
+    "2086": {
+      "not a bug": 0.6,
+      "bug": 0.25,
+      "upstream bug": 0.15
+    },
+    "2087": {
+      "bug": 0.5,
+      "upstream bug": 0.35,
+      "not a bug": 0.1
+    },
+    "2088": {
+      "bug": 0.8,
+      "upstream bug": 0.15
+    },
+    "2092": {
+      "enhancement": 0.6,
+      "bug": 0.35,
+      "upstream bug": 0.15,
+      "question": 0.15
+    },
+    "2093": {
+      "upstream bug": 0.6,
+      "bug": 0.3,
+      "not a bug": 0.15
+    },
+    "2094": {
+      "bug": 0.5,
+      "not a bug": 0.2,
+      "enhancement": 0.15,
+      "upstream bug": 0.1
+    },
+    "2095": {
+      "upstream bug": 0.4,
+      "bug": 0.35,
+      "not a bug": 0.25
+    },
+    "2098": {
+      "not a bug": 0.6,
+      "enhancement": 0.6,
+      "documentation issue": 0.15
+    },
+    "2100": {
+      "question": 0.7,
+      "not a bug": 0.25,
+      "enhancement": 0.1
+    },
+    "2108": {
+      "not a bug": 0.4,
+      "upstream bug": 0.35,
+      "bug": 0.3
+    },
+    "2110": {
+      "bug": 0.4,
+      "not a bug": 0.3,
+      "upstream bug": 0.25
+    },
+    "2123": {
+      "upstream bug": 0.5,
+      "bug": 0.4,
+      "not a bug": 0.35,
+      "question": 0.15
+    },
+    "2130": {
+      "question": 0.6,
+      "not a bug": 0.25,
+      "enhancement": 0.1
+    },
+    "2131": {
+      "not a bug": 0.5,
+      "upstream bug": 0.35,
+      "bug": 0.3,
+      "question": 0.2
+    },
+    "2138": {
+      "question": 0.45,
+      "not a bug": 0.3,
+      "upstream bug": 0.2
+    },
+    "2141": {
+      "upstream bug": 0.55,
+      "not a bug": 0.3,
+      "bug": 0.15
+    },
+    "2142": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "bug": 0.12
+    },
+    "2144": {
+      "bug": 0.8,
+      "not a bug": 0.15
+    },
+    "2145": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.25,
+      "upstream bug": 0.1
+    },
+    "2146": {
+      "upstream bug": 0.35,
+      "bug": 0.6,
+      "not a bug": 0.2
+    },
+    "2161": {
+      "enhancement": 0.85,
+      "question": 0.2
+    },
+    "2173": {
+      "bug": 0.85,
+      "upstream bug": 0.15
+    },
+    "2176": {
+      "bug": 0.5,
+      "not a bug": 0.35,
+      "upstream bug": 0.1
+    },
+    "2179": {
+      "documentation issue": 0.85,
+      "not a bug": 0.5,
+      "question": 0.2
+    },
+    "2183": {
+      "enhancement": 0.8,
+      "question": 0.15
+    },
+    "2186": {
+      "not a bug": 0.8,
+      "question": 0.15
+    },
+    "2190": {
+      "question": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.15,
+      "upstream bug": 0.05
+    },
+    "2196": {
+      "upstream bug": 0.6,
+      "bug": 0.3,
+      "not a bug": 0.15,
+      "question": 0.15
+    },
+    "2201": {
+      "not a bug": 0.35,
+      "upstream bug": 0.3,
+      "question": 0.35,
+      "bug": 0.2
+    },
+    "2203": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.25
+    },
+    "2211": {
+      "enhancement": 0.8,
+      "question": 0.25
+    },
+    "2218": {
+      "enhancement": 0.6,
+      "not a bug": 0.45
+    },
+    "2233": {
+      "question": 0.5,
+      "enhancement": 0.3,
+      "invalid": 0.3
+    },
+    "2235": {
+      "not a bug": 0.8,
+      "question": 0.35,
+      "documentation issue": 0.15
+    },
+    "2244": {
+      "question": 0.6,
+      "enhancement": 0.5,
+      "not a bug": 0.3
+    },
+    "2247": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.25
+    },
+    "2250": {
+      "documentation issue": 0.9,
+      "enhancement": 0.1
+    },
+    "2251": {
+      "upstream bug": 0.5,
+      "bug": 0.35,
+      "not a bug": 0.15
+    },
+    "2257": {
+      "enhancement": 0.8,
+      "question": 0.35
+    },
+    "2264": {
+      "question": 0.85,
+      "not a bug": 0.2
+    },
+    "2265": {
+      "upstream bug": 0.6,
+      "not a bug": 0.3,
+      "question": 0.2
+    },
+    "2275": {
+      "documentation issue": 0.9,
+      "enhancement": 0.15
+    },
+    "2288": {
+      "question": 0.6,
+      "not a bug": 0.5,
+      "documentation issue": 0.15,
+      "bug": 0.15
+    },
+    "2290": {
+      "not a bug": 0.5,
+      "enhancement": 0.3,
+      "question": 0.25,
+      "upstream bug": 0.1
+    },
+    "2294": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.1
+    },
+    "2295": {
+      "enhancement": 0.55,
+      "question": 0.4,
+      "not a bug": 0.3
+    },
+    "2298": {
+      "upstream bug": 0.4,
+      "not a bug": 0.4,
+      "bug": 0.15
+    },
+    "2300": {
+      "upstream bug": 0.55,
+      "question": 0.3,
+      "not a bug": 0.25,
+      "bug": 0.2
+    },
+    "2307": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "invalid": 0.15
+    },
+    "2311": {
+      "question": 0.5,
+      "not a bug": 0.35,
+      "enhancement": 0.2,
+      "invalid": 0.12
+    },
+    "2318": {
+      "upstream bug": 0.6,
+      "not a bug": 0.35,
+      "bug": 0.2
+    },
+    "2331": {
+      "not a bug": 0.6,
+      "bug": 0.2,
+      "question": 0.2
+    },
+    "2334": {
+      "question": 0.7,
+      "not a bug": 0.3,
+      "documentation issue": 0.15
+    },
+    "2345": {
+      "enhancement": 0.85,
+      "bug": 0.25
+    },
+    "2346": {
+      "question": 0.45,
+      "enhancement": 0.4,
+      "invalid": 0.15
+    },
+    "2348": {
+      "bug": 0.4,
+      "not a bug": 0.35,
+      "upstream bug": 0.3,
+      "documentation issue": 0.15,
+      "question": 0.12
+    },
+    "2349": {
+      "enhancement": 0.7,
+      "question": 0.15,
+      "documentation issue": 0.1
+    },
+    "2360": {
+      "upstream bug": 0.6,
+      "not a bug": 0.4,
+      "question": 0.15
+    },
+    "2365": {
+      "question": 0.4,
+      "invalid": 0.3,
+      "bug": 0.25,
+      "not a bug": 0.2
+    },
+    "2375": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "not a bug": 0.2
+    },
+    "2377": {
+      "upstream bug": 0.6,
+      "bug": 0.2,
+      "not a bug": 0.15
+    },
+    "2386": {
+      "enhancement": 0.85,
+      "question": 0.2
+    },
+    "2387": {
+      "enhancement": 0.8,
+      "question": 0.2
+    },
+    "2388": {
+      "enhancement": 0.85,
+      "invalid": 0.2
+    },
+    "2391": {
+      "bug": 0.35,
+      "not a bug": 0.3,
+      "upstream bug": 0.15,
+      "question": 0.15
+    },
+    "2392": {
+      "not a bug": 0.5,
+      "question": 0.4,
+      "bug": 0.15,
+      "invalid": 0.1
+    },
+    "2393": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "enhancement": 0.2
+    },
+    "2398": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "not a bug": 0.25,
+      "invalid": 0.15
+    },
+    "2400": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.1
+    },
+    "2404": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.15
+    },
+    "2410": {
+      "not a bug": 0.6,
+      "question": 0.35
+    },
+    "2411": {
+      "enhancement": 0.85,
+      "question": 0.1
+    },
+    "2414": {
+      "invalid": 0.5,
+      "not a bug": 0.3,
+      "question": 0.25,
+      "enhancement": 0.1
+    },
+    "2417": {
+      "enhancement": 0.8,
+      "question": 0.1
+    },
+    "2418": {
+      "question": 0.5,
+      "enhancement": 0.35,
+      "not a bug": 0.3
+    },
+    "2427": {
+      "not a bug": 0.55,
+      "documentation issue": 0.4,
+      "enhancement": 0.15
+    },
+    "2428": {
+      "not a bug": 0.6,
+      "upstream bug": 0.2,
+      "question": 0.15
+    },
+    "2430": {
+      "bug": 0.9
+    },
+    "2434": {
+      "not a bug": 0.5,
+      "bug": 0.3,
+      "documentation issue": 0.2
+    },
+    "2442": {
+      "enhancement": 0.6,
+      "invalid": 0.15,
+      "question": 0.1
+    },
+    "2444": {
+      "not a bug": 0.6,
+      "question": 0.45,
+      "enhancement": 0.15
+    },
+    "2451": {
+      "not a bug": 0.7,
+      "question": 0.2,
+      "documentation issue": 0.1
+    },
+    "2460": {
+      "upstream bug": 0.3,
+      "bug": 0.3,
+      "not a bug": 0.25,
+      "question": 0.1
+    },
+    "2462": {
+      "upstream bug": 0.6,
+      "bug": 0.5,
+      "not a bug": 0.1
+    },
+    "2468": {
+      "bug": 0.55,
+      "upstream bug": 0.4,
+      "not a bug": 0.1
+    },
+    "2479": {
+      "bug": 0.6,
+      "not a bug": 0.25,
+      "upstream bug": 0.1
+    },
+    "2480": {
+      "documentation issue": 0.85,
+      "bug": 0.2
+    },
+    "2482": {
+      "upstream bug": 0.45,
+      "not a bug": 0.35,
+      "bug": 0.15
+    },
+    "2483": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "documentation issue": 0.12
+    },
+    "2491": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "2495": {
+      "not a bug": 0.5,
+      "question": 0.45,
+      "documentation issue": 0.15
+    },
+    "2496": {
+      "not a bug": 0.6,
+      "upstream bug": 0.3,
+      "question": 0.1
+    },
+    "2500": {
+      "documentation issue": 0.7,
+      "not a bug": 0.3,
+      "question": 0.2
+    },
+    "2501": {
+      "bug": 0.5,
+      "not a bug": 0.25,
+      "upstream bug": 0.15,
+      "documentation issue": 0.12
+    },
+    "2504": {
+      "question": 0.8,
+      "enhancement": 0.2,
+      "not a bug": 0.15
+    },
+    "2506": {
+      "bug": 0.6,
+      "upstream bug": 0.3
+    },
+    "2510": {
+      "not a bug": 0.6,
+      "documentation issue": 0.25,
+      "bug": 0.2
+    },
+    "2515": {
+      "bug": 0.5,
+      "not a bug": 0.3,
+      "question": 0.15,
+      "upstream bug": 0.1
+    },
+    "2521": {
+      "not a bug": 0.7,
+      "bug": 0.2,
+      "enhancement": 0.15
+    },
+    "2522": {
+      "bug": 0.9
+    },
+    "2525": {
+      "enhancement": 0.8,
+      "question": 0.25,
+      "upstream bug": 0.1
+    },
+    "2531": {
+      "upstream bug": 0.5,
+      "question": 0.4,
+      "not a bug": 0.3,
+      "bug": 0.15
+    },
+    "2533": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.2
+    },
+    "2535": {
+      "question": 0.8,
+      "not a bug": 0.1
+    },
+    "2537": {
+      "bug": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.12
+    },
+    "2539": {
+      "upstream bug": 0.5,
+      "bug": 0.35,
+      "enhancement": 0.3
+    },
+    "2542": {
+      "bug": 0.85,
+      "documentation issue": 0.1
+    },
+    "2548": {
+      "upstream bug": 0.6,
+      "bug": 0.4
+    },
+    "2556": {
+      "bug": 0.8,
+      "upstream bug": 0.2
+    },
+    "2559": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.15
+    },
+    "2560": {
+      "documentation issue": 0.9,
+      "bug": 0.35
+    },
+    "2561": {
+      "not a bug": 0.45,
+      "enhancement": 0.3,
+      "bug": 0.2,
+      "question": 0.12
+    },
+    "2565": {
+      "not a bug": 0.5,
+      "bug": 0.25,
+      "question": 0.15,
+      "upstream bug": 0.1
+    },
+    "2568": {
+      "not a bug": 0.7,
+      "question": 0.35,
+      "documentation issue": 0.12
+    },
+    "2580": {
+      "upstream bug": 0.4,
+      "bug": 0.35,
+      "not a bug": 0.2,
+      "question": 0.1
+    },
+    "2592": {
+      "enhancement": 0.85
+    },
+    "2595": {
+      "question": 0.5,
+      "not a bug": 0.4,
+      "invalid": 0.15
+    },
+    "2596": {
+      "upstream bug": 0.6,
+      "bug": 0.3
+    },
+    "2602": {
+      "question": 0.7,
+      "enhancement": 0.2,
+      "not a bug": 0.15
+    },
+    "2603": {
+      "question": 0.8,
+      "enhancement": 0.25,
+      "documentation issue": 0.15
+    },
+    "2618": {
+      "not a bug": 0.4,
+      "bug": 0.3,
+      "upstream bug": 0.25,
+      "question": 0.15
+    },
+    "2625": {
+      "upstream bug": 0.6,
+      "not a bug": 0.3,
+      "question": 0.1
+    },
+    "2635": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.1
+    },
+    "2643": {
+      "enhancement": 0.55,
+      "question": 0.4,
+      "upstream bug": 0.1
+    },
+    "2652": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "bug": 0.2,
+      "upstream bug": 0.1
+    },
+    "2660": {
+      "enhancement": 0.85,
+      "question": 0.1
+    },
+    "2668": {
+      "not a bug": 0.6,
+      "enhancement": 0.3,
+      "question": 0.2
+    },
+    "2674": {
+      "enhancement": 0.6,
+      "upstream bug": 0.5,
+      "not a bug": 0.3
+    },
+    "2707": {
+      "question": 0.6,
+      "not a bug": 0.5,
+      "invalid": 0.15
+    },
+    "2710": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "bug": 0.15
+    },
+    "2721": {
+      "enhancement": 0.6,
+      "question": 0.4,
+      "not a bug": 0.2,
+      "documentation issue": 0.15
+    },
+    "2723": {
+      "question": 0.45,
+      "not a bug": 0.35,
+      "enhancement": 0.4,
+      "bug": 0.2
+    },
+    "2730": {
+      "enhancement": 0.5,
+      "not a bug": 0.4,
+      "upstream bug": 0.15,
+      "documentation issue": 0.15
+    },
+    "2732": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "not a bug": 0.15
+    },
+    "2736": {
+      "bug": 0.6,
+      "not a bug": 0.2,
+      "upstream bug": 0.1
+    },
+    "2738": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "documentation issue": 0.1
+    },
+    "2742": {
+      "upstream bug": 0.6,
+      "bug": 0.5
+    },
+    "2745": {
+      "not a bug": 0.7,
+      "question": 0.25,
+      "documentation issue": 0.15
+    },
+    "2750": {
+      "not a bug": 0.5,
+      "enhancement": 0.3,
+      "question": 0.2,
+      "bug": 0.15
+    },
+    "2755": {
+      "upstream bug": 0.55,
+      "not a bug": 0.3,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "2758": {
+      "not a bug": 0.6,
+      "question": 0.5
+    },
+    "2760": {
+      "bug": 0.45,
+      "not a bug": 0.35,
+      "upstream bug": 0.15,
+      "question": 0.12
+    },
+    "2762": {
+      "not a bug": 0.5,
+      "upstream bug": 0.3,
+      "bug": 0.15,
+      "question": 0.1
+    },
+    "2763": {
+      "upstream bug": 0.55,
+      "not a bug": 0.35
+    },
+    "2771": {
+      "bug": 0.8,
+      "upstream bug": 0.15
+    },
+    "2779": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "bug": 0.1
+    },
+    "2785": {
+      "upstream bug": 0.6,
+      "bug": 0.25
+    },
+    "2789": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "enhancement": 0.2,
+      "upstream bug": 0.15
+    },
+    "2790": {
+      "not a bug": 0.55,
+      "enhancement": 0.3,
+      "question": 0.2,
+      "bug": 0.15
+    },
+    "2797": {
+      "enhancement": 0.6,
+      "not a bug": 0.3,
+      "question": 0.12
+    },
+    "2799": {
+      "not a bug": 0.45,
+      "upstream bug": 0.3,
+      "bug": 0.2
+    },
+    "2800": {
+      "bug": 0.6,
+      "documentation issue": 0.4,
+      "upstream bug": 0.3
+    },
+    "2801": {
+      "enhancement": 0.8,
+      "question": 0.15
+    },
+    "2802": {
+      "question": 0.6,
+      "enhancement": 0.4,
+      "documentation issue": 0.1
+    },
+    "2810": {
+      "not a bug": 0.5,
+      "question": 0.2,
+      "upstream bug": 0.2,
+      "bug": 0.1
+    },
+    "2812": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "question": 0.1
+    },
+    "2814": {
+      "upstream bug": 0.3,
+      "not a bug": 0.35,
+      "enhancement": 0.25,
+      "question": 0.15
+    },
+    "2817": {
+      "bug": 0.6,
+      "enhancement": 0.3,
+      "documentation issue": 0.2
+    },
+    "2835": {
+      "enhancement": 0.8,
+      "question": 0.2
+    },
+    "2842": {
+      "bug": 0.55,
+      "documentation issue": 0.25,
+      "not a bug": 0.2,
+      "enhancement": 0.15
+    },
+    "2847": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "documentation issue": 0.1
+    },
+    "2855": {
+      "question": 0.8,
+      "enhancement": 0.3,
+      "documentation issue": 0.15
+    },
+    "2865": {
+      "not a bug": 0.5,
+      "enhancement": 0.3,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "2878": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "bug": 0.15,
+      "upstream bug": 0.15,
+      "invalid": 0.15
+    },
+    "2892": {
+      "not a bug": 0.55,
+      "enhancement": 0.3,
+      "bug": 0.2,
+      "upstream bug": 0.15
+    },
+    "2893": {
+      "upstream bug": 0.55,
+      "not a bug": 0.3,
+      "bug": 0.1
+    },
+    "2894": {
+      "enhancement": 0.6,
+      "question": 0.5,
+      "not a bug": 0.2
+    },
+    "2903": {
+      "bug": 0.7,
+      "not a bug": 0.15
+    },
+    "2904": {
+      "upstream bug": 0.8,
+      "bug": 0.2,
+      "not a bug": 0.1
+    },
+    "2906": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "bug": 0.15
+    },
+    "2908": {
+      "enhancement": 0.85,
+      "question": 0.15
+    },
+    "2915": {
+      "enhancement": 0.6,
+      "question": 0.4,
+      "documentation issue": 0.1
+    },
+    "2922": {
+      "bug": 0.6,
+      "not a bug": 0.2,
+      "upstream bug": 0.1
+    },
+    "2927": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "bug": 0.1
+    },
+    "2928": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "upstream bug": 0.15,
+      "bug": 0.12
+    },
+    "2932": {
+      "not a bug": 0.5,
+      "bug": 0.35,
+      "question": 0.25,
+      "enhancement": 0.15
+    },
+    "2937": {
+      "upstream bug": 0.4,
+      "not a bug": 0.3,
+      "bug": 0.15
+    },
+    "2940": {
+      "enhancement": 0.5,
+      "question": 0.4,
+      "documentation issue": 0.1
+    },
+    "2943": {
+      "bug": 0.35,
+      "not a bug": 0.3,
+      "upstream bug": 0.2,
+      "invalid": 0.15
+    },
+    "2944": {
+      "not a bug": 0.45,
+      "upstream bug": 0.35,
+      "enhancement": 0.25,
+      "question": 0.15
+    },
+    "2949": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "invalid": 0.15
+    },
+    "2950": {
+      "bug": 0.6,
+      "enhancement": 0.35
+    },
+    "2953": {
+      "question": 0.4,
+      "not a bug": 0.3,
+      "upstream bug": 0.25,
+      "bug": 0.2
+    },
+    "2957": {
+      "upstream bug": 0.6,
+      "not a bug": 0.35,
+      "bug": 0.25
+    },
+    "2961": {
+      "bug": 0.45,
+      "not a bug": 0.4,
+      "enhancement": 0.15
+    },
+    "2963": {
+      "not a bug": 0.5,
+      "bug": 0.3,
+      "documentation issue": 0.15,
+      "question": 0.15
+    },
+    "2964": {
+      "upstream bug": 0.45,
+      "not a bug": 0.4,
+      "question": 0.1
+    },
+    "2965": {
+      "documentation issue": 0.8,
+      "enhancement": 0.3
+    },
+    "2966": {
+      "not a bug": 0.8,
+      "question": 0.35,
+      "enhancement": 0.15
+    },
+    "2967": {
+      "enhancement": 0.85,
+      "documentation issue": 0.1
+    },
+    "2968": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "upstream bug": 0.1,
+      "bug": 0.1
+    },
+    "2969": {
+      "bug": 0.85,
+      "upstream bug": 0.1
+    },
+    "2970": {
+      "enhancement": 0.45,
+      "question": 0.3,
+      "not a bug": 0.25
+    },
+    "2971": {
+      "not a bug": 0.5,
+      "upstream bug": 0.3,
+      "bug": 0.2
+    },
+    "2974": {
+      "not a bug": 0.4,
+      "upstream bug": 0.3,
+      "question": 0.2,
+      "enhancement": 0.15
+    },
+    "2976": {
+      "not a bug": 0.45,
+      "upstream bug": 0.25,
+      "question": 0.25,
+      "bug": 0.1
+    },
+    "2978": {
+      "bug": 0.85,
+      "upstream bug": 0.1
+    },
+    "2979": {
+      "bug": 0.7,
+      "not a bug": 0.2,
+      "upstream bug": 0.1
+    },
+    "2983": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "enhancement": 0.2
+    },
+    "2985": {
+      "enhancement": 0.6,
+      "question": 0.3,
+      "not a bug": 0.1
+    },
+    "2988": {
+      "question": 0.6,
+      "enhancement": 0.4
+    },
+    "2989": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "enhancement": 0.15
+    },
+    "2998": {
+      "upstream bug": 0.5,
+      "bug": 0.4,
+      "not a bug": 0.1
+    },
+    "3001": {
+      "bug": 0.45,
+      "upstream bug": 0.35,
+      "not a bug": 0.15
+    },
+    "3004": {
+      "question": 0.6,
+      "not a bug": 0.25,
+      "invalid": 0.1
+    },
+    "3020": {
+      "bug": 0.6,
+      "not a bug": 0.3,
+      "upstream bug": 0.1
+    },
+    "3034": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "enhancement": 0.25,
+      "upstream bug": 0.15
+    },
+    "3044": {
+      "not a bug": 0.6,
+      "question": 0.4,
+      "upstream bug": 0.15
+    },
+    "3047": {
+      "not a bug": 0.5,
+      "upstream bug": 0.3,
+      "bug": 0.15,
+      "question": 0.15
+    },
+    "3062": {
+      "bug": 0.8,
+      "upstream bug": 0.15
+    },
+    "3072": {
+      "upstream bug": 0.6,
+      "bug": 0.2,
+      "not a bug": 0.15
+    },
+    "3073": {
+      "not a bug": 0.5,
+      "upstream bug": 0.3,
+      "question": 0.15,
+      "bug": 0.2
+    },
+    "3078": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.2
+    },
+    "3081": {
+      "not a bug": 0.5,
+      "bug": 0.3,
+      "question": 0.2
+    },
+    "3083": {
+      "not a bug": 0.55,
+      "upstream bug": 0.3,
+      "documentation issue": 0.2
+    },
+    "3087": {
+      "bug": 0.6,
+      "not a bug": 0.35,
+      "upstream bug": 0.1
+    },
+    "3089": {
+      "not a bug": 0.7,
+      "question": 0.25,
+      "documentation issue": 0.1
+    },
+    "3092": {
+      "enhancement": 0.7,
+      "question": 0.2
+    },
+    "3093": {
+      "enhancement": 0.9,
+      "question": 0.15
+    },
+    "3103": {
+      "not a bug": 0.7,
+      "question": 0.35
+    },
+    "3107": {
+      "not a bug": 0.6,
+      "invalid": 0.3,
+      "question": 0.15,
+      "bug": 0.1
+    },
+    "3118": {
+      "upstream bug": 0.4,
+      "not a bug": 0.3,
+      "enhancement": 0.15,
+      "question": 0.12
+    },
+    "3122": {
+      "enhancement": 0.9
+    },
+    "3124": {
+      "enhancement": 0.85,
+      "invalid": 0.15
+    },
+    "3125": {
+      "upstream bug": 0.55,
+      "bug": 0.35,
+      "not a bug": 0.15,
+      "question": 0.1
+    },
+    "3126": {
+      "bug": 0.8,
+      "enhancement": 0.15
+    },
+    "3131": {
+      "bug": 0.75,
+      "question": 0.1
+    },
+    "3134": {
+      "bug": 0.85
+    },
+    "3135": {
+      "bug": 0.7,
+      "enhancement": 0.3
+    },
+    "3136": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "bug": 0.15
+    },
+    "3139": {
+      "bug": 0.6,
+      "not a bug": 0.35,
+      "enhancement": 0.15
+    },
+    "3140": {
+      "bug": 0.5,
+      "not a bug": 0.3,
+      "upstream bug": 0.15,
+      "question": 0.15
+    },
+    "3143": {
+      "bug": 0.5,
+      "upstream bug": 0.35
+    },
+    "3146": {
+      "bug": 0.85,
+      "upstream bug": 0.12
+    },
+    "3148": {
+      "bug": 0.8,
+      "upstream bug": 0.15
+    },
+    "3149": {
+      "enhancement": 0.8,
+      "question": 0.15,
+      "documentation issue": 0.1
+    },
+    "3150": {
+      "upstream bug": 0.5,
+      "bug": 0.35,
+      "not a bug": 0.15
+    },
+    "3156": {
+      "not a bug": 0.6,
+      "enhancement": 0.35,
+      "question": 0.2,
+      "bug": 0.2
+    },
+    "3157": {
+      "not a bug": 0.55,
+      "enhancement": 0.4,
+      "bug": 0.25,
+      "documentation issue": 0.1
+    },
+    "3164": {
+      "enhancement": 0.92,
+      "not a bug": 0.08
+    },
+    "3169": {
+      "question": 0.6,
+      "not a bug": 0.5
+    },
+    "3171": {
+      "not a bug": 0.4,
+      "question": 0.35,
+      "bug": 0.3,
+      "documentation issue": 0.15
+    },
+    "3172": {
+      "upstream bug": 0.6,
+      "bug": 0.2,
+      "not a bug": 0.15
+    },
+    "3174": {
+      "question": 0.8,
+      "enhancement": 0.25,
+      "not a bug": 0.1
+    },
+    "3179": {
+      "enhancement": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.15,
+      "question": 0.1
+    },
+    "3181": {
+      "question": 0.6,
+      "not a bug": 0.3
+    },
+    "3191": {
+      "bug": 0.8,
+      "upstream bug": 0.1
+    },
+    "3196": {
+      "upstream bug": 0.4,
+      "not a bug": 0.3,
+      "bug": 0.25,
+      "question": 0.1
+    },
+    "3197": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.2
+    },
+    "3198": {
+      "bug": 0.35,
+      "question": 0.3,
+      "not a bug": 0.25,
+      "upstream bug": 0.2,
+      "enhancement": 0.12
+    },
+    "3199": {
+      "enhancement": 0.9,
+      "invalid": 0.1
+    },
+    "3201": {
+      "bug": 0.55,
+      "upstream bug": 0.4,
+      "not a bug": 0.15,
+      "enhancement": 0.1
+    },
+    "3205": {
+      "bug": 0.7,
+      "upstream bug": 0.2
+    },
+    "3207": {
+      "bug": 0.6,
+      "not a bug": 0.25,
+      "upstream bug": 0.15
+    },
+    "3208": {
+      "enhancement": 0.6,
+      "question": 0.35,
+      "not a bug": 0.15
+    },
+    "3209": {
+      "bug": 0.6,
+      "enhancement": 0.25,
+      "not a bug": 0.1
+    },
+    "3212": {
+      "question": 0.6,
+      "not a bug": 0.4
+    },
+    "3216": {
+      "bug": 0.72,
+      "not a bug": 0.15
+    },
+    "3218": {
+      "not a bug": 0.4,
+      "upstream bug": 0.3,
+      "bug": 0.35,
+      "question": 0.15
+    },
+    "3220": {
+      "bug": 0.8,
+      "upstream bug": 0.15
+    },
+    "3226": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.15
+    },
+    "3235": {
+      "enhancement": 0.93
+    },
+    "3237": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "documentation issue": 0.2
+    },
+    "3238": {
+      "upstream bug": 0.6,
+      "bug": 0.3,
+      "not a bug": 0.1
+    },
+    "3239": {
+      "enhancement": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "question": 0.1
+    },
+    "3241": {
+      "not a bug": 0.6,
+      "bug": 0.25,
+      "question": 0.2
+    },
+    "3243": {
+      "question": 0.6,
+      "not a bug": 0.2,
+      "enhancement": 0.15
+    },
+    "3246": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "upstream bug": 0.12
+    },
+    "3248": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "upstream bug": 0.15
+    },
+    "3252": {
+      "upstream bug": 0.55,
+      "not a bug": 0.25,
+      "question": 0.1
+    },
+    "3253": {
+      "not a bug": 0.5,
+      "bug": 0.35,
+      "question": 0.15,
+      "invalid": 0.1
+    },
+    "3255": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "not a bug": 0.3
+    },
+    "3257": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "bug": 0.25
+    },
+    "3260": {
+      "question": 0.35,
+      "not a bug": 0.4,
+      "invalid": 0.2,
+      "bug": 0.2
+    },
+    "3272": {
+      "not a bug": 0.6,
+      "enhancement": 0.4,
+      "question": 0.2,
+      "documentation issue": 0.15
+    },
+    "3273": {
+      "not a bug": 0.6,
+      "question": 0.45,
+      "bug": 0.12
+    },
+    "3278": {
+      "upstream bug": 0.8,
+      "bug": 0.25,
+      "not a bug": 0.1
+    },
+    "3282": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "upstream bug": 0.2
+    },
+    "3284": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.15
+    },
+    "3288": {
+      "upstream bug": 0.4,
+      "not a bug": 0.4,
+      "bug": 0.3,
+      "question": 0.2
+    },
+    "3290": {
+      "bug": 0.55,
+      "documentation issue": 0.6,
+      "not a bug": 0.3,
+      "enhancement": 0.25
+    },
+    "3292": {
+      "enhancement": 0.6,
+      "question": 0.4
+    },
+    "3300": {
+      "not a bug": 0.45,
+      "upstream bug": 0.3,
+      "question": 0.1
+    },
+    "3301": {
+      "enhancement": 0.8,
+      "bug": 0.2
+    },
+    "3303": {
+      "enhancement": 0.6,
+      "not a bug": 0.3,
+      "question": 0.25
+    },
+    "3305": {
+      "documentation issue": 0.9,
+      "enhancement": 0.25
+    },
+    "3306": {
+      "upstream bug": 0.55,
+      "bug": 0.45
+    },
+    "3318": {
+      "question": 0.5,
+      "not a bug": 0.4,
+      "upstream bug": 0.3
+    },
+    "3319": {
+      "upstream bug": 0.5,
+      "bug": 0.45,
+      "not a bug": 0.25,
+      "question": 0.1
+    },
+    "3321": {
+      "not a bug": 0.6,
+      "upstream bug": 0.2,
+      "enhancement": 0.15,
+      "question": 0.12
+    },
+    "3329": {
+      "not a bug": 0.45,
+      "upstream bug": 0.4,
+      "bug": 0.12
+    },
+    "3330": {
+      "question": 0.6,
+      "not a bug": 0.4,
+      "enhancement": 0.15
+    },
+    "3337": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.15,
+      "documentation issue": 0.1
+    },
+    "3350": {
+      "not a bug": 0.5,
+      "bug": 0.35,
+      "question": 0.25
+    },
+    "3354": {
+      "not a bug": 0.8,
+      "documentation issue": 0.25,
+      "bug": 0.12
+    },
+    "3357": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.2
+    },
+    "3361": {
+      "enhancement": 0.85,
+      "bug": 0.15
+    },
+    "3362": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.15
+    },
+    "3369": {
+      "bug": 0.7,
+      "not a bug": 0.2
+    },
+    "3370": {
+      "enhancement": 0.5,
+      "bug": 0.35,
+      "not a bug": 0.2
+    },
+    "3374": {
+      "not a bug": 0.55,
+      "question": 0.3,
+      "bug": 0.25,
+      "documentation issue": 0.2
+    },
+    "3375": {
+      "upstream bug": 0.5,
+      "not a bug": 0.4,
+      "question": 0.2,
+      "bug": 0.15
+    },
+    "3376": {
+      "upstream bug": 0.5,
+      "bug": 0.45,
+      "not a bug": 0.2
+    },
+    "3389": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "documentation issue": 0.1
+    },
+    "3392": {
+      "not a bug": 0.6,
+      "question": 0.4,
+      "documentation issue": 0.15
+    },
+    "3395": {
+      "not a bug": 0.8,
+      "question": 0.45
+    },
+    "3399": {
+      "upstream bug": 0.35,
+      "not a bug": 0.3,
+      "bug": 0.15,
+      "invalid": 0.1
+    },
+    "3402": {
+      "bug": 0.6,
+      "upstream bug": 0.3,
+      "enhancement": 0.15
+    },
+    "3403": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "enhancement": 0.2
+    },
+    "3404": {
+      "enhancement": 0.5,
+      "not a bug": 0.3,
+      "bug": 0.3,
+      "upstream bug": 0.1
+    },
+    "3408": {
+      "upstream bug": 0.5,
+      "bug": 0.35,
+      "not a bug": 0.12
+    },
+    "3412": {
+      "not a bug": 0.6,
+      "question": 0.4,
+      "documentation issue": 0.25
+    },
+    "3414": {
+      "bug": 0.8,
+      "not a bug": 0.15
+    },
+    "3415": {
+      "enhancement": 0.9,
+      "question": 0.15
+    },
+    "3419": {
+      "not a bug": 0.6,
+      "upstream bug": 0.25,
+      "question": 0.1
+    },
+    "3423": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "bug": 0.2,
+      "upstream bug": 0.1
+    },
+    "3424": {
+      "not a bug": 0.5,
+      "upstream bug": 0.2,
+      "bug": 0.15,
+      "question": 0.12
+    },
+    "3438": {
+      "not a bug": 0.6,
+      "question": 0.25,
+      "enhancement": 0.15,
+      "upstream bug": 0.12
+    },
+    "3446": {
+      "not a bug": 0.5,
+      "documentation issue": 0.4,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "3450": {
+      "upstream bug": 0.4,
+      "not a bug": 0.3,
+      "question": 0.3
+    },
+    "3461": {
+      "bug": 0.5,
+      "not a bug": 0.2,
+      "upstream bug": 0.1
+    },
+    "3468": {
+      "enhancement": 0.6,
+      "not a bug": 0.3,
+      "question": 0.15
+    },
+    "3476": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.1
+    },
+    "3478": {
+      "bug": 0.4,
+      "not a bug": 0.35,
+      "question": 0.25,
+      "enhancement": 0.15,
+      "upstream bug": 0.1
+    },
+    "3488": {
+      "bug": 0.6,
+      "invalid": 0.2,
+      "upstream bug": 0.1
+    },
+    "3489": {
+      "enhancement": 0.9
+    },
+    "3502": {
+      "not a bug": 0.5,
+      "bug": 0.4,
+      "question": 0.1
+    },
+    "3503": {
+      "not a bug": 0.5,
+      "upstream bug": 0.3,
+      "question": 0.15
+    },
+    "3509": {
+      "not a bug": 0.55,
+      "question": 0.35,
+      "documentation issue": 0.12
+    },
+    "3517": {
+      "question": 0.6,
+      "not a bug": 0.4,
+      "bug": 0.15
+    },
+    "3526": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.15,
+      "question": 0.1
+    },
+    "3528": {
+      "enhancement": 0.85,
+      "not a bug": 0.15
+    },
+    "3538": {
+      "invalid": 0.4,
+      "not a bug": 0.3,
+      "upstream bug": 0.3
+    },
+    "3539": {
+      "enhancement": 0.6,
+      "question": 0.4
+    },
+    "3541": {
+      "enhancement": 0.85,
+      "question": 0.1
+    },
+    "3546": {
+      "question": 0.4,
+      "enhancement": 0.35,
+      "not a bug": 0.25,
+      "documentation issue": 0.15
+    },
+    "3551": {
+      "question": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.15,
+      "documentation issue": 0.12
+    },
+    "3553": {
+      "upstream bug": 0.6,
+      "not a bug": 0.4,
+      "bug": 0.2
+    },
+    "3556": {
+      "enhancement": 0.7,
+      "question": 0.25
+    },
+    "3559": {
+      "upstream bug": 0.55,
+      "bug": 0.4
+    },
+    "3561": {
+      "bug": 0.6,
+      "upstream bug": 0.2,
+      "not a bug": 0.2
+    },
+    "3563": {
+      "question": 0.55,
+      "not a bug": 0.4
+    },
+    "3569": {
+      "question": 0.5,
+      "not a bug": 0.45,
+      "upstream bug": 0.2,
+      "documentation issue": 0.15
+    },
+    "3581": {
+      "not a bug": 0.5,
+      "upstream bug": 0.35,
+      "question": 0.12,
+      "bug": 0.12
+    },
+    "3584": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "question": 0.2,
+      "bug": 0.2
+    },
+    "3591": {
+      "bug": 0.6,
+      "upstream bug": 0.2,
+      "not a bug": 0.15
+    },
+    "3592": {
+      "not a bug": 0.6,
+      "bug": 0.35,
+      "question": 0.2
+    },
+    "3596": {
+      "upstream bug": 0.6,
+      "not a bug": 0.3,
+      "bug": 0.25
+    },
+    "3598": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "bug": 0.2
+    },
+    "3599": {
+      "bug": 0.85,
+      "documentation issue": 0.1
+    },
+    "3600": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "upstream bug": 0.15
+    },
+    "3603": {
+      "upstream bug": 0.55,
+      "bug": 0.5
+    },
+    "3604": {
+      "not a bug": 0.4,
+      "bug": 0.3,
+      "enhancement": 0.2,
+      "upstream bug": 0.15,
+      "question": 0.15
+    },
+    "3609": {
+      "not a bug": 0.6,
+      "question": 0.4
+    },
+    "3611": {
+      "upstream bug": 0.7,
+      "bug": 0.25
+    },
+    "3618": {
+      "question": 0.55,
+      "enhancement": 0.3,
+      "not a bug": 0.35,
+      "upstream bug": 0.15
+    },
+    "3620": {
+      "not a bug": 0.5,
+      "upstream bug": 0.35,
+      "question": 0.15
+    },
+    "3623": {
+      "not a bug": 0.55,
+      "upstream bug": 0.3,
+      "question": 0.15
+    },
+    "3624": {
+      "question": 0.35,
+      "not a bug": 0.4,
+      "upstream bug": 0.3,
+      "bug": 0.2
+    },
+    "3630": {
+      "not a bug": 0.4,
+      "upstream bug": 0.35,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "3632": {
+      "enhancement": 0.9,
+      "question": 0.2
+    },
+    "3635": {
+      "bug": 0.6,
+      "upstream bug": 0.35
+    },
+    "3636": {
+      "documentation issue": 0.85,
+      "enhancement": 0.35
+    },
+    "3639": {
+      "not a bug": 0.45,
+      "question": 0.35,
+      "bug": 0.2
+    },
+    "3641": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "documentation issue": 0.2
+    },
+    "3649": {
+      "enhancement": 0.65,
+      "not a bug": 0.35,
+      "upstream bug": 0.12
+    },
+    "3650": {
+      "not a bug": 0.4,
+      "upstream bug": 0.3,
+      "question": 0.3,
+      "bug": 0.1
+    },
+    "3651": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "upstream bug": 0.12
+    },
+    "3653": {
+      "not a bug": 0.6,
+      "upstream bug": 0.35,
+      "question": 0.3
+    },
+    "3655": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.25
+    },
+    "3658": {
+      "enhancement": 0.6,
+      "not a bug": 0.25,
+      "invalid": 0.1
+    },
+    "3660": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "bug": 0.15,
+      "question": 0.2
+    },
+    "3675": {
+      "not a bug": 0.6,
+      "enhancement": 0.3,
+      "question": 0.15
+    },
+    "3677": {
+      "not a bug": 0.6,
+      "enhancement": 0.25,
+      "question": 0.2,
+      "bug": 0.15
+    },
+    "3679": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "upstream bug": 0.1
+    },
+    "3686": {
+      "upstream bug": 0.6,
+      "bug": 0.45,
+      "not a bug": 0.1
+    },
+    "3689": {
+      "upstream bug": 0.35,
+      "not a bug": 0.4,
+      "bug": 0.25,
+      "question": 0.15
+    },
+    "3690": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "enhancement": 0.2
+    },
+    "3694": {
+      "not a bug": 0.8,
+      "enhancement": 0.25,
+      "question": 0.2
+    },
+    "3698": {
+      "documentation issue": 0.93,
+      "bug": 0.15
+    },
+    "3700": {
+      "not a bug": 0.5,
+      "question": 0.4,
+      "bug": 0.25
+    },
+    "3705": {
+      "upstream bug": 0.35,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "question": 0.1
+    },
+    "3710": {
+      "upstream bug": 0.5,
+      "not a bug": 0.4,
+      "question": 0.3,
+      "bug": 0.2
+    },
+    "3718": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "bug": 0.2
+    },
+    "3719": {
+      "enhancement": 0.8,
+      "question": 0.35,
+      "not a bug": 0.15
+    },
+    "3725": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.2,
+      "question": 0.1
+    },
+    "3726": {
+      "upstream bug": 0.5,
+      "question": 0.2,
+      "not a bug": 0.15,
+      "bug": 0.12
+    },
+    "3729": {
+      "upstream bug": 0.6,
+      "not a bug": 0.2,
+      "bug": 0.2
+    },
+    "3736": {
+      "not a bug": 0.6,
+      "upstream bug": 0.3,
+      "bug": 0.15
+    },
+    "3739": {
+      "not a bug": 0.5,
+      "question": 0.4,
+      "upstream bug": 0.2
+    },
+    "3741": {
+      "upstream bug": 0.55,
+      "not a bug": 0.35,
+      "bug": 0.2
+    },
+    "3748": {
+      "upstream bug": 0.5,
+      "not a bug": 0.25,
+      "bug": 0.2
+    },
+    "3760": {
+      "documentation issue": 0.8,
+      "not a bug": 0.3,
+      "bug": 0.2
+    },
+    "3767": {
+      "bug": 0.8,
+      "enhancement": 0.3,
+      "documentation issue": 0.1
+    },
+    "3771": {
+      "not a bug": 0.6,
+      "question": 0.4,
+      "bug": 0.15
+    },
+    "3773": {
+      "bug": 0.85,
+      "not a bug": 0.1
+    },
+    "3774": {
+      "enhancement": 0.45,
+      "bug": 0.4,
+      "not a bug": 0.2
+    },
+    "3775": {
+      "question": 0.5,
+      "not a bug": 0.4,
+      "documentation issue": 0.1
+    },
+    "3780": {
+      "upstream bug": 0.8,
+      "enhancement": 0.35,
+      "bug": 0.3,
+      "not a bug": 0.15
+    },
+    "3781": {
+      "upstream bug": 0.5,
+      "not a bug": 0.4,
+      "bug": 0.1
+    },
+    "3782": {
+      "enhancement": 0.5,
+      "bug": 0.3,
+      "question": 0.2
+    },
+    "3783": {
+      "not a bug": 0.5,
+      "upstream bug": 0.3,
+      "question": 0.25,
+      "bug": 0.1
+    },
+    "3785": {
+      "upstream bug": 0.6,
+      "not a bug": 0.35,
+      "question": 0.2
+    },
+    "3788": {
+      "upstream bug": 0.4,
+      "not a bug": 0.4,
+      "question": 0.2,
+      "bug": 0.15
+    },
+    "3789": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "invalid": 0.15,
+      "bug": 0.1
+    },
+    "3790": {
+      "enhancement": 0.55,
+      "question": 0.5,
+      "not a bug": 0.35,
+      "invalid": 0.2
+    },
+    "3798": {
+      "upstream bug": 0.6,
+      "not a bug": 0.35,
+      "bug": 0.2
+    },
+    "3800": {
+      "bug": 0.5,
+      "upstream bug": 0.25,
+      "not a bug": 0.15
+    },
+    "3804": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "question": 0.3,
+      "enhancement": 0.15
+    },
+    "3806": {
+      "upstream bug": 0.45,
+      "bug": 0.35,
+      "not a bug": 0.25,
+      "question": 0.15
+    },
+    "3811": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "enhancement": 0.15
+    },
+    "3813": {
+      "upstream bug": 0.5,
+      "bug": 0.4
+    },
+    "3814": {
+      "not a bug": 0.6,
+      "documentation issue": 0.45,
+      "enhancement": 0.2,
+      "bug": 0.2
+    },
+    "3818": {
+      "enhancement": 0.9,
+      "invalid": 0.1
+    },
+    "3820": {
+      "bug": 0.8,
+      "enhancement": 0.2
+    },
+    "3823": {
+      "upstream bug": 0.45,
+      "question": 0.3,
+      "not a bug": 0.25,
+      "bug": 0.15
+    },
+    "3824": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "upstream bug": 0.25,
+      "bug": 0.2
+    },
+    "3827": {
+      "not a bug": 0.8,
+      "question": 0.2
+    },
+    "3833": {
+      "not a bug": 0.6,
+      "bug": 0.25,
+      "question": 0.15
+    },
+    "3842": {
+      "enhancement": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.2,
+      "question": 0.15
+    },
+    "3845": {
+      "upstream bug": 0.45,
+      "not a bug": 0.4,
+      "bug": 0.15,
+      "question": 0.1
+    },
+    "3848": {
+      "bug": 0.4,
+      "upstream bug": 0.3,
+      "not a bug": 0.15,
+      "question": 0.1
+    },
+    "3853": {
+      "upstream bug": 0.6,
+      "not a bug": 0.3,
+      "bug": 0.15
+    },
+    "3854": {
+      "upstream bug": 0.55,
+      "not a bug": 0.35,
+      "bug": 0.1
+    },
+    "3855": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "upstream bug": 0.2
+    },
+    "3859": {
+      "bug": 0.85,
+      "not a bug": 0.1
+    },
+    "3863": {
+      "upstream bug": 0.5,
+      "bug": 0.25,
+      "not a bug": 0.2
+    },
+    "3865": {
+      "not a bug": 0.6,
+      "question": 0.45,
+      "enhancement": 0.15
+    },
+    "3866": {
+      "documentation issue": 0.55,
+      "enhancement": 0.5
+    },
+    "3867": {
+      "not a bug": 0.6,
+      "bug": 0.3,
+      "question": 0.2
+    },
+    "3868": {
+      "bug": 0.5,
+      "not a bug": 0.25,
+      "question": 0.12,
+      "upstream bug": 0.1
+    },
+    "3871": {
+      "question": 0.85,
+      "enhancement": 0.2,
+      "documentation issue": 0.12
+    },
+    "3872": {
+      "upstream bug": 0.45,
+      "not a bug": 0.3,
+      "bug": 0.2
+    },
+    "3885": {
+      "enhancement": 0.35,
+      "bug": 0.35,
+      "upstream bug": 0.25,
+      "not a bug": 0.2
+    },
+    "3887": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.1
+    },
+    "3890": {
+      "question": 0.5,
+      "not a bug": 0.5,
+      "bug": 0.1
+    },
+    "3894": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "question": 0.2
+    },
+    "3895": {
+      "not a bug": 0.8,
+      "question": 0.3
+    },
+    "3900": {
+      "not a bug": 0.4,
+      "question": 0.3,
+      "upstream bug": 0.25,
+      "bug": 0.2
+    },
+    "3912": {
+      "not a bug": 0.5,
+      "upstream bug": 0.35,
+      "bug": 0.15
+    },
+    "3914": {
+      "enhancement": 0.85,
+      "upstream bug": 0.1
+    },
+    "3922": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.15,
+      "question": 0.1
+    },
+    "3924": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "question": 0.25
+    },
+    "3925": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "question": 0.25,
+      "invalid": 0.1
+    },
+    "3936": {
+      "not a bug": 0.45,
+      "upstream bug": 0.3,
+      "bug": 0.2,
+      "question": 0.1
+    },
+    "3945": {
+      "not a bug": 0.6,
+      "upstream bug": 0.25,
+      "question": 0.2
+    },
+    "3947": {
+      "question": 0.8,
+      "documentation issue": 0.3,
+      "not a bug": 0.25,
+      "enhancement": 0.15
+    },
+    "3952": {
+      "not a bug": 0.5,
+      "upstream bug": 0.25,
+      "question": 0.1
+    },
+    "3962": {
+      "not a bug": 0.55,
+      "question": 0.4,
+      "documentation issue": 0.1
+    },
+    "3963": {
+      "not a bug": 0.75,
+      "question": 0.2
+    },
+    "3965": {
+      "not a bug": 0.6,
+      "question": 0.5,
+      "bug": 0.15
+    },
+    "3968": {
+      "enhancement": 0.8,
+      "invalid": 0.15,
+      "not a bug": 0.1
+    },
+    "3984": {
+      "enhancement": 0.8,
+      "documentation issue": 0.3
+    },
+    "3995": {
+      "enhancement": 0.5,
+      "question": 0.3,
+      "documentation issue": 0.2,
+      "not a bug": 0.15
+    },
+    "4004": {
+      "bug": 0.6,
+      "upstream bug": 0.4
+    },
+    "4009": {
+      "upstream bug": 0.4,
+      "not a bug": 0.4,
+      "question": 0.2,
+      "bug": 0.2
+    },
+    "4011": {
+      "not a bug": 0.4,
+      "question": 0.4,
+      "enhancement": 0.25,
+      "bug": 0.15,
+      "upstream bug": 0.1
+    },
+    "4018": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.1
+    },
+    "4020": {
+      "question": 0.6,
+      "not a bug": 0.35,
+      "enhancement": 0.3,
+      "documentation issue": 0.15
+    },
+    "4022": {
+      "upstream bug": 0.5,
+      "not a bug": 0.45,
+      "bug": 0.15,
+      "question": 0.1
+    },
+    "4026": {
+      "not a bug": 0.6,
+      "upstream bug": 0.2,
+      "question": 0.12
+    },
+    "4027": {
+      "enhancement": 0.85,
+      "question": 0.15
+    },
+    "4030": {
+      "enhancement": 0.85,
+      "not a bug": 0.1
+    },
+    "4031": {
+      "question": 0.8,
+      "not a bug": 0.3,
+      "invalid": 0.15
+    },
+    "4034": {
+      "upstream bug": 0.7,
+      "bug": 0.3
+    },
+    "4042": {
+      "upstream bug": 0.35,
+      "not a bug": 0.4,
+      "bug": 0.25
+    },
+    "4043": {
+      "bug": 0.6,
+      "invalid": 0.15
+    },
+    "4046": {
+      "not a bug": 0.6,
+      "question": 0.5,
+      "enhancement": 0.1
+    },
+    "4066": {
+      "upstream bug": 0.6,
+      "not a bug": 0.4,
+      "question": 0.3
+    },
+    "4068": {
+      "not a bug": 0.7,
+      "question": 0.35
+    },
+    "4071": {
+      "not a bug": 0.5,
+      "upstream bug": 0.3,
+      "question": 0.2,
+      "bug": 0.2
+    },
+    "4079": {
+      "not a bug": 0.5,
+      "upstream bug": 0.4,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "4080": {
+      "enhancement": 0.85,
+      "question": 0.25
+    },
+    "4081": {
+      "not a bug": 0.6,
+      "upstream bug": 0.3,
+      "bug": 0.25,
+      "documentation issue": 0.15
+    },
+    "4082": {
+      "not a bug": 0.75,
+      "documentation issue": 0.3,
+      "question": 0.2
+    },
+    "4087": {
+      "enhancement": 0.9,
+      "bug": 0.2
+    },
+    "4089": {
+      "upstream bug": 0.35,
+      "bug": 0.55,
+      "not a bug": 0.3,
+      "question": 0.1
+    },
+    "4097": {
+      "upstream bug": 0.55,
+      "not a bug": 0.5,
+      "bug": 0.25,
+      "question": 0.15
+    },
+    "4103": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "upstream bug": 0.1
+    },
+    "4113": {
+      "bug": 0.4,
+      "not a bug": 0.35,
+      "upstream bug": 0.2
+    },
+    "4115": {
+      "not a bug": 0.4,
+      "upstream bug": 0.3,
+      "question": 0.25,
+      "bug": 0.2,
+      "invalid": 0.1
+    },
+    "4120": {
+      "upstream bug": 0.5,
+      "not a bug": 0.35,
+      "bug": 0.15
+    },
+    "4125": {
+      "bug": 0.8,
+      "upstream bug": 0.2
+    },
+    "4130": {
+      "upstream bug": 0.7,
+      "bug": 0.25,
+      "not a bug": 0.15
+    },
+    "4132": {
+      "question": 0.45,
+      "not a bug": 0.4,
+      "upstream bug": 0.2,
+      "bug": 0.25,
+      "invalid": 0.1
+    },
+    "4135": {
+      "question": 0.85,
+      "not a bug": 0.3,
+      "enhancement": 0.25,
+      "documentation issue": 0.15
+    },
+    "4139": {
+      "bug": 0.4,
+      "upstream bug": 0.3,
+      "not a bug": 0.25,
+      "documentation issue": 0.1
+    },
+    "4140": {
+      "bug": 0.35,
+      "enhancement": 0.3,
+      "upstream bug": 0.25,
+      "not a bug": 0.2,
+      "question": 0.2
+    },
+    "4141": {
+      "bug": 0.45,
+      "upstream bug": 0.35,
+      "not a bug": 0.25
+    },
+    "4147": {
+      "enhancement": 0.85,
+      "documentation issue": 0.15
+    },
+    "4150": {
+      "enhancement": 0.9,
+      "question": 0.1
+    },
+    "4151": {
+      "enhancement": 0.85,
+      "upstream bug": 0.15
+    },
+    "4155": {
+      "bug": 0.5,
+      "not a bug": 0.35,
+      "documentation issue": 0.25,
+      "enhancement": 0.15
+    },
+    "4161": {
+      "not a bug": 0.5,
+      "upstream bug": 0.3,
+      "bug": 0.25,
+      "question": 0.15
+    },
+    "4164": {
+      "bug": 0.5,
+      "not a bug": 0.25,
+      "upstream bug": 0.2
+    },
+    "4168": {
+      "question": 0.8,
+      "documentation issue": 0.15
+    },
+    "4176": {
+      "bug": 0.35,
+      "not a bug": 0.3,
+      "invalid": 0.15,
+      "upstream bug": 0.15,
+      "question": 0.1
+    },
+    "4177": {
+      "question": 0.6,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "4180": {
+      "upstream bug": 0.4,
+      "not a bug": 0.3,
+      "bug": 0.25
+    },
+    "4182": {
+      "not a bug": 0.45,
+      "upstream bug": 0.3,
+      "bug": 0.25,
+      "question": 0.15
+    },
+    "4183": {
+      "bug": 0.3,
+      "upstream bug": 0.35,
+      "not a bug": 0.35,
+      "documentation issue": 0.25,
+      "question": 0.15
+    },
+    "4187": {
+      "question": 0.8,
+      "enhancement": 0.15,
+      "invalid": 0.15
+    },
+    "4192": {
+      "not a bug": 0.5,
+      "question": 0.4,
+      "invalid": 0.2,
+      "bug": 0.15
+    },
+    "4195": {
+      "not a bug": 0.6,
+      "bug": 0.2,
+      "upstream bug": 0.2,
+      "question": 0.1
+    },
+    "4205": {
+      "not a bug": 0.6,
+      "question": 0.45,
+      "enhancement": 0.15
+    },
+    "4211": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "bug": 0.12
+    },
+    "4218": {
+      "question": 0.85,
+      "invalid": 0.15
+    },
+    "4224": {
+      "upstream bug": 0.8,
+      "bug": 0.15,
+      "not a bug": 0.1
+    },
+    "4225": {
+      "bug": 0.6,
+      "upstream bug": 0.2,
+      "not a bug": 0.1
+    },
+    "4232": {
+      "not a bug": 0.85,
+      "question": 0.15
+    },
+    "4241": {
+      "not a bug": 0.5,
+      "question": 0.25,
+      "upstream bug": 0.2,
+      "bug": 0.15
+    },
+    "4242": {
+      "question": 0.6,
+      "enhancement": 0.3,
+      "invalid": 0.15
+    },
+    "4254": {
+      "upstream bug": 0.5,
+      "bug": 0.4
+    },
+    "4263": {
+      "upstream bug": 0.55,
+      "bug": 0.3,
+      "not a bug": 0.15
+    },
+    "4266": {
+      "upstream bug": 0.45,
+      "not a bug": 0.3,
+      "bug": 0.25
+    },
+    "4267": {
+      "not a bug": 0.85,
+      "question": 0.2
+    },
+    "4270": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "documentation issue": 0.15,
+      "upstream bug": 0.1
+    },
+    "4274": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "invalid": 0.2
+    },
+    "4296": {
+      "not a bug": 0.6,
+      "question": 0.35
+    },
+    "4299": {
+      "upstream bug": 0.35,
+      "not a bug": 0.4,
+      "bug": 0.4,
+      "documentation issue": 0.1
+    },
+    "4301": {
+      "not a bug": 0.5,
+      "question": 0.45,
+      "enhancement": 0.25,
+      "documentation issue": 0.12
+    },
+    "4302": {
+      "enhancement": 0.6,
+      "question": 0.3,
+      "not a bug": 0.15
+    },
+    "4303": {
+      "bug": 0.7,
+      "documentation issue": 0.3,
+      "not a bug": 0.15
+    },
+    "4305": {
+      "upstream bug": 0.6,
+      "not a bug": 0.5,
+      "question": 0.15
+    },
+    "4307": {
+      "not a bug": 0.7,
+      "question": 0.35
+    },
+    "4309": {
+      "upstream bug": 0.6,
+      "bug": 0.45
+    },
+    "4310": {
+      "not a bug": 0.6,
+      "question": 0.25,
+      "bug": 0.1
+    },
+    "4311": {
+      "not a bug": 0.5,
+      "bug": 0.35,
+      "upstream bug": 0.2,
+      "question": 0.15
+    },
+    "4312": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "enhancement": 0.25,
+      "documentation issue": 0.15
+    },
+    "4313": {
+      "not a bug": 0.6,
+      "question": 0.4,
+      "invalid": 0.1
+    },
+    "4316": {
+      "upstream bug": 0.5,
+      "bug": 0.25,
+      "not a bug": 0.2
+    },
+    "4321": {
+      "bug": 0.4,
+      "not a bug": 0.35,
+      "question": 0.15,
+      "upstream bug": 0.1
+    },
+    "4322": {
+      "upstream bug": 0.5,
+      "bug": 0.3,
+      "not a bug": 0.25
+    },
+    "4324": {
+      "bug": 0.5,
+      "not a bug": 0.3,
+      "enhancement": 0.25
+    },
+    "4332": {
+      "question": 0.4,
+      "enhancement": 0.35,
+      "not a bug": 0.3,
+      "invalid": 0.12
+    },
+    "4333": {
+      "enhancement": 0.6,
+      "question": 0.35
+    },
+    "4334": {
+      "not a bug": 0.5,
+      "upstream bug": 0.25,
+      "question": 0.25
+    },
+    "4337": {
+      "upstream bug": 0.45,
+      "bug": 0.35,
+      "not a bug": 0.2
+    },
+    "4338": {
+      "bug": 0.5,
+      "upstream bug": 0.35,
+      "not a bug": 0.2,
+      "question": 0.1
+    },
+    "4342": {
+      "upstream bug": 0.35,
+      "not a bug": 0.3,
+      "bug": 0.25,
+      "question": 0.1
+    },
+    "4345": {
+      "question": 0.8,
+      "not a bug": 0.35,
+      "enhancement": 0.12
+    },
+    "4350": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "bug": 0.15
+    },
+    "4352": {
+      "enhancement": 0.93
+    },
+    "4358": {
+      "bug": 0.7,
+      "question": 0.25,
+      "upstream bug": 0.1
+    },
+    "4366": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "bug": 0.2
+    },
+    "4368": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "invalid": 0.15
+    },
+    "4372": {
+      "bug": 0.7,
+      "upstream bug": 0.2,
+      "not a bug": 0.1
+    },
+    "4378": {
+      "question": 0.5,
+      "not a bug": 0.45,
+      "documentation issue": 0.2,
+      "bug": 0.15
+    },
+    "4381": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "documentation issue": 0.2,
+      "enhancement": 0.2
+    },
+    "4388": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.1
+    },
+    "4394": {
+      "bug": 0.6,
+      "not a bug": 0.3,
+      "documentation issue": 0.15
+    },
+    "4398": {
+      "question": 0.55,
+      "not a bug": 0.4,
+      "documentation issue": 0.15
+    },
+    "4404": {
+      "bug": 0.8,
+      "upstream bug": 0.15
+    },
+    "4405": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "bug": 0.2
+    },
+    "4406": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "bug": 0.3
+    },
+    "4412": {
+      "bug": 0.6,
+      "not a bug": 0.2,
+      "upstream bug": 0.2
+    },
+    "4413": {
+      "not a bug": 0.7,
+      "question": 0.35
+    },
+    "4415": {
+      "not a bug": 0.6,
+      "question": 0.4
+    },
+    "4417": {
+      "not a bug": 0.6,
+      "enhancement": 0.35,
+      "upstream bug": 0.15,
+      "question": 0.2
+    },
+    "4424": {
+      "not a bug": 0.4,
+      "upstream bug": 0.35,
+      "bug": 0.2
+    },
+    "4432": {
+      "bug": 0.4,
+      "not a bug": 0.3,
+      "question": 0.15,
+      "upstream bug": 0.12
+    },
+    "4433": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "enhancement": 0.15,
+      "documentation issue": 0.1
+    },
+    "4434": {
+      "bug": 0.5,
+      "not a bug": 0.3,
+      "enhancement": 0.15
+    },
+    "4435": {
+      "upstream bug": 0.6,
+      "invalid": 0.2,
+      "bug": 0.25,
+      "not a bug": 0.15
+    },
+    "4440": {
+      "enhancement": 0.8,
+      "question": 0.15
+    },
+    "4441": {
+      "upstream bug": 0.5,
+      "bug": 0.3,
+      "not a bug": 0.15
+    },
+    "4446": {
+      "documentation issue": 0.35,
+      "not a bug": 0.6,
+      "enhancement": 0.15
+    },
+    "4447": {
+      "not a bug": 0.5,
+      "bug": 0.35,
+      "documentation issue": 0.15
+    },
+    "4452": {
+      "not a bug": 0.6,
+      "question": 0.5,
+      "invalid": 0.15
+    },
+    "4453": {
+      "bug": 0.45,
+      "not a bug": 0.3,
+      "upstream bug": 0.15,
+      "documentation issue": 0.1
+    },
+    "4456": {
+      "invalid": 0.35,
+      "not a bug": 0.4,
+      "question": 0.3,
+      "bug": 0.15
+    },
+    "4457": {
+      "upstream bug": 0.5,
+      "bug": 0.45,
+      "not a bug": 0.15
+    },
+    "4461": {
+      "invalid": 0.6,
+      "not a bug": 0.3
+    },
+    "4462": {
+      "bug": 0.85
+    },
+    "4468": {
+      "not a bug": 0.8,
+      "documentation issue": 0.25,
+      "question": 0.12
+    },
+    "4470": {
+      "question": 0.5,
+      "enhancement": 0.3,
+      "not a bug": 0.35
+    },
+    "4472": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "bug": 0.12
+    },
+    "4475": {
+      "upstream bug": 0.6,
+      "not a bug": 0.3,
+      "bug": 0.15
+    },
+    "4479": {
+      "bug": 0.5,
+      "upstream bug": 0.4
+    },
+    "4482": {
+      "not a bug": 0.6,
+      "enhancement": 0.4,
+      "question": 0.2
+    },
+    "4485": {
+      "enhancement": 0.5,
+      "question": 0.3,
+      "not a bug": 0.25
+    },
+    "4487": {
+      "not a bug": 0.6,
+      "enhancement": 0.45,
+      "bug": 0.2,
+      "question": 0.15
+    },
+    "4490": {
+      "not a bug": 0.45,
+      "upstream bug": 0.3,
+      "bug": 0.2
+    },
+    "4498": {
+      "enhancement": 0.8,
+      "question": 0.1
+    },
+    "4501": {
+      "not a bug": 0.55,
+      "question": 0.3,
+      "bug": 0.2,
+      "invalid": 0.1
+    },
+    "4503": {
+      "upstream bug": 0.6,
+      "enhancement": 0.25,
+      "not a bug": 0.15
+    },
+    "4505": {
+      "enhancement": 0.6,
+      "bug": 0.35,
+      "question": 0.1
+    },
+    "4515": {
+      "enhancement": 0.5,
+      "question": 0.5,
+      "documentation issue": 0.25
+    },
+    "4520": {
+      "not a bug": 0.5,
+      "enhancement": 0.4,
+      "documentation issue": 0.2,
+      "bug": 0.15
+    },
+    "4521": {
+      "upstream bug": 0.5,
+      "not a bug": 0.3,
+      "bug": 0.25,
+      "question": 0.1
+    },
+    "4522": {
+      "enhancement": 0.6,
+      "question": 0.3,
+      "not a bug": 0.1
+    },
+    "4527": {
+      "enhancement": 0.6,
+      "bug": 0.3,
+      "question": 0.2
+    },
+    "4529": {
+      "enhancement": 0.8,
+      "question": 0.15
+    },
+    "4533": {
+      "upstream bug": 0.6,
+      "bug": 0.5,
+      "not a bug": 0.25,
+      "question": 0.1
+    },
+    "4534": {
+      "bug": 0.5,
+      "not a bug": 0.35,
+      "documentation issue": 0.15
+    },
+    "4539": {
+      "upstream bug": 0.55,
+      "not a bug": 0.25,
+      "bug": 0.2
+    },
+    "4541": {
+      "not a bug": 0.6,
+      "question": 0.35,
+      "documentation issue": 0.2
+    },
+    "4543": {
+      "enhancement": 0.93
+    },
+    "4544": {
+      "enhancement": 0.6,
+      "question": 0.35,
+      "documentation issue": 0.1
+    },
+    "4547": {
+      "invalid": 0.5,
+      "enhancement": 0.4,
+      "not a bug": 0.2,
+      "question": 0.15
+    },
+    "4552": {
+      "enhancement": 0.9,
+      "documentation issue": 0.1
+    },
+    "4558": {
+      "bug": 0.5,
+      "not a bug": 0.2,
+      "question": 0.15
+    },
+    "4560": {
+      "not a bug": 0.5,
+      "upstream bug": 0.35,
+      "question": 0.25
+    },
+    "4564": {
+      "upstream bug": 0.45,
+      "not a bug": 0.4,
+      "bug": 0.15,
+      "question": 0.15
+    },
+    "4571": {
+      "upstream bug": 0.45,
+      "bug": 0.4,
+      "not a bug": 0.3,
+      "invalid": 0.1
+    },
+    "4575": {
+      "not a bug": 0.5,
+      "bug": 0.25,
+      "documentation issue": 0.2,
+      "question": 0.15,
+      "enhancement": 0.1
+    },
+    "4577": {
+      "not a bug": 0.5,
+      "upstream bug": 0.25,
+      "question": 0.15
+    },
+    "4593": {
+      "enhancement": 0.5,
+      "not a bug": 0.45,
+      "bug": 0.2
+    },
+    "4596": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.2,
+      "invalid": 0.1
+    },
+    "4599": {
+      "bug": 0.45,
+      "upstream bug": 0.3,
+      "not a bug": 0.15
+    },
+    "4604": {
+      "bug": 0.8,
+      "not a bug": 0.1
+    },
+    "4606": {
+      "not a bug": 0.6,
+      "invalid": 0.25,
+      "bug": 0.15
+    },
+    "4613": {
+      "bug": 0.5,
+      "upstream bug": 0.45,
+      "enhancement": 0.3
+    },
+    "4617": {
+      "enhancement": 0.6,
+      "not a bug": 0.3,
+      "invalid": 0.15
+    },
+    "4618": {
+      "not a bug": 0.4,
+      "bug": 0.25,
+      "question": 0.2,
+      "upstream bug": 0.15
+    },
+    "4620": {
+      "not a bug": 0.6,
+      "question": 0.3,
+      "upstream bug": 0.2,
+      "bug": 0.12
+    },
+    "4623": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "invalid": 0.2
+    },
+    "4649": {
+      "bug": 0.5,
+      "upstream bug": 0.3,
+      "not a bug": 0.2
+    },
+    "4650": {
+      "not a bug": 0.6,
+      "enhancement": 0.25,
+      "upstream bug": 0.2
+    },
+    "4657": {
+      "not a bug": 0.55,
+      "question": 0.45,
+      "bug": 0.2,
+      "upstream bug": 0.1
+    },
+    "4666": {
+      "not a bug": 0.35,
+      "upstream bug": 0.3,
+      "bug": 0.3,
+      "question": 0.2,
+      "invalid": 0.1
+    },
+    "4670": {
+      "bug": 0.85,
+      "upstream bug": 0.1
+    },
+    "4672": {
+      "not a bug": 0.7,
+      "question": 0.2,
+      "upstream bug": 0.1
+    },
+    "4675": {
+      "not a bug": 0.6,
+      "upstream bug": 0.2,
+      "bug": 0.15
+    },
+    "4683": {
+      "not a bug": 0.5,
+      "question": 0.3,
+      "bug": 0.15
+    },
+    "4688": {
+      "enhancement": 0.8,
+      "bug": 0.15
+    },
+    "4690": {
+      "not a bug": 0.55,
+      "question": 0.4,
+      "enhancement": 0.12,
+      "documentation issue": 0.12
+    },
+    "4693": {
+      "question": 0.6,
+      "enhancement": 0.35,
+      "not a bug": 0.25
+    },
+    "4696": {
+      "not a bug": 0.5,
+      "upstream bug": 0.25,
+      "bug": 0.15
+    },
+    "4699": {
+      "upstream bug": 0.55,
+      "not a bug": 0.35,
+      "bug": 0.12
+    },
+    "4700": {
+      "not a bug": 0.5,
+      "upstream bug": 0.3,
+      "enhancement": 0.25,
+      "bug": 0.15
+    },
+    "4701": {
+      "upstream bug": 0.5,
+      "not a bug": 0.5,
+      "question": 0.35,
+      "bug": 0.1
+    },
+    "4712": {
+      "bug": 0.5,
+      "upstream bug": 0.45
+    },
+    "4715": {
+      "not a bug": 0.5,
+      "bug": 0.35,
+      "question": 0.2
+    },
+    "4716": {
+      "not a bug": 0.5,
+      "upstream bug": 0.35,
+      "bug": 0.15
+    },
+    "4719": {
+      "not a bug": 0.45,
+      "upstream bug": 0.4,
+      "bug": 0.15,
+      "question": 0.12
+    },
+    "4720": {
+      "upstream bug": 0.4,
+      "bug": 0.35,
+      "not a bug": 0.25
+    },
+    "4721": {
+      "enhancement": 0.35,
+      "bug": 0.3,
+      "not a bug": 0.25,
+      "upstream bug": 0.1
+    },
+    "4739": {
+      "bug": 0.4,
+      "upstream bug": 0.35,
+      "documentation issue": 0.25,
+      "not a bug": 0.15
+    },
+    "4742": {
+      "not a bug": 0.6,
+      "bug": 0.25,
+      "question": 0.15
+    },
+    "4753": {
+      "upstream bug": 0.4,
+      "not a bug": 0.35,
+      "question": 0.2
+    },
+    "4754": {
+      "not a bug": 0.45,
+      "question": 0.3,
+      "upstream bug": 0.25,
+      "bug": 0.15
+    },
+    "4765": {
+      "upstream bug": 0.6,
+      "not a bug": 0.25,
+      "bug": 0.2
+    },
+    "4787": {
+      "enhancement": 0.9
+    },
+    "4822": {
+      "enhancement": 0.8,
+      "question": 0.25,
+      "not a bug": 0.1
+    },
+    "4832": {
+      "not a bug": 0.5,
+      "bug": 0.35,
+      "upstream bug": 0.1
+    },
+    "4833": {
+      "documentation issue": 0.8,
+      "question": 0.3,
+      "not a bug": 0.2,
+      "enhancement": 0.15
+    },
+    "4846": {
+      "upstream bug": 0.55,
+      "bug": 0.4,
+      "not a bug": 0.1
+    },
+    "4852": {
+      "upstream bug": 0.45,
+      "not a bug": 0.35,
+      "bug": 0.1
+    },
+    "4860": {
+      "enhancement": 0.4,
+      "question": 0.4,
+      "not a bug": 0.25
+    },
+    "4867": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.15
+    },
+    "4876": {
+      "question": 0.5,
+      "not a bug": 0.35,
+      "enhancement": 0.15
+    },
+    "4877": {
+      "enhancement": 0.6,
+      "question": 0.25
+    },
+    "4895": {
+      "bug": 0.4,
+      "upstream bug": 0.4,
+      "not a bug": 0.2
+    },
+    "4896": {
+      "upstream bug": 0.45,
+      "bug": 0.35,
+      "not a bug": 0.2,
+      "question": 0.15
+    },
+    "4902": {
+      "bug": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.1
+    },
+    "4918": {
+      "upstream bug": 0.6,
+      "bug": 0.45,
+      "question": 0.1
+    },
+    "4919": {
+      "upstream bug": 0.6,
+      "bug": 0.4,
+      "not a bug": 0.1
+    },
+    "4924": {
+      "documentation issue": 0.75,
+      "bug": 0.4
+    },
+    "4936": {
+      "upstream bug": 0.4,
+      "bug": 0.3,
+      "not a bug": 0.15,
+      "documentation issue": 0.1
+    },
+    "4941": {
+      "bug": 0.5,
+      "question": 0.3,
+      "upstream bug": 0.2,
+      "not a bug": 0.2
+    },
+    "4943": {
+      "enhancement": 0.6,
+      "upstream bug": 0.35,
+      "bug": 0.2
+    },
+    "4962": {
+      "question": 0.85,
+      "not a bug": 0.1
+    },
+    "4963": {
+      "upstream bug": 0.35,
+      "not a bug": 0.3,
+      "bug": 0.2,
+      "invalid": 0.15
+    },
+    "4964": {
+      "enhancement": 0.8,
+      "documentation issue": 0.1
+    },
+    "4968": {
+      "enhancement": 0.9
+    },
+    "4974": {
+      "enhancement": 0.5,
+      "question": 0.35,
+      "not a bug": 0.25
+    },
+    "4981": {
+      "enhancement": 0.45,
+      "not a bug": 0.35,
+      "upstream bug": 0.3,
+      "question": 0.1
+    },
+    "4987": {
+      "bug": 0.5,
+      "not a bug": 0.25,
+      "upstream bug": 0.15,
+      "question": 0.1
+    },
+    "4989": {
+      "not a bug": 0.5,
+      "enhancement": 0.3,
+      "documentation issue": 0.2,
+      "question": 0.15,
+      "bug": 0.12
+    },
+    "4991": {
+      "upstream bug": 0.7,
+      "bug": 0.3
+    },
+    "5001": {
+      "upstream bug": 0.55,
+      "not a bug": 0.2,
+      "bug": 0.15
+    },
+    "5002": {
+      "documentation issue": 0.6,
+      "question": 0.45,
+      "invalid": 0.15
+    },
+    "5009": {
+      "enhancement": 0.88
+    },
+    "5017": {
+      "not a bug": 0.5,
+      "question": 0.35,
+      "invalid": 0.12
+    },
+    "5029": {
+      "not a bug": 0.6,
+      "invalid": 0.35
+    },
+    "5033": {
+      "bug": 0.8,
+      "not a bug": 0.2
+    },
+    "5042": {
+      "bug": 0.9
+    },
+    "5044": {
+      "not a bug": 0.6,
+      "upstream bug": 0.3,
+      "bug": 0.15
+    },
+    "5049": {
+      "bug": 0.6,
+      "upstream bug": 0.45,
+      "not a bug": 0.1
+    },
+    "5054": {
+      "upstream bug": 0.7,
+      "bug": 0.35
+    },
+    "5055": {
+      "bug": 0.5,
+      "upstream bug": 0.25,
+      "not a bug": 0.3,
+      "enhancement": 0.3,
+      "documentation issue": 0.15
+    },
+    "5062": {
+      "upstream bug": 0.5,
+      "bug": 0.35,
+      "documentation issue": 0.3,
+      "not a bug": 0.15
+    },
+    "5064": {
+      "bug": 0.55,
+      "upstream bug": 0.25,
+      "not a bug": 0.15
+    },
+    "5075": {
+      "question": 0.5,
+      "not a bug": 0.4,
+      "enhancement": 0.3,
+      "documentation issue": 0.1
+    },
+    "5077": {
+      "bug": 0.6,
+      "enhancement": 0.35
+    },
+    "5082": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.1
+    },
+    "5100": {
+      "enhancement": 0.7,
+      "bug": 0.3
+    },
+    "5101": {
+      "upstream bug": 0.6,
+      "not a bug": 0.45,
+      "bug": 0.2
+    },
+    "5105": {
+      "upstream bug": 0.6,
+      "bug": 0.35
+    },
+    "5108": {
+      "bug": 0.5,
+      "upstream bug": 0.45
+    },
+    "5110": {
+      "upstream bug": 0.6,
+      "bug": 0.45
+    },
+    "5115": {
+      "bug": 0.6,
+      "documentation issue": 0.3,
+      "upstream bug": 0.15
+    },
+    "5120": {
+      "question": 0.45,
+      "enhancement": 0.4,
+      "not a bug": 0.35
+    },
+    "5125": {
+      "upstream bug": 0.8,
+      "bug": 0.25,
+      "enhancement": 0.1
+    },
+    "5126": {
+      "documentation issue": 0.92
+    },
+    "5148": {
+      "upstream bug": 0.8,
+      "bug": 0.3,
+      "not a bug": 0.15
+    },
+    "5154": {
+      "bug": 0.7,
+      "upstream bug": 0.2,
+      "not a bug": 0.15
+    },
+    "5155": {
+      "upstream bug": 0.55,
+      "bug": 0.55,
+      "enhancement": 0.15
+    },
+    "5160": {
+      "invalid": 0.8,
+      "not a bug": 0.2
+    },
+    "5164": {
+      "upstream bug": 0.8,
+      "bug": 0.35
+    },
+    "5170": {
+      "bug": 0.6,
+      "enhancement": 0.45,
+      "question": 0.2
+    },
+    "5188": {
+      "bug": 0.5,
+      "upstream bug": 0.4,
+      "not a bug": 0.1
+    },
+    "5196": {
+      "enhancement": 0.6,
+      "not a bug": 0.4,
+      "documentation issue": 0.35,
+      "bug": 0.2
+    },
+    "5201": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.1
+    },
+    "5207": {
+      "bug": 0.5,
+      "enhancement": 0.45,
+      "documentation issue": 0.2,
+      "not a bug": 0.15
+    },
+    "5216": {
+      "documentation issue": 0.85,
+      "enhancement": 0.2,
+      "not a bug": 0.3
+    },
+    "5217": {
+      "not a bug": 0.6,
+      "bug": 0.3,
+      "enhancement": 0.2
+    },
+    "5218": {
+      "upstream bug": 0.75,
+      "bug": 0.35
+    },
+    "5219": {
+      "upstream bug": 0.6,
+      "bug": 0.3,
+      "invalid": 0.15,
+      "enhancement": 0.15
+    },
+    "5228": {
+      "upstream bug": 0.75,
+      "bug": 0.25
+    },
+    "5234": {
+      "not a bug": 0.6,
+      "bug": 0.45,
+      "enhancement": 0.3
+    },
+    "5238": {
+      "bug": 0.8,
+      "not a bug": 0.1
+    },
+    "5239": {
+      "bug": 0.88
+    },
+    "5240": {
+      "bug": 0.9
+    },
+    "5241": {
+      "bug": 0.85
+    },
+    "5245": {
+      "bug": 0.8,
+      "not a bug": 0.1
+    },
+    "5246": {
+      "upstream bug": 0.65,
+      "bug": 0.35
+    },
+    "5254": {
+      "upstream bug": 0.75,
+      "bug": 0.25
+    },
+    "5255": {
+      "upstream bug": 0.6,
+      "bug": 0.3
+    },
+    "5259": {
+      "upstream bug": 0.6,
+      "bug": 0.4,
+      "documentation issue": 0.1
+    },
+    "5260": {
+      "bug": 0.6,
+      "enhancement": 0.4
+    },
+    "5263": {
+      "bug": 0.6,
+      "not a bug": 0.2,
+      "invalid": 0.1
+    },
+    "5269": {
+      "upstream bug": 0.6,
+      "bug": 0.35,
+      "not a bug": 0.15
+    },
+    "5270": {
+      "bug": 0.6,
+      "upstream bug": 0.3,
+      "not a bug": 0.15
+    },
+    "5271": {
+      "upstream bug": 0.7,
+      "bug": 0.35
+    },
+    "5278": {
+      "upstream bug": 0.55,
+      "not a bug": 0.25,
+      "bug": 0.2,
+      "enhancement": 0.15
+    },
+    "5280": {
+      "bug": 0.85,
+      "not a bug": 0.1
+    },
+    "5290": {
+      "bug": 0.6,
+      "enhancement": 0.45,
+      "not a bug": 0.1
+    },
+    "5310": {
+      "bug": 0.8,
+      "upstream bug": 0.2
+    },
+    "5322": {
+      "invalid": 0.4,
+      "bug": 0.35,
+      "upstream bug": 0.15
     }
   }
 }
