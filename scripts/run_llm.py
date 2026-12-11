@@ -1,0 +1,264 @@
+"""LLM predictors in the leak-free backtest (Claude Haiku via firstpass/llm.py).
+
+  uv run python scripts/run_llm.py --dry-run            # build every prompt, project cost, call nothing
+  uv run python scripts/run_llm.py --pilot 20           # 20 label issues + 6 duplicate queries, print outputs
+  uv run python scripts/run_llm.py                      # full run -> results/llm_*.json, docs/results.md
+  uv run python scripts/run_llm.py --sample 600         # stratified (by year) sample of the label test set
+
+Every call goes through the cache, so re-running after a pilot or an
+interruption only pays for what is missing. Spend is capped by LLM_BUDGET_USD.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import statistics
+import sys
+import time
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from firstpass.backtest import (DUP_THRESHOLDS, SEED, SIM_THRESHOLDS, TRUTH_DAYS, base_config, best_row,
+                                dup_flag_metrics, duplicate_base_rate, duplicate_negatives, duplicate_pairs,
+                                evaluate_scores, label_config, llm_dup_flag, load_data, sim_dup_flag)
+from firstpass.config import PROJECT_ROOT
+from firstpass.db import connect
+from firstpass.llm import LLM, BudgetExceeded, LLMError
+from firstpass.llm_tasks import DupOutput, LabelOutput, dup_request, label_request
+from firstpass.retrieve import search
+
+RESULTS = PROJECT_ROOT / "results"
+OUT_TOKENS = {"labels": 400, "dup_rerank": 700}   # expected output tokens incl. thinking (dry-run estimate)
+LABEL_NAME = "LLM labels (Haiku 5.5 + hybrid k=10)"
+
+
+def stratified(nums: list[int], created, n: int, seed: int) -> list[int]:
+    by_year = defaultdict(list)
+    for x in nums:
+        by_year[created(x).year].append(x)
+    rng, out = random.Random(seed), []
+    for y, xs in sorted(by_year.items()):
+        k = max(1, round(n * len(xs) / len(nums)))
+        out += rng.sample(xs, min(k, len(xs)))
+    return sorted(out, key=created)
+
+
+def run_calls(llm: LLM, jobs: list[tuple], workers: int) -> tuple[dict, list[str]]:
+    """jobs: (key, Request, OutputModel). Returns {key: Result} and error messages.
+    Stops submitting new work on BudgetExceeded."""
+    results, errors, stop = {}, [], False
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {}
+        for key, req, out in jobs:
+            hit = llm.cached(req, out)
+            if hit is not None:
+                results[key] = hit
+            else:
+                futs[ex.submit(llm.call, req, out)] = key
+        done = 0
+        for f in as_completed(futs):
+            key = futs[f]
+            done += 1
+            try:
+                results[key] = f.result()
+            except BudgetExceeded as e:
+                if not stop:
+                    errors.append(f"BUDGET: {e}")
+                    stop = True
+                    for g in futs:
+                        g.cancel()
+            except (LLMError, Exception) as e:          # keep going; report failures
+                errors.append(f"{key}: {type(e).__name__}: {e}")
+            if done % 100 == 0:
+                print(f"  {done}/{len(futs)} API calls done, spent so far ${llm.spent():.4f}", flush=True)
+    return results, errors
+
+
+def call_stats(results: dict, purpose_keys: list) -> dict:
+    rs = [results[k] for k in purpose_keys if k in results]
+    lat = [r.latency_s for r in rs if r.latency_s is not None]
+    billed = sum(r.billed_usd for r in rs)
+    u = defaultdict(int)
+    for r in rs:
+        for k, v in r.usage.items():
+            u[k] += v
+    return dict(n=len(rs), billed_usd=round(billed, 4),
+                usd_per_issue=round(billed / len(rs), 6) if rs else None,
+                latency_s_mean=round(statistics.mean(lat), 2) if lat else None,
+                latency_s_p50=round(statistics.median(lat), 2) if lat else None,
+                latency_s_p90=round(statistics.quantiles(lat, n=10)[8], 2) if len(lat) >= 10 else None,
+                tokens=dict(u))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--pilot", type=int, help="run N label issues + 6 duplicate queries and print outputs")
+    ap.add_argument("--sample", type=int, help="stratified sample of the label test set (warm-up kept)")
+    ap.add_argument("--tasks", default="labels,dups")
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--seed", type=int, default=SEED)
+    args = ap.parse_args()
+    tasks = set(args.tasks.split(","))
+    t0 = time.time()
+
+    with connect() as conn:
+        data = load_data(conn, "loose")
+        llm = LLM(dry_run=args.dry_run)
+        jobs, meta = [], {}
+
+        # ---- label requests
+        if "labels" in tasks:
+            if args.pilot:
+                nums = sorted(random.Random(args.seed).sample(data.test, args.pilot), key=data.created)
+            elif args.sample:
+                nums = data.warm + stratified(data.test, data.created, args.sample, args.seed)
+            else:
+                nums = data.warm + data.test
+            print(f"building {len(nums)} label prompts ...", flush=True)
+            for i, n in enumerate(nums, 1):
+                req = label_request(conn, n, data.neighbours(n, "hybrid", 10), data.predictable)
+                jobs.append((("labels", n), req, LabelOutput))
+                if i % 200 == 0:
+                    print(f"  {i}/{len(nums)} ({time.time() - t0:.0f}s)", flush=True)
+
+        # ---- duplicate rerank requests
+        dup_rows = []
+        if "dups" in tasks:
+            pairs = [p for p in duplicate_pairs(conn) if p["testable"]]
+            # one query per duplicate issue (a duplicate may name >1 original: any counts)
+            pos = {}
+            for p in pairs:
+                pos.setdefault(p["duplicate"], dict(created=p["dup_created"], originals=set(), strong=False))
+                pos[p["duplicate"]]["originals"].add(p["original"])
+                pos[p["duplicate"]]["strong"] |= p["strong"]
+            start = min(v["created"] for v in pos.values())
+            end = data.snapshot - __import__("datetime").timedelta(days=TRUTH_DAYS)
+            negs = duplicate_negatives(conn, len(pairs), start, end, args.seed)
+            queries = [(n, True, v) for n, v in sorted(pos.items())] + [(n, False, None) for n in negs]
+            if args.pilot:
+                rng = random.Random(args.seed)
+                queries = rng.sample([q for q in queries if q[1]], 3) + rng.sample([q for q in queries if not q[1]], 3)
+            print(f"building {len(queries)} duplicate prompts ({sum(q[1] for q in queries)} duplicates, "
+                  f"{sum(not q[1] for q in queries)} random non-duplicates) ...", flush=True)
+            for n, positive, v in queries:
+                as_of = data.created(n)
+                cands = search(conn, n, k=5, mode="hybrid", as_of=as_of)
+                req = dup_request(conn, n, cands)
+                jobs.append((("dup", n), req, DupOutput))
+                dup_rows.append(dict(query=n, positive=positive, originals=sorted(v["originals"]) if v else [],
+                                     strong=v["strong"] if v else None, cands=[c.number for c in cands],
+                                     top1_sim=cands[0].vector_sim if cands else None))
+        print(f"prompts built in {time.time() - t0:.0f}s", flush=True)
+
+        if args.dry_run:
+            est = llm.estimate([j[1] for j in jobs], OUT_TOKENS)
+            print(json.dumps(est, indent=2))
+            return 0
+
+        before = llm.spent()
+        t1 = time.time()
+        results, errors = run_calls(llm, jobs, args.workers)
+        after = llm.spent()
+        print(f"\n{len(results)}/{len(jobs)} results ({sum(r.cached for r in results.values())} from cache), "
+              f"{len(errors)} errors, {time.time() - t1:.0f}s. Spent this run ${after - before:.4f}; "
+              f"total recorded spend ${after:.4f} of ${llm.budget:.2f} budget.")
+        for e in errors[:10]:
+            print("  !", e)
+
+        lab_keys = [j[0] for j in jobs if j[0][0] == "labels"]
+        dup_keys = [j[0] for j in jobs if j[0][0] == "dup"]
+
+        if args.pilot:
+            for key in lab_keys:
+                n = key[1]
+                r = results.get(key)
+                print(f"\n#{n} {data.created(n).date()} truth={sorted(data.truth[n])}")
+                if r:
+                    for g in sorted(r.parsed.labels, key=lambda g: -g.confidence):
+                        print(f"   {g.confidence:.2f} {g.label:20s} {g.reason}")
+                    print(f"   [{r.usage}, ${r.billed_usd:.5f}, {r.latency_s:.1f}s]")
+            for row, key in zip(dup_rows, dup_keys):
+                r = results.get(key)
+                print(f"\n#{row['query']} {'DUPLICATE of ' + str(row['originals']) if row['positive'] else 'not a duplicate'}"
+                      f"; candidates {row['cands']}")
+                if r:
+                    for c in r.parsed.candidates:
+                        num = row["cands"][int(c.id[1:]) - 1]
+                        mark = " <== original" if num in row["originals"] else ""
+                        print(f"   {c.id} #{num}: {c.verdict} {c.confidence:.2f} {c.reason}{mark}")
+                    print(f"   [{r.usage}, ${r.billed_usd:.5f}, {r.latency_s:.1f}s]")
+            print("\nlabels:", json.dumps(call_stats(results, lab_keys)))
+            print("dups:  ", json.dumps(call_stats(results, dup_keys)))
+            return 0
+
+        cost = dict(model=llm.model, total_recorded_spend_usd=round(after, 4), budget_usd=llm.budget,
+                    errors=errors)
+        RESULTS.mkdir(exist_ok=True)
+        suffix = f"_sample{args.sample}" if args.sample else ""
+
+        if lab_keys:
+            scores = {k[1]: results[k].parsed.scores() for k in lab_keys if k in results}
+            stats = call_stats(results, lab_keys)
+            for rule in ("loose", "strict"):
+                d = data if rule == "loose" else load_data(conn, rule)
+                if args.sample:
+                    d.test = [n for n in d.test if n in scores]
+                entry = evaluate_scores(d, scores, scored=True)
+                entry["missing"] = sum(1 for n in d.test if n not in scores)
+                out = dict(config=base_config(d, llm_model=llm.model, sample=args.sample, seed=args.seed,
+                                              neighbours="hybrid k=10", output_tokens_estimate=OUT_TOKENS),
+                           labels=dict(**label_config(d), predictors={LABEL_NAME: entry}),
+                           cost=dict(**cost, calls=stats))
+                (RESULTS / f"llm_labels_{rule}{suffix}.json").write_text(json.dumps(out, indent=2, default=str) + "\n")
+                sl = entry["slices"]
+                print(f"[{rule}] LLM labels macroF1 all {sl['all']['macro']['f1']:.3f} (n={sl['all']['n_issues']}), "
+                      f"recent {sl['recent']['macro']['f1']:.3f} (n={sl['recent']['n_issues']}), "
+                      f"post-cutoff {sl['post_cutoff']['macro']['f1']:.3f} (n={sl['post_cutoff']['n_issues']})")
+
+        if dup_keys:
+            base = duplicate_base_rate(conn)
+            rows = []
+            for row, key in zip(dup_rows, dup_keys):
+                r = results.get(key)
+                if r is None:
+                    continue
+                verd = {row["cands"][int(c.id[1:]) - 1]: (c.verdict, c.confidence) for c in r.parsed.candidates}
+                # credit a flag on any known original of this duplicate
+                orig = next((o for o in row["originals"] if o in row["cands"]), row["originals"][0] if row["originals"] else None)
+                rows.append(dict(row, original=orig, verdicts=verd))
+            llm_curve = dup_flag_metrics(rows, llm_dup_flag, DUP_THRESHOLDS, base)
+            sim_curve = dup_flag_metrics(rows, sim_dup_flag, SIM_THRESHOLDS, base)
+            strong = [r for r in rows if not r["positive"] or r["strong"]]
+            out = dict(config=dict(llm_model=llm.model, candidates="hybrid top-5 at creation time", seed=args.seed,
+                                   base_rate=round(base, 4), generated=base_config(data)["generated"],
+                                   git_commit=base_config(data)["git_commit"]),
+                       n_pos=sum(r["positive"] for r in rows), n_neg=sum(not r["positive"] for r in rows),
+                       ceiling=sum(1 for r in rows if r["positive"] and r["original"] in r["cands"]),
+                       llm=dict(curve=llm_curve, best=best_row(llm_curve),
+                                strong_only_best=best_row(dup_flag_metrics(strong, llm_dup_flag, DUP_THRESHOLDS, base))),
+                       similarity_baseline=dict(curve=sim_curve, best=best_row(sim_curve)),
+                       verdict_counts={v: sum(1 for r in rows for (vv, _) in r["verdicts"].values() if vv == v)
+                                       for v in ("same_root_cause", "related", "different")},
+                       cost=dict(**cost, calls=call_stats(results, dup_keys)),
+                       queries=[dict(query=r["query"], positive=r["positive"], originals=r["originals"],
+                                     cands=r["cands"], verdicts={str(k): v for k, v in r["verdicts"].items()})
+                                for r in rows])
+            (RESULTS / "llm_duplicates.json").write_text(json.dumps(out, indent=2, default=str) + "\n")
+            b = out["llm"]["best"]
+            print(f"dup rerank best thr {b['threshold']}: P {b['precision']:.2f} ({b['correct']}/{b['flagged']}) "
+                  f"R {b['recall']:.2f} ({b['correct']}/{b['n_pos']}), false alarms {b['false_alarms']}/{b['n_neg']}; "
+                  f"ceiling (original in top 5) {out['ceiling']}/{out['n_pos']}")
+
+    if not args.sample:
+        sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+        import run_backtest
+        run_backtest.write_doc()
+        print("wrote docs/results.md")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

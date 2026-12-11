@@ -13,6 +13,7 @@ dependencies = [
     "python-dotenv",
     "pydantic",
     "sentence-transformers>=6.3.0",
+    "anthropic>=2.20.0",
 ]
 
 [dependency-groups]

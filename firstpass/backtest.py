@@ -6,9 +6,16 @@ retrieve.search(as_of=created_at), which enforces the leakage rule. Truth for
 an issue is its label_truth (fixed at created_at + 7 days), never shown to
 predictors for that issue.
 
-Windows (relative to the data snapshot S):
-  test        created in [S - 365 d, S - 7 d)   (last 12 months with final truth)
-  validation  the 365 days before the test window (threshold tuning only)
+Rolling-origin evaluation (Prompt 5):
+  test   every issue with predictable truth created in [2019-01-01, S - 7 d),
+         S = data snapshot. Each issue is predicted from data before its own
+         created_at only.
+  warm-up  issues with truth before 2019: never scored, only used to tune
+         thresholds for 2019.
+  thresholds  for scored predictors (kNN, LLM) re-tuned once per calendar year Y
+         on issues whose truth was final (created + 7 d) before Jan 1 of Y.
+  slices  all / recent (last 12 months) / post_cutoff (created after the LLM's
+         training-data cutoff, so the model cannot have seen them).
 """
 
 from __future__ import annotations
@@ -30,6 +37,9 @@ from firstpass.retrieve import search
 TRUTH_DAYS = 7
 SEED = 42
 THRESHOLDS = [round(0.05 * i, 2) for i in range(2, 19)]  # 0.10 .. 0.90
+ROLLING_START = datetime(2019, 1, 1, tzinfo=timezone.utc)
+# Claude Haiku 5.5 training-data cutoff is June 2026 (models overview, fetched 2026-12-10).
+MODEL_CUTOFF = datetime(2026, 7, 1, tzinfo=timezone.utc)
 
 
 # --------------------------------------------------------------------------
@@ -46,9 +56,25 @@ class Data:
     truth: dict[int, set[str]]                  # predictable truth labels per issue (rule applied)
     predictable: list[str]
     maintainers: set[str]
-    test: list[int] = field(default_factory=list)
-    val: list[int] = field(default_factory=list)
-    window_n: int = 0                           # test-window issues incl. those without truth
+    test: list[int] = field(default_factory=list)    # scored issues (rolling origin, 2019+)
+    warm: list[int] = field(default_factory=list)    # pre-2019 issues with truth (threshold tuning only)
+    _nbrs: dict = field(default_factory=dict)
+
+    def created(self, n: int) -> datetime:
+        return self.issues[n]["created_at"]
+
+    def neighbours(self, n: int, mode: str = "hybrid", k: int = 10):
+        """retrieve.search at the issue's creation time (cached; shared by kNN and the LLM)."""
+        key = (n, mode, k)
+        if key not in self._nbrs:
+            self._nbrs[key] = search(self.conn, n, k=k, mode=mode, as_of=self.created(n))
+        return self._nbrs[key]
+
+    def slices(self) -> dict[str, list[int]]:
+        recent = self.snapshot - timedelta(days=365)
+        return dict(all=self.test,
+                    recent=[n for n in self.test if self.created(n) >= recent],
+                    post_cutoff=[n for n in self.test if self.created(n) >= MODEL_CUTOFF])
 
 
 def load_data(conn: psycopg.Connection, rule: str = "loose", sample: int | None = None,
@@ -69,20 +95,15 @@ def load_data(conn: psycopg.Connection, rule: str = "loose", sample: int | None 
             truth[n].add(l)
     maintainers = {r[0] for r in conn.execute("SELECT login FROM maintainers")}
 
-    test_end = snapshot - timedelta(days=TRUTH_DAYS)
-    test_start = snapshot - timedelta(days=365)
-    val_start = test_start - timedelta(days=365)
-    in_test = sorted(n for n, i in issues.items() if test_start <= i["created_at"] < test_end)
-    test = [n for n in in_test if truth.get(n)]
-    val = sorted(n for n, i in issues.items() if val_start <= i["created_at"] < test_start and truth.get(n))
+    end = snapshot - timedelta(days=TRUTH_DAYS)
+    by_time = sorted((n for n in issues if truth.get(n) and issues[n]["created_at"] < end),
+                     key=lambda n: issues[n]["created_at"])
+    test = [n for n in by_time if issues[n]["created_at"] >= ROLLING_START]
+    warm = [n for n in by_time if issues[n]["created_at"] < ROLLING_START]
     if sample:
         rng = random.Random(seed)
-        test = sorted(rng.sample(test, min(sample, len(test))))
-        val = sorted(rng.sample(val, min(sample, len(val))))
-    test.sort(key=lambda n: issues[n]["created_at"])
-    val.sort(key=lambda n: issues[n]["created_at"])
-    return Data(conn, rule, snapshot, issues, events, truth, predictable, maintainers, test, val,
-                window_n=len(in_test))
+        test = sorted(rng.sample(test, min(sample, len(test))), key=lambda n: issues[n]["created_at"])
+    return Data(conn, rule, snapshot, issues, events, truth, predictable, maintainers, test, warm)
 
 
 # --------------------------------------------------------------------------
@@ -99,7 +120,7 @@ class LabelPredictor(Protocol):
 class TemplateOnly:
     """The issue template's auto-label (applied by GitHub at creation, actor =
     reporter). Known within seconds of creation."""
-    name, threshold = "template-only", None
+    name, threshold, scored = "template-only", None, False
 
     def scores(self, data: Data, number: int) -> dict[str, float]:
         issue = data.issues[number]
@@ -111,7 +132,7 @@ class TemplateOnly:
 class Majority:
     """Always predicts the most frequent truth label among issues whose truth
     was final (created + 7 d) before this issue was created."""
-    name, threshold = "majority-class", None
+    name, threshold, scored = "majority-class", None, False
 
     def __init__(self):
         self._order: list[tuple[datetime, int]] | None = None
@@ -130,20 +151,15 @@ class KNN:
     carried at the query's creation time (from retrieve.search). Neighbours
     with no TRIAGE label yet do not vote. Predict labels with score >= threshold."""
 
+    scored = True
+
     def __init__(self, mode: str = "hybrid", k: int = 10):
         self.mode, self.k, self.threshold = mode, k, None
         self.name = f"kNN-{mode} (k={k})"
-        self._cache: dict[int, list] = {}
-
-    def neighbours(self, data: Data, number: int):
-        if number not in self._cache:
-            self._cache[number] = search(data.conn, number, k=self.k, mode=self.mode,
-                                         as_of=data.issues[number]["created_at"])
-        return self._cache[number]
 
     def scores(self, data: Data, number: int) -> dict[str, float]:
         num, den = defaultdict(float), 0.0
-        for c in self.neighbours(data, number):
+        for c in data.neighbours(number, self.mode, self.k):
             labs = c.triage_labels & set(data.predictable)
             if not labs:
                 continue
@@ -184,31 +200,62 @@ def label_metrics(pred: dict[int, set[str]], truth: dict[int, set[str]], labels:
         per_label=per)
 
 
-def _predict(pred: LabelPredictor, data: Data, numbers: list[int], thr: float | None) -> dict[int, set[str]]:
+def _at(scores: dict[int, dict[str, float]], numbers: list[int], thr: float | None) -> dict[int, set[str]]:
+    return {n: {l for l, v in scores[n].items() if thr is None or v >= thr} for n in numbers}
+
+
+def rolling_thresholds(data: Data, scores: dict[int, dict[str, float]]) -> dict[int, float]:
+    """Threshold per calendar year Y, tuned (macro F1) on issues whose truth was
+    final before Jan 1 of Y. Ties go to the lower threshold."""
+    pool = data.warm + data.test
     out = {}
-    for n in numbers:
-        s = pred.scores(data, n)
-        out[n] = {l for l, v in s.items() if thr is None or v >= thr}
+    for y in sorted({data.created(n).year for n in data.test}):
+        start = datetime(y, 1, 1, tzinfo=timezone.utc)
+        known = [n for n in pool if n in scores and data.created(n) + timedelta(days=TRUTH_DAYS) < start]
+        if not known:
+            out[y] = THRESHOLDS[0]
+            continue
+        f1 = {thr: label_metrics(_at(scores, known, thr), data.truth, data.predictable)["macro"]["f1"]
+              for thr in THRESHOLDS}
+        out[y] = max(f1.items(), key=lambda kv: (kv[1], -kv[0]))[0]
     return out
 
 
+def threshold_curve(data: Data, scores: dict[int, dict[str, float]], numbers: list[int]) -> dict:
+    """Fixed-threshold P/R/F1 over `numbers` (for choosing thresholds later; not used for tuning)."""
+    out = {}
+    for thr in THRESHOLDS:
+        m = label_metrics(_at(scores, numbers, thr), data.truth, data.predictable)
+        out[thr] = dict(macro=m["macro"], micro=m["micro"], n_with_prediction=m["n_with_prediction"],
+                        per_label={l: {k: v[k] for k in ("precision", "recall", "f1", "tp", "fp", "fn")}
+                                   for l, v in m["per_label"].items()})
+    return out
+
+
+def evaluate_scores(data: Data, scores: dict[int, dict[str, float]], scored: bool) -> dict:
+    """Rolling-origin metrics for one predictor's scores (dict issue -> label -> score)."""
+    entry: dict = {}
+    if scored:
+        thr_by_year = rolling_thresholds(data, scores)
+        pred = {n: {l for l, v in scores[n].items() if v >= thr_by_year[data.created(n).year]}
+                for n in data.test if n in scores}
+        entry["threshold_by_year"] = thr_by_year
+        entry["threshold_curve"] = threshold_curve(data, scores, [n for n in data.test if n in scores])
+    else:
+        pred = _at(scores, [n for n in data.test if n in scores], None)
+    entry["slices"] = {name: label_metrics({n: pred[n] for n in nums if n in pred}, data.truth, data.predictable)
+                       for name, nums in data.slices().items()}
+    return entry
+
+
+def predictor_scores(p: LabelPredictor, data: Data) -> dict[int, dict[str, float]]:
+    nums = (data.warm + data.test) if getattr(p, "scored", False) else data.test
+    return {n: p.scores(data, n) for n in nums}
+
+
 def run_labels(data: Data, predictors: list[LabelPredictor]) -> dict:
-    res = {}
-    for p in predictors:
-        entry: dict = {}
-        if isinstance(p, KNN):
-            sweep = {}
-            for thr in THRESHOLDS:
-                m = label_metrics(_predict(p, data, data.val, thr), data.truth, data.predictable)
-                sweep[thr] = m["macro"]["f1"]
-            best = max(sweep.items(), key=lambda kv: (kv[1], -kv[0]))[0]
-            p.threshold = best
-            entry["threshold"] = best
-            entry["validation_macro_f1"] = sweep[best]
-            entry["threshold_sweep"] = sweep
-        entry.update(label_metrics(_predict(p, data, data.test, p.threshold), data.truth, data.predictable))
-        res[p.name] = entry
-    return res
+    return {p.name: evaluate_scores(data, predictor_scores(p, data), getattr(p, "scored", False))
+            for p in predictors}
 
 
 # --------------------------------------------------------------------------
@@ -259,6 +306,77 @@ def run_duplicates(conn: psycopg.Connection, pool: int = 100) -> dict:
 
 
 # --------------------------------------------------------------------------
+# Duplicate rerank (LLM) evaluation
+# --------------------------------------------------------------------------
+
+def duplicate_negatives(conn: psycopg.Connection, n: int, start: datetime, end: datetime,
+                        seed: int = SEED) -> list[int]:
+    """Random issues with no duplicate signal of any kind (not a duplicate, not an
+    original, never labelled duplicate, not closed as duplicate), created in [start, end)."""
+    rows = [r[0] for r in conn.execute("""
+        SELECT i.number FROM issues i
+        WHERE i.created_at >= %s AND i.created_at < %s
+          AND coalesce(i.state_reason, '') <> 'duplicate'
+          AND NOT EXISTS (SELECT 1 FROM duplicate_links d WHERE d.issue_number = i.number OR d.duplicate_of = i.number)
+          AND NOT EXISTS (SELECT 1 FROM label_events e WHERE e.issue_number = i.number AND lower(e.label) = 'duplicate')
+          AND EXISTS (SELECT 1 FROM issues o WHERE o.created_at < i.created_at)
+        ORDER BY i.number""", (start, end))]
+    return sorted(random.Random(seed).sample(rows, min(n, len(rows))))
+
+
+def duplicate_base_rate(conn: psycopg.Connection) -> float:
+    """Share of all issues that carry any duplicate signal (for base-rate-adjusted precision)."""
+    d, n = conn.execute("""SELECT (SELECT count(DISTINCT issue_number) FROM duplicate_links),
+                                  (SELECT count(*) FROM issues)""").fetchone()
+    return d / n
+
+
+DUP_THRESHOLDS = [round(0.05 * i, 2) for i in range(2, 20)]          # 0.10 .. 0.95
+SIM_THRESHOLDS = [round(0.70 + 0.025 * i, 3) for i in range(0, 11)]  # 0.70 .. 0.95
+
+
+def dup_flag_metrics(rows: list[dict], flag, thresholds, base_rate: float) -> list[dict]:
+    """rows: {positive, original, ...}; flag(row, t) -> flagged candidate number or None.
+    precision = correct flags / all flags (on this 50/50 eval set); recall = correct / positives;
+    adjusted precision re-weights positives and negatives to the real duplicate base rate."""
+    pos = [r for r in rows if r["positive"]]
+    neg = [r for r in rows if not r["positive"]]
+    out = []
+    for t in thresholds:
+        flags = [(r, flag(r, t)) for r in rows]
+        correct = sum(1 for r, c in flags if r["positive"] and c == r["original"])
+        flagged_pos = sum(1 for r, c in flags if r["positive"] and c is not None)
+        flagged_neg = sum(1 for r, c in flags if not r["positive"] and c is not None)
+        flagged = flagged_pos + flagged_neg
+        prec = correct / flagged if flagged else 0.0
+        rec = correct / len(pos) if pos else 0.0
+        tpr, fpr = rec, (flagged_neg / len(neg) if neg else 0.0)
+        wrong_pos = (flagged_pos - correct) / len(pos) if pos else 0.0
+        den = base_rate * (tpr + wrong_pos) + (1 - base_rate) * fpr
+        out.append(dict(threshold=t, flagged=flagged, correct=correct, wrong_candidate=flagged_pos - correct,
+                        false_alarms=flagged_neg, n_pos=len(pos), n_neg=len(neg),
+                        precision=round(prec, 4), recall=round(rec, 4),
+                        f1=round(2 * prec * rec / (prec + rec), 4) if prec + rec else 0.0,
+                        false_alarm_rate=round(fpr, 4),
+                        precision_at_base_rate=round(base_rate * tpr / den, 4) if den else 0.0))
+    return out
+
+
+def llm_dup_flag(r: dict, t: float):
+    best = max(((c, conf) for c, (v, conf) in r["verdicts"].items() if v == "same_root_cause" and conf >= t),
+               key=lambda x: x[1], default=(None, 0))
+    return best[0]
+
+
+def sim_dup_flag(r: dict, t: float):
+    return r["cands"][0] if r["cands"] and (r["top1_sim"] or 0) >= t else None
+
+
+def best_row(curve: list[dict]) -> dict:
+    return max(curve, key=lambda x: (x["f1"], x["precision"], -x["threshold"]))
+
+
+# --------------------------------------------------------------------------
 # Run
 # --------------------------------------------------------------------------
 
@@ -270,24 +388,26 @@ def git_commit() -> str | None:
         return None
 
 
+def label_config(data: Data) -> dict:
+    sl = data.slices()
+    return dict(predictable=data.predictable, n_warm=len(data.warm),
+                slices={k: dict(n=len(v), first=data.created(v[0]).date().isoformat() if v else None,
+                                last=data.created(v[-1]).date().isoformat() if v else None,
+                                truth_support={l: sum(1 for n in v if l in data.truth[n]) for l in data.predictable})
+                        for k, v in sl.items()})
+
+
+def base_config(data: Data, **extra) -> dict:
+    return dict(rule=data.rule, truth_days=TRUTH_DAYS, embedding_model=MODEL_NAME,
+                parse_version=PARSE_VERSION, git_commit=git_commit(), snapshot=data.snapshot.isoformat(),
+                rolling_start=ROLLING_START.date().isoformat(), model_cutoff=MODEL_CUTOFF.date().isoformat(),
+                generated=datetime.now(timezone.utc).isoformat(timespec="seconds"), **extra)
+
+
 def run(conn: psycopg.Connection, rule: str = "loose", sample: int | None = None, seed: int = SEED,
         with_duplicates: bool = True) -> dict:
     data = load_data(conn, rule, sample, seed)
-    t = data.issues
     predictors: list[LabelPredictor] = [TemplateOnly(), Majority(), KNN("hybrid"), KNN("vector"), KNN("keyword")]
-    return dict(
-        config=dict(rule=rule, sample=sample, seed=seed, truth_days=TRUTH_DAYS, model=MODEL_NAME,
-                    parse_version=PARSE_VERSION, git_commit=git_commit(),
-                    snapshot=data.snapshot.isoformat(),
-                    test_window=[min(t[n]["created_at"] for n in data.test).date().isoformat(),
-                                 max(t[n]["created_at"] for n in data.test).date().isoformat()],
-                    val_window=[min(t[n]["created_at"] for n in data.val).date().isoformat(),
-                                max(t[n]["created_at"] for n in data.val).date().isoformat()],
-                    generated=datetime.now(timezone.utc).isoformat(timespec="seconds")),
-        labels=dict(predictable=data.predictable, n_test=len(data.test), n_val=len(data.val),
-                    n_test_window_all=data.window_n,
-                    truth_support_test={l: sum(1 for n in data.test if l in data.truth[n])
-                                        for l in data.predictable},
-                    predictors=run_labels(data, predictors)),
-        duplicates=run_duplicates(conn) if with_duplicates else None,
-    )
+    return dict(config=base_config(data, sample=sample, seed=seed),
+                labels=dict(**label_config(data), predictors=run_labels(data, predictors)),
+                duplicates=run_duplicates(conn) if with_duplicates else None)

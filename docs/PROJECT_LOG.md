@@ -73,6 +73,14 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 | 2026-12-10 | Backtest windows: test = issues created in [snapshot − 365 d, snapshot − 7 d) with ≥1 predictable truth label; validation = the 365 days before (threshold tuning only); seed 42 | Last 7 days excluded because their truth is not final. Labels evaluated only on issues that have truth; coverage reported separately. |
 | 2026-12-10 | kNN: similarity-weighted vote of neighbours' TRIAGE labels as of the query's creation; unlabeled neighbours do not vote; threshold tuned on validation macro F1 (0.10–0.90) | Leak-free tuning. Added kNN-vector and kNN-keyword variants next to the requested kNN-hybrid (same cost, shows what each retriever contributes). |
 | 2026-12-10 | Duplicate eval: all known pairs where the original was created before the duplicate (43 of 48), not only the 12-month window | Only 48 pairs exist; 5 point from an older issue to a newer canonical one and cannot be retrieved at creation time. |
+| 2026-12-11 | **Rolling-origin label eval** replaces the 12-month window: every issue with truth created in [2019-01-01, snapshot − 7 d) is a test case, predicted from data before its `created_at`; pre-2019 truth issues (52) are warm-up only. Scored predictors get a threshold per calendar year, tuned on issues whose truth was final before Jan 1 of that year (macro F1, ties → lower threshold). Slices: all / recent (last 365 d) / post_cutoff (≥ 2026-07-01) | n grows from 84 to 1,558 (loose) / 928 (strict); per-year re-tuning keeps tuning leak-free. |
+| 2026-12-11 | LLM model `claude-haiku-5-5`, prices in `config.LLM_PRICES` (≤100K-token prompts: $0.10 in, $0.125 5-min cache write, $0.01 cache read, $0.50 out per MTok; long-prompt tier above 100K), from Anthropic's models/pricing docs on 2026-12-10 | Cheapest current Claude model; prices are looked up, not guessed. |
+| 2026-12-11 | One gateway `firstpass/llm.py`: disk cache keyed by sha256 of the full request (model + system + user + schema + params) in `data/llm_cache/`; every API attempt logged to `llm_calls` (tokens, cost, latency, ok/error); **hard budget** `LLM_BUDGET_USD` (default 3.00) checked before each call against recorded spend + in-flight reservations + this call's worst case (estimated input × 1.5 at the higher of input/cache-write price + max_tokens output) | A call that could overshoot is refused before it is sent; concurrent workers cannot race past the budget. |
+| 2026-12-11 | Structured output via `output_config.format` json_schema + pydantic validation; one retry on invalid JSON or max_tokens; invalid output is billed and logged but never cached. Effort `low`, adaptive thinking left at the model default; no sampling params (rejected by the model) | Valid JSON by construction; the retry covers truncation. |
+| 2026-12-11 | Fixed system prompt (label descriptions / duplicate rules) sent as a cached system block (`cache_control: ephemeral`) | Labels prompt ≈ 930 tokens, above the 512-token cache minimum; dry run projects $0.73 with caching vs $0.87 without. |
+| 2026-12-11 | Prompts hide issue numbers (neighbours S1.., candidates C1..) | The model may have seen pre-July-2026 PyMuPDF issues in training; numbers would invite recall instead of reasoning. Post-cutoff slice (n=54) is the only memorization-free comparison. |
+| 2026-12-11 | LLM label scores are evaluated under both truth rules from one set of calls | Prompts do not depend on the truth rule, so strict needs no extra calls. |
+| 2026-12-11 | Duplicate rerank eval: the 43 testable duplicates + 43 random non-duplicate issues (no duplicate link, label or state_reason) as negatives; a flag counts only if it points at the known original; precision also re-weighted to the real duplicate base rate; best threshold chosen on the same set (disclosed as optimistic) | Precision needs negatives; the 50/50 mix overstates precision, so the base-rate version is reported too. |
 
 ## Step log
 
@@ -166,6 +174,24 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Backtest leakage assertion (in `search`) never fired across ~1,000 queries. HNSW vs exact: identical top-10 on 30/30 queries.
 - Cost: $0 (local model, local Postgres). Results JSON contain numbers, label names and issue numbers only.
 
+### 2026-12-11 — Rolling-origin eval and LLM gateway (LLM runs pending)
+
+**Built**
+- `firstpass/backtest.py`: rolling-origin label eval (per-year thresholds, threshold curve, slices all/recent/post_cutoff), duplicate-rerank metrics (`dup_flag_metrics`, negatives sampler, base rate), similarity-threshold baseline.
+- `firstpass/llm.py`: budgeted, cached, logged LLM gateway with dry-run cost projection; `llm_calls` table in `schema.sql`; `LLM_MODEL`/`LLM_BUDGET_USD` settings in `config.py`; `ANTHROPIC_API_KEY` in `.env.example`; dependency `anthropic`.
+- `firstpass/llm_tasks.py`: label-classifier and duplicate-rerank prompts, JSON schemas and pydantic output models.
+- `scripts/run_llm.py`: `--dry-run`, `--pilot N`, `--sample N` (stratified by year), `--tasks`, `--workers`; writes `results/llm_labels_{loose,strict}.json`, `results/llm_duplicates.json`.
+- `scripts/run_backtest.py`: `docs/results.md` generator now merges baseline and LLM results (slice tables, per-label P/R/F1, threshold curves, duplicate rerank, cost/latency).
+- `tests/test_llm.py` (8 tests, fake client, throwaway schema): cost math, cache hit, retry, no caching of invalid output, hard budget, dry run.
+
+**Results**
+- Labels, loose rule, n=1,558 (2019+): macro F1 kNN-hybrid **0.35** (recent n=84: 0.34; post-cutoff n=54: 0.36), kNN-keyword 0.35, kNN-vector 0.33, template-only 0.32 (recent 0.09), majority 0.14. Strict rule, n=928: kNN 0.27–0.28, template-only 0.00.
+- LLM dry run (full eval: 1,610 label prompts incl. warm-up, 86 duplicate prompts): projected **$0.73** ($0.87 without prompt caching), worst case $2.75, budget $3.00.
+
+**Verified**
+- `uv run pytest` → 110 passed. `public.llm_calls` empty after tests.
+- LLM spend so far: **$0.00** (no API calls made; `ANTHROPIC_API_KEY` not yet in `.env`).
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.
@@ -177,4 +203,6 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Duplicate eval set: resolve the 16 flagged duplicates with no known original by hand?
 - Commit-based fixes: 318 issues referenced from commits (~320 GET calls).
 - Incremental runs (`--since auto`) not yet exercised on real new data.
-- Budget: still $0 of $5 spent. Decide where LLM calls add the most (draft replies, Week 3) and log spend per call.
+- Budget: still $0 of $5 spent; LLM budget guard set to $3.00.
+- LLM pilot (20 issues) and full run pending `ANTHROPIC_API_KEY`; then rewrite the notes block in `docs/results.md` (currently describes the old 12-month window).
+- Is the post-cutoff slice (n=54) big enough to tell LLM vs kNN apart? Report bootstrap intervals for it.

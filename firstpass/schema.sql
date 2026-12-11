@@ -224,3 +224,23 @@ CREATE TABLE IF NOT EXISTS issue_embeddings (
 CREATE INDEX IF NOT EXISTS issue_embeddings_hnsw ON issue_embeddings
     USING hnsw (embedding vector_cosine_ops);
 CREATE INDEX IF NOT EXISTS issue_embeddings_fts ON issue_embeddings USING gin (fts);
+
+-- Every real LLM API call (cache hits are not logged: they cost nothing).
+-- No foreign keys, so a data reload (TRUNCATE ... CASCADE) never wipes spend history.
+CREATE TABLE IF NOT EXISTS llm_calls (
+    id                          bigserial PRIMARY KEY,
+    called_at                   timestamptz NOT NULL DEFAULT now(),
+    model                       text NOT NULL,
+    purpose                     text NOT NULL,
+    cache_key                   text NOT NULL,
+    input_tokens                integer NOT NULL DEFAULT 0,
+    cache_creation_input_tokens integer NOT NULL DEFAULT 0,
+    cache_read_input_tokens     integer NOT NULL DEFAULT 0,
+    output_tokens               integer NOT NULL DEFAULT 0,
+    cost_usd                    numeric(12, 6) NOT NULL DEFAULT 0,
+    latency_ms                  integer,
+    stop_reason                 text,
+    ok                          boolean NOT NULL,
+    error                       text,
+    request_id                  text
+);
