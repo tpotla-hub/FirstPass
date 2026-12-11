@@ -4,11 +4,11 @@
     "truth_days": 7,
     "embedding_model": "BAAI/bge-small-en-v1.5",
     "parse_version": 5,
-    "git_commit": "6b17f4f",
+    "git_commit": "4af65f9",
     "snapshot": "2026-12-10T22:04:30+00:00",
     "rolling_start": "2019-01-01",
     "model_cutoff": "2026-07-01",
-    "generated": "2026-12-11T01:54:01+00:00",
+    "generated": "2026-12-11T19:09:22+00:00",
     "sample": null,
     "seed": 42
   },
@@ -328,6 +328,238 @@
               }
             }
           }
+        },
+        "merged": {
+          "slices": {
+            "all": {
+              "n_issues": 928,
+              "n_with_prediction": 264,
+              "macro": {
+                "precision": 0.0241,
+                "recall": 0.0223,
+                "f1": 0.0232
+              },
+              "micro": {
+                "precision": 0.1288,
+                "recall": 0.036,
+                "f1": 0.0563
+              },
+              "per_label": {
+                "bug": {
+                  "support": 254,
+                  "predicted": 235,
+                  "tp": 34,
+                  "fp": 201,
+                  "fn": 220,
+                  "precision": 0.1447,
+                  "recall": 0.1339,
+                  "f1": 0.1391
+                },
+                "documentation issue": {
+                  "support": 46,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "enhancement": {
+                  "support": 82,
+                  "predicted": 16,
+                  "tp": 0,
+                  "fp": 16,
+                  "fn": 82,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "invalid": {
+                  "support": 33,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 454,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 454,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "question": {
+                  "support": 75,
+                  "predicted": 13,
+                  "tp": 0,
+                  "fp": 13,
+                  "fn": 75,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            },
+            "recent": {
+              "n_issues": 75,
+              "n_with_prediction": 1,
+              "macro": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "micro": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "per_label": {
+                "bug": {
+                  "support": 40,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 40,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "documentation issue": {
+                  "support": 4,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 4,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "enhancement": {
+                  "support": 9,
+                  "predicted": 1,
+                  "tp": 0,
+                  "fp": 1,
+                  "fn": 9,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "invalid": {
+                  "support": 2,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 19,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 19,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "question": {
+                  "support": 1,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            },
+            "post_cutoff": {
+              "n_issues": 51,
+              "n_with_prediction": 1,
+              "macro": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "micro": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              "per_label": {
+                "bug": {
+                  "support": 29,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 29,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "documentation issue": {
+                  "support": 3,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 3,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "enhancement": {
+                  "support": 7,
+                  "predicted": 1,
+                  "tp": 0,
+                  "fp": 1,
+                  "fn": 7,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "invalid": {
+                  "support": 2,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 10,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 10,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "question": {
+                  "support": 0,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            }
+          }
         }
       },
       "majority-class": {
@@ -587,6 +819,238 @@
                 "precision": 0.0,
                 "recall": 0.0,
                 "f1": 0.0
+              }
+            }
+          }
+        },
+        "merged": {
+          "slices": {
+            "all": {
+              "n_issues": 928,
+              "n_with_prediction": 928,
+              "macro": {
+                "precision": 0.1655,
+                "recall": 0.2603,
+                "f1": 0.173
+              },
+              "micro": {
+                "precision": 0.4601,
+                "recall": 0.4523,
+                "f1": 0.4562
+              },
+              "per_label": {
+                "bug": {
+                  "support": 254,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 254,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "documentation issue": {
+                  "support": 46,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "enhancement": {
+                  "support": 82,
+                  "predicted": 9,
+                  "tp": 2,
+                  "fp": 7,
+                  "fn": 80,
+                  "precision": 0.2222,
+                  "recall": 0.0244,
+                  "f1": 0.044
+                },
+                "invalid": {
+                  "support": 33,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 454,
+                  "predicted": 671,
+                  "tp": 371,
+                  "fp": 300,
+                  "fn": 83,
+                  "precision": 0.5529,
+                  "recall": 0.8172,
+                  "f1": 0.6596
+                },
+                "question": {
+                  "support": 75,
+                  "predicted": 248,
+                  "tp": 54,
+                  "fp": 194,
+                  "fn": 21,
+                  "precision": 0.2177,
+                  "recall": 0.72,
+                  "f1": 0.3344
+                }
+              }
+            },
+            "recent": {
+              "n_issues": 75,
+              "n_with_prediction": 75,
+              "macro": {
+                "precision": 0.0422,
+                "recall": 0.1667,
+                "f1": 0.0674
+              },
+              "micro": {
+                "precision": 0.2533,
+                "recall": 0.2533,
+                "f1": 0.2533
+              },
+              "per_label": {
+                "bug": {
+                  "support": 40,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 40,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "documentation issue": {
+                  "support": 4,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 4,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "enhancement": {
+                  "support": 9,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 9,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "invalid": {
+                  "support": 2,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 19,
+                  "predicted": 75,
+                  "tp": 19,
+                  "fp": 56,
+                  "fn": 0,
+                  "precision": 0.2533,
+                  "recall": 1.0,
+                  "f1": 0.4043
+                },
+                "question": {
+                  "support": 1,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 1,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            },
+            "post_cutoff": {
+              "n_issues": 51,
+              "n_with_prediction": 51,
+              "macro": {
+                "precision": 0.0327,
+                "recall": 0.1667,
+                "f1": 0.0547
+              },
+              "micro": {
+                "precision": 0.1961,
+                "recall": 0.1961,
+                "f1": 0.1961
+              },
+              "per_label": {
+                "bug": {
+                  "support": 29,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 29,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "documentation issue": {
+                  "support": 3,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 3,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "enhancement": {
+                  "support": 7,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 7,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "invalid": {
+                  "support": 2,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 10,
+                  "predicted": 51,
+                  "tp": 10,
+                  "fp": 41,
+                  "fn": 0,
+                  "precision": 0.1961,
+                  "recall": 1.0,
+                  "f1": 0.3279
+                },
+                "question": {
+                  "support": 0,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
               }
             }
           }
@@ -2071,6 +2535,1321 @@
               }
             }
           }
+        },
+        "merged": {
+          "threshold_by_year": {
+            "2019": 0.1,
+            "2020": 0.1,
+            "2021": 0.1,
+            "2022": 0.1,
+            "2023": 0.1,
+            "2024": 0.1,
+            "2025": 0.15,
+            "2026": 0.15
+          },
+          "threshold_curve": {
+            "0.1": {
+              "macro": {
+                "precision": 0.201,
+                "recall": 0.6229,
+                "f1": 0.2805
+              },
+              "micro": {
+                "precision": 0.2692,
+                "recall": 0.8189,
+                "f1": 0.4052
+              },
+              "n_with_prediction": 927,
+              "per_label": {
+                "bug": {
+                  "precision": 0.2894,
+                  "recall": 0.9685,
+                  "f1": 0.4457,
+                  "tp": 246,
+                  "fp": 604,
+                  "fn": 8
+                },
+                "documentation issue": {
+                  "precision": 0.0483,
+                  "recall": 0.1522,
+                  "f1": 0.0733,
+                  "tp": 7,
+                  "fp": 138,
+                  "fn": 39
+                },
+                "enhancement": {
+                  "precision": 0.1094,
+                  "recall": 0.7073,
+                  "f1": 0.1895,
+                  "tp": 58,
+                  "fp": 472,
+                  "fn": 24
+                },
+                "invalid": {
+                  "precision": 0.0444,
+                  "recall": 0.1212,
+                  "f1": 0.065,
+                  "tp": 4,
+                  "fp": 86,
+                  "fn": 29
+                },
+                "not a bug": {
+                  "precision": 0.5997,
+                  "recall": 0.8546,
+                  "f1": 0.7048,
+                  "tp": 388,
+                  "fp": 259,
+                  "fn": 66
+                },
+                "question": {
+                  "precision": 0.1149,
+                  "recall": 0.9333,
+                  "f1": 0.2047,
+                  "tp": 70,
+                  "fp": 539,
+                  "fn": 5
+                }
+              }
+            },
+            "0.15": {
+              "macro": {
+                "precision": 0.2211,
+                "recall": 0.5109,
+                "f1": 0.2823
+              },
+              "micro": {
+                "precision": 0.3178,
+                "recall": 0.7002,
+                "f1": 0.4372
+              },
+              "n_with_prediction": 927,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3103,
+                  "recall": 0.9213,
+                  "f1": 0.4643,
+                  "tp": 234,
+                  "fp": 520,
+                  "fn": 20
+                },
+                "documentation issue": {
+                  "precision": 0.0444,
+                  "recall": 0.0435,
+                  "f1": 0.044,
+                  "tp": 2,
+                  "fp": 43,
+                  "fn": 44
+                },
+                "enhancement": {
+                  "precision": 0.1356,
+                  "recall": 0.5244,
+                  "f1": 0.2155,
+                  "tp": 43,
+                  "fp": 274,
+                  "fn": 39
+                },
+                "invalid": {
+                  "precision": 0.0667,
+                  "recall": 0.0606,
+                  "f1": 0.0635,
+                  "tp": 2,
+                  "fp": 28,
+                  "fn": 31
+                },
+                "not a bug": {
+                  "precision": 0.6255,
+                  "recall": 0.7026,
+                  "f1": 0.6618,
+                  "tp": 319,
+                  "fp": 191,
+                  "fn": 135
+                },
+                "question": {
+                  "precision": 0.1439,
+                  "recall": 0.8133,
+                  "f1": 0.2445,
+                  "tp": 61,
+                  "fp": 363,
+                  "fn": 14
+                }
+              }
+            },
+            "0.2": {
+              "macro": {
+                "precision": 0.2325,
+                "recall": 0.4691,
+                "f1": 0.2782
+              },
+              "micro": {
+                "precision": 0.3381,
+                "recall": 0.6504,
+                "f1": 0.4449
+              },
+              "n_with_prediction": 927,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3163,
+                  "recall": 0.878,
+                  "f1": 0.4651,
+                  "tp": 223,
+                  "fp": 482,
+                  "fn": 31
+                },
+                "documentation issue": {
+                  "precision": 0.0455,
+                  "recall": 0.0217,
+                  "f1": 0.0294,
+                  "tp": 1,
+                  "fp": 21,
+                  "fn": 45
+                },
+                "enhancement": {
+                  "precision": 0.1423,
+                  "recall": 0.439,
+                  "f1": 0.2149,
+                  "tp": 36,
+                  "fp": 217,
+                  "fn": 46
+                },
+                "invalid": {
+                  "precision": 0.0833,
+                  "recall": 0.0303,
+                  "f1": 0.0444,
+                  "tp": 1,
+                  "fp": 11,
+                  "fn": 32
+                },
+                "not a bug": {
+                  "precision": 0.6454,
+                  "recall": 0.6454,
+                  "f1": 0.6454,
+                  "tp": 293,
+                  "fp": 161,
+                  "fn": 161
+                },
+                "question": {
+                  "precision": 0.1622,
+                  "recall": 0.8,
+                  "f1": 0.2697,
+                  "tp": 60,
+                  "fp": 310,
+                  "fn": 15
+                }
+              }
+            },
+            "0.25": {
+              "macro": {
+                "precision": 0.2659,
+                "recall": 0.4218,
+                "f1": 0.2825
+              },
+              "micro": {
+                "precision": 0.3669,
+                "recall": 0.5784,
+                "f1": 0.449
+              },
+              "n_with_prediction": 923,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3408,
+                  "recall": 0.8386,
+                  "f1": 0.4846,
+                  "tp": 213,
+                  "fp": 412,
+                  "fn": 41
+                },
+                "documentation issue": {
+                  "precision": 0.1,
+                  "recall": 0.0217,
+                  "f1": 0.0357,
+                  "tp": 1,
+                  "fp": 9,
+                  "fn": 45
+                },
+                "enhancement": {
+                  "precision": 0.159,
+                  "recall": 0.378,
+                  "f1": 0.2238,
+                  "tp": 31,
+                  "fp": 164,
+                  "fn": 51
+                },
+                "invalid": {
+                  "precision": 0.1429,
+                  "recall": 0.0303,
+                  "f1": 0.05,
+                  "tp": 1,
+                  "fp": 6,
+                  "fn": 32
+                },
+                "not a bug": {
+                  "precision": 0.6578,
+                  "recall": 0.5419,
+                  "f1": 0.5942,
+                  "tp": 246,
+                  "fp": 128,
+                  "fn": 208
+                },
+                "question": {
+                  "precision": 0.1949,
+                  "recall": 0.72,
+                  "f1": 0.3068,
+                  "tp": 54,
+                  "fp": 223,
+                  "fn": 21
+                }
+              }
+            },
+            "0.3": {
+              "macro": {
+                "precision": 0.2659,
+                "recall": 0.3541,
+                "f1": 0.2672
+              },
+              "micro": {
+                "precision": 0.3941,
+                "recall": 0.4989,
+                "f1": 0.4404
+              },
+              "n_with_prediction": 889,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3561,
+                  "recall": 0.7598,
+                  "f1": 0.4849,
+                  "tp": 193,
+                  "fp": 349,
+                  "fn": 61
+                },
+                "documentation issue": {
+                  "precision": 0.1667,
+                  "recall": 0.0217,
+                  "f1": 0.0385,
+                  "tp": 1,
+                  "fp": 5,
+                  "fn": 45
+                },
+                "enhancement": {
+                  "precision": 0.1533,
+                  "recall": 0.2561,
+                  "f1": 0.1918,
+                  "tp": 21,
+                  "fp": 116,
+                  "fn": 61
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 2,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6898,
+                  "recall": 0.4604,
+                  "f1": 0.5522,
+                  "tp": 209,
+                  "fp": 94,
+                  "fn": 245
+                },
+                "question": {
+                  "precision": 0.2293,
+                  "recall": 0.6267,
+                  "f1": 0.3357,
+                  "tp": 47,
+                  "fp": 158,
+                  "fn": 28
+                }
+              }
+            },
+            "0.35": {
+              "macro": {
+                "precision": 0.3342,
+                "recall": 0.3002,
+                "f1": 0.2574
+              },
+              "micro": {
+                "precision": 0.4151,
+                "recall": 0.4195,
+                "f1": 0.4173
+              },
+              "n_with_prediction": 810,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3734,
+                  "recall": 0.6732,
+                  "f1": 0.4803,
+                  "tp": 171,
+                  "fp": 287,
+                  "fn": 83
+                },
+                "documentation issue": {
+                  "precision": 0.5,
+                  "recall": 0.0217,
+                  "f1": 0.0417,
+                  "tp": 1,
+                  "fp": 1,
+                  "fn": 45
+                },
+                "enhancement": {
+                  "precision": 0.1919,
+                  "recall": 0.2317,
+                  "f1": 0.2099,
+                  "tp": 19,
+                  "fp": 80,
+                  "fn": 63
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6929,
+                  "recall": 0.3678,
+                  "f1": 0.4806,
+                  "tp": 167,
+                  "fp": 74,
+                  "fn": 287
+                },
+                "question": {
+                  "precision": 0.2468,
+                  "recall": 0.5067,
+                  "f1": 0.3319,
+                  "tp": 38,
+                  "fp": 116,
+                  "fn": 37
+                }
+              }
+            },
+            "0.4": {
+              "macro": {
+                "precision": 0.4341,
+                "recall": 0.2713,
+                "f1": 0.2531
+              },
+              "micro": {
+                "precision": 0.4341,
+                "recall": 0.3665,
+                "f1": 0.3975
+              },
+              "n_with_prediction": 727,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3883,
+                  "recall": 0.6024,
+                  "f1": 0.4722,
+                  "tp": 153,
+                  "fp": 241,
+                  "fn": 101
+                },
+                "documentation issue": {
+                  "precision": 1.0,
+                  "recall": 0.0217,
+                  "f1": 0.0426,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 45
+                },
+                "enhancement": {
+                  "precision": 0.225,
+                  "recall": 0.2195,
+                  "f1": 0.2222,
+                  "tp": 18,
+                  "fp": 62,
+                  "fn": 64
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.7077,
+                  "recall": 0.304,
+                  "f1": 0.4253,
+                  "tp": 138,
+                  "fp": 57,
+                  "fn": 316
+                },
+                "question": {
+                  "precision": 0.2835,
+                  "recall": 0.48,
+                  "f1": 0.3564,
+                  "tp": 36,
+                  "fp": 91,
+                  "fn": 39
+                }
+              }
+            },
+            "0.45": {
+              "macro": {
+                "precision": 0.4456,
+                "recall": 0.2188,
+                "f1": 0.2307
+              },
+              "micro": {
+                "precision": 0.4472,
+                "recall": 0.2828,
+                "f1": 0.3465
+              },
+              "n_with_prediction": 580,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3987,
+                  "recall": 0.4724,
+                  "f1": 0.4324,
+                  "tp": 120,
+                  "fp": 181,
+                  "fn": 134
+                },
+                "documentation issue": {
+                  "precision": 1.0,
+                  "recall": 0.0217,
+                  "f1": 0.0426,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 45
+                },
+                "enhancement": {
+                  "precision": 0.2321,
+                  "recall": 0.1585,
+                  "f1": 0.1884,
+                  "tp": 13,
+                  "fp": 43,
+                  "fn": 69
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6993,
+                  "recall": 0.2203,
+                  "f1": 0.335,
+                  "tp": 100,
+                  "fp": 43,
+                  "fn": 354
+                },
+                "question": {
+                  "precision": 0.3438,
+                  "recall": 0.44,
+                  "f1": 0.386,
+                  "tp": 33,
+                  "fp": 63,
+                  "fn": 42
+                }
+              }
+            },
+            "0.5": {
+              "macro": {
+                "precision": 0.4566,
+                "recall": 0.1882,
+                "f1": 0.2156
+              },
+              "micro": {
+                "precision": 0.4566,
+                "recall": 0.2394,
+                "f1": 0.3141
+              },
+              "n_with_prediction": 495,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4047,
+                  "recall": 0.4094,
+                  "f1": 0.407,
+                  "tp": 104,
+                  "fp": 153,
+                  "fn": 150
+                },
+                "documentation issue": {
+                  "precision": 1.0,
+                  "recall": 0.0217,
+                  "f1": 0.0426,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 45
+                },
+                "enhancement": {
+                  "precision": 0.2791,
+                  "recall": 0.1463,
+                  "f1": 0.192,
+                  "tp": 12,
+                  "fp": 31,
+                  "fn": 70
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6923,
+                  "recall": 0.1784,
+                  "f1": 0.2837,
+                  "tp": 81,
+                  "fp": 36,
+                  "fn": 373
+                },
+                "question": {
+                  "precision": 0.3636,
+                  "recall": 0.3733,
+                  "f1": 0.3684,
+                  "tp": 28,
+                  "fp": 49,
+                  "fn": 47
+                }
+              }
+            },
+            "0.55": {
+              "macro": {
+                "precision": 0.2885,
+                "recall": 0.1474,
+                "f1": 0.1784
+              },
+              "micro": {
+                "precision": 0.4385,
+                "recall": 0.1811,
+                "f1": 0.2564
+              },
+              "n_with_prediction": 390,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4009,
+                  "recall": 0.3425,
+                  "f1": 0.3694,
+                  "tp": 87,
+                  "fp": 130,
+                  "fn": 167
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.3333,
+                  "recall": 0.1098,
+                  "f1": 0.1651,
+                  "tp": 9,
+                  "fp": 18,
+                  "fn": 73
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.622,
+                  "recall": 0.1123,
+                  "f1": 0.1903,
+                  "tp": 51,
+                  "fp": 31,
+                  "fn": 403
+                },
+                "question": {
+                  "precision": 0.375,
+                  "recall": 0.32,
+                  "f1": 0.3453,
+                  "tp": 24,
+                  "fp": 40,
+                  "fn": 51
+                }
+              }
+            },
+            "0.6": {
+              "macro": {
+                "precision": 0.2994,
+                "recall": 0.0978,
+                "f1": 0.1359
+              },
+              "micro": {
+                "precision": 0.4444,
+                "recall": 0.1229,
+                "f1": 0.1925
+              },
+              "n_with_prediction": 261,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4027,
+                  "recall": 0.2362,
+                  "f1": 0.2978,
+                  "tp": 60,
+                  "fp": 89,
+                  "fn": 194
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.4,
+                  "recall": 0.0732,
+                  "f1": 0.1237,
+                  "tp": 6,
+                  "fp": 9,
+                  "fn": 76
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6364,
+                  "recall": 0.0771,
+                  "f1": 0.1375,
+                  "tp": 35,
+                  "fp": 20,
+                  "fn": 419
+                },
+                "question": {
+                  "precision": 0.3571,
+                  "recall": 0.2,
+                  "f1": 0.2564,
+                  "tp": 15,
+                  "fp": 27,
+                  "fn": 60
+                }
+              }
+            },
+            "0.65": {
+              "macro": {
+                "precision": 0.2864,
+                "recall": 0.0692,
+                "f1": 0.1036
+              },
+              "micro": {
+                "precision": 0.4396,
+                "recall": 0.0964,
+                "f1": 0.1581
+              },
+              "n_with_prediction": 207,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4098,
+                  "recall": 0.1969,
+                  "f1": 0.266,
+                  "tp": 50,
+                  "fp": 72,
+                  "fn": 204
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.3846,
+                  "recall": 0.061,
+                  "f1": 0.1053,
+                  "tp": 5,
+                  "fp": 8,
+                  "fn": 77
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6905,
+                  "recall": 0.0639,
+                  "f1": 0.1169,
+                  "tp": 29,
+                  "fp": 13,
+                  "fn": 425
+                },
+                "question": {
+                  "precision": 0.2333,
+                  "recall": 0.0933,
+                  "f1": 0.1333,
+                  "tp": 7,
+                  "fp": 23,
+                  "fn": 68
+                }
+              }
+            },
+            "0.7": {
+              "macro": {
+                "precision": 0.2911,
+                "recall": 0.0497,
+                "f1": 0.0799
+              },
+              "micro": {
+                "precision": 0.4527,
+                "recall": 0.071,
+                "f1": 0.1227
+              },
+              "n_with_prediction": 148,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4318,
+                  "recall": 0.1496,
+                  "f1": 0.2222,
+                  "tp": 38,
+                  "fp": 50,
+                  "fn": 216
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.4,
+                  "recall": 0.0488,
+                  "f1": 0.087,
+                  "tp": 4,
+                  "fp": 6,
+                  "fn": 78
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.7241,
+                  "recall": 0.0463,
+                  "f1": 0.087,
+                  "tp": 21,
+                  "fp": 8,
+                  "fn": 433
+                },
+                "question": {
+                  "precision": 0.1905,
+                  "recall": 0.0533,
+                  "f1": 0.0833,
+                  "tp": 4,
+                  "fp": 17,
+                  "fn": 71
+                }
+              }
+            },
+            "0.75": {
+              "macro": {
+                "precision": 0.3138,
+                "recall": 0.0353,
+                "f1": 0.0607
+              },
+              "micro": {
+                "precision": 0.4945,
+                "recall": 0.0477,
+                "f1": 0.087
+              },
+              "n_with_prediction": 91,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4828,
+                  "recall": 0.1102,
+                  "f1": 0.1795,
+                  "tp": 28,
+                  "fp": 30,
+                  "fn": 226
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.3333,
+                  "recall": 0.0244,
+                  "f1": 0.0455,
+                  "tp": 2,
+                  "fp": 4,
+                  "fn": 80
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.7333,
+                  "recall": 0.0242,
+                  "f1": 0.0469,
+                  "tp": 11,
+                  "fp": 4,
+                  "fn": 443
+                },
+                "question": {
+                  "precision": 0.3333,
+                  "recall": 0.0533,
+                  "f1": 0.092,
+                  "tp": 4,
+                  "fp": 8,
+                  "fn": 71
+                }
+              }
+            },
+            "0.8": {
+              "macro": {
+                "precision": 0.3287,
+                "recall": 0.0236,
+                "f1": 0.0427
+              },
+              "micro": {
+                "precision": 0.5263,
+                "recall": 0.0318,
+                "f1": 0.0599
+              },
+              "n_with_prediction": 57,
+              "per_label": {
+                "bug": {
+                  "precision": 0.5278,
+                  "recall": 0.0748,
+                  "f1": 0.131,
+                  "tp": 19,
+                  "fp": 17,
+                  "fn": 235
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.3333,
+                  "recall": 0.0244,
+                  "f1": 0.0455,
+                  "tp": 2,
+                  "fp": 4,
+                  "fn": 80
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.7778,
+                  "recall": 0.0154,
+                  "f1": 0.0302,
+                  "tp": 7,
+                  "fp": 2,
+                  "fn": 447
+                },
+                "question": {
+                  "precision": 0.3333,
+                  "recall": 0.0267,
+                  "f1": 0.0494,
+                  "tp": 2,
+                  "fp": 4,
+                  "fn": 73
+                }
+              }
+            },
+            "0.85": {
+              "macro": {
+                "precision": 0.3689,
+                "recall": 0.0171,
+                "f1": 0.032
+              },
+              "micro": {
+                "precision": 0.5,
+                "recall": 0.0191,
+                "f1": 0.0367
+              },
+              "n_with_prediction": 36,
+              "per_label": {
+                "bug": {
+                  "precision": 0.48,
+                  "recall": 0.0472,
+                  "f1": 0.086,
+                  "tp": 12,
+                  "fp": 13,
+                  "fn": 242
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.4,
+                  "recall": 0.0244,
+                  "f1": 0.046,
+                  "tp": 2,
+                  "fp": 3,
+                  "fn": 80
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6667,
+                  "recall": 0.0044,
+                  "f1": 0.0088,
+                  "tp": 2,
+                  "fp": 1,
+                  "fn": 452
+                },
+                "question": {
+                  "precision": 0.6667,
+                  "recall": 0.0267,
+                  "f1": 0.0513,
+                  "tp": 2,
+                  "fp": 1,
+                  "fn": 73
+                }
+              }
+            },
+            "0.9": {
+              "macro": {
+                "precision": 0.3352,
+                "recall": 0.0115,
+                "f1": 0.022
+              },
+              "micro": {
+                "precision": 0.4737,
+                "recall": 0.0095,
+                "f1": 0.0187
+              },
+              "n_with_prediction": 19,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4444,
+                  "recall": 0.0157,
+                  "f1": 0.0304,
+                  "tp": 4,
+                  "fp": 5,
+                  "fn": 250
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.4,
+                  "recall": 0.0244,
+                  "f1": 0.046,
+                  "tp": 2,
+                  "fp": 3,
+                  "fn": 80
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.5,
+                  "recall": 0.0022,
+                  "f1": 0.0044,
+                  "tp": 1,
+                  "fp": 1,
+                  "fn": 453
+                },
+                "question": {
+                  "precision": 0.6667,
+                  "recall": 0.0267,
+                  "f1": 0.0513,
+                  "tp": 2,
+                  "fp": 1,
+                  "fn": 73
+                }
+              }
+            }
+          },
+          "slices": {
+            "all": {
+              "n_issues": 928,
+              "n_with_prediction": 927,
+              "macro": {
+                "precision": 0.2054,
+                "recall": 0.6101,
+                "f1": 0.2836
+              },
+              "micro": {
+                "precision": 0.2789,
+                "recall": 0.8061,
+                "f1": 0.4144
+              },
+              "per_label": {
+                "bug": {
+                  "support": 254,
+                  "predicted": 830,
+                  "tp": 245,
+                  "fp": 585,
+                  "fn": 9,
+                  "precision": 0.2952,
+                  "recall": 0.9646,
+                  "f1": 0.452
+                },
+                "documentation issue": {
+                  "support": 46,
+                  "predicted": 127,
+                  "tp": 7,
+                  "fp": 120,
+                  "fn": 39,
+                  "precision": 0.0551,
+                  "recall": 0.1522,
+                  "f1": 0.0809
+                },
+                "enhancement": {
+                  "support": 82,
+                  "predicted": 491,
+                  "tp": 56,
+                  "fp": 435,
+                  "fn": 26,
+                  "precision": 0.1141,
+                  "recall": 0.6829,
+                  "f1": 0.1955
+                },
+                "invalid": {
+                  "support": 33,
+                  "predicted": 77,
+                  "tp": 3,
+                  "fp": 74,
+                  "fn": 30,
+                  "precision": 0.039,
+                  "recall": 0.0909,
+                  "f1": 0.0545
+                },
+                "not a bug": {
+                  "support": 454,
+                  "predicted": 625,
+                  "tp": 380,
+                  "fp": 245,
+                  "fn": 74,
+                  "precision": 0.608,
+                  "recall": 0.837,
+                  "f1": 0.7044
+                },
+                "question": {
+                  "support": 75,
+                  "predicted": 579,
+                  "tp": 70,
+                  "fp": 509,
+                  "fn": 5,
+                  "precision": 0.1209,
+                  "recall": 0.9333,
+                  "f1": 0.2141
+                }
+              }
+            },
+            "recent": {
+              "n_issues": 75,
+              "n_with_prediction": 75,
+              "macro": {
+                "precision": 0.2067,
+                "recall": 0.5904,
+                "f1": 0.283
+              },
+              "micro": {
+                "precision": 0.3506,
+                "recall": 0.8133,
+                "f1": 0.49
+              },
+              "per_label": {
+                "bug": {
+                  "support": 40,
+                  "predicted": 65,
+                  "tp": 40,
+                  "fp": 25,
+                  "fn": 0,
+                  "precision": 0.6154,
+                  "recall": 1.0,
+                  "f1": 0.7619
+                },
+                "documentation issue": {
+                  "support": 4,
+                  "predicted": 8,
+                  "tp": 1,
+                  "fp": 7,
+                  "fn": 3,
+                  "precision": 0.125,
+                  "recall": 0.25,
+                  "f1": 0.1667
+                },
+                "enhancement": {
+                  "support": 9,
+                  "predicted": 34,
+                  "tp": 5,
+                  "fp": 29,
+                  "fn": 4,
+                  "precision": 0.1471,
+                  "recall": 0.5556,
+                  "f1": 0.2326
+                },
+                "invalid": {
+                  "support": 2,
+                  "predicted": 3,
+                  "tp": 0,
+                  "fp": 3,
+                  "fn": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 19,
+                  "predicted": 49,
+                  "tp": 14,
+                  "fp": 35,
+                  "fn": 5,
+                  "precision": 0.2857,
+                  "recall": 0.7368,
+                  "f1": 0.4118
+                },
+                "question": {
+                  "support": 1,
+                  "predicted": 15,
+                  "tp": 1,
+                  "fp": 14,
+                  "fn": 0,
+                  "precision": 0.0667,
+                  "recall": 1.0,
+                  "f1": 0.125
+                }
+              }
+            },
+            "post_cutoff": {
+              "n_issues": 51,
+              "n_with_prediction": 51,
+              "macro": {
+                "precision": 0.2077,
+                "recall": 0.4413,
+                "f1": 0.2748
+              },
+              "micro": {
+                "precision": 0.3504,
+                "recall": 0.8039,
+                "f1": 0.4881
+              },
+              "per_label": {
+                "bug": {
+                  "support": 29,
+                  "predicted": 45,
+                  "tp": 29,
+                  "fp": 16,
+                  "fn": 0,
+                  "precision": 0.6444,
+                  "recall": 1.0,
+                  "f1": 0.7838
+                },
+                "documentation issue": {
+                  "support": 3,
+                  "predicted": 5,
+                  "tp": 1,
+                  "fp": 4,
+                  "fn": 2,
+                  "precision": 0.2,
+                  "recall": 0.3333,
+                  "f1": 0.25
+                },
+                "enhancement": {
+                  "support": 7,
+                  "predicted": 24,
+                  "tp": 5,
+                  "fp": 19,
+                  "fn": 2,
+                  "precision": 0.2083,
+                  "recall": 0.7143,
+                  "f1": 0.3226
+                },
+                "invalid": {
+                  "support": 2,
+                  "predicted": 2,
+                  "tp": 0,
+                  "fp": 2,
+                  "fn": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 10,
+                  "predicted": 31,
+                  "tp": 6,
+                  "fp": 25,
+                  "fn": 4,
+                  "precision": 0.1935,
+                  "recall": 0.6,
+                  "f1": 0.2927
+                },
+                "question": {
+                  "support": 0,
+                  "predicted": 10,
+                  "tp": 0,
+                  "fp": 10,
+                  "fn": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            }
+          }
         }
       },
       "kNN-vector (k=10)": {
@@ -3552,6 +5331,1321 @@
               }
             }
           }
+        },
+        "merged": {
+          "threshold_by_year": {
+            "2019": 0.2,
+            "2020": 0.2,
+            "2021": 0.15,
+            "2022": 0.1,
+            "2023": 0.1,
+            "2024": 0.1,
+            "2025": 0.15,
+            "2026": 0.15
+          },
+          "threshold_curve": {
+            "0.1": {
+              "macro": {
+                "precision": 0.1988,
+                "recall": 0.6219,
+                "f1": 0.2772
+              },
+              "micro": {
+                "precision": 0.259,
+                "recall": 0.8019,
+                "f1": 0.3915
+              },
+              "n_with_prediction": 926,
+              "per_label": {
+                "bug": {
+                  "precision": 0.2937,
+                  "recall": 0.9724,
+                  "f1": 0.4511,
+                  "tp": 247,
+                  "fp": 594,
+                  "fn": 7
+                },
+                "documentation issue": {
+                  "precision": 0.0718,
+                  "recall": 0.2826,
+                  "f1": 0.1145,
+                  "tp": 13,
+                  "fp": 168,
+                  "fn": 33
+                },
+                "enhancement": {
+                  "precision": 0.1031,
+                  "recall": 0.6463,
+                  "f1": 0.1779,
+                  "tp": 53,
+                  "fp": 461,
+                  "fn": 29
+                },
+                "invalid": {
+                  "precision": 0.0275,
+                  "recall": 0.0909,
+                  "f1": 0.0423,
+                  "tp": 3,
+                  "fp": 106,
+                  "fn": 30
+                },
+                "not a bug": {
+                  "precision": 0.5905,
+                  "recall": 0.8194,
+                  "f1": 0.6863,
+                  "tp": 372,
+                  "fp": 258,
+                  "fn": 82
+                },
+                "question": {
+                  "precision": 0.1065,
+                  "recall": 0.92,
+                  "f1": 0.1909,
+                  "tp": 69,
+                  "fp": 579,
+                  "fn": 6
+                }
+              }
+            },
+            "0.15": {
+              "macro": {
+                "precision": 0.2265,
+                "recall": 0.5217,
+                "f1": 0.2868
+              },
+              "micro": {
+                "precision": 0.3052,
+                "recall": 0.678,
+                "f1": 0.4209
+              },
+              "n_with_prediction": 926,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3063,
+                  "recall": 0.8937,
+                  "f1": 0.4563,
+                  "tp": 227,
+                  "fp": 514,
+                  "fn": 27
+                },
+                "documentation issue": {
+                  "precision": 0.0968,
+                  "recall": 0.1304,
+                  "f1": 0.1111,
+                  "tp": 6,
+                  "fp": 56,
+                  "fn": 40
+                },
+                "enhancement": {
+                  "precision": 0.1344,
+                  "recall": 0.5244,
+                  "f1": 0.2139,
+                  "tp": 43,
+                  "fp": 277,
+                  "fn": 39
+                },
+                "invalid": {
+                  "precision": 0.0645,
+                  "recall": 0.0606,
+                  "f1": 0.0625,
+                  "tp": 2,
+                  "fp": 29,
+                  "fn": 31
+                },
+                "not a bug": {
+                  "precision": 0.6162,
+                  "recall": 0.6542,
+                  "f1": 0.6346,
+                  "tp": 297,
+                  "fp": 185,
+                  "fn": 157
+                },
+                "question": {
+                  "precision": 0.141,
+                  "recall": 0.8667,
+                  "f1": 0.2425,
+                  "tp": 65,
+                  "fp": 396,
+                  "fn": 10
+                }
+              }
+            },
+            "0.2": {
+              "macro": {
+                "precision": 0.2273,
+                "recall": 0.4586,
+                "f1": 0.2699
+              },
+              "micro": {
+                "precision": 0.3192,
+                "recall": 0.6144,
+                "f1": 0.4201
+              },
+              "n_with_prediction": 926,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3123,
+                  "recall": 0.8583,
+                  "f1": 0.458,
+                  "tp": 218,
+                  "fp": 480,
+                  "fn": 36
+                },
+                "documentation issue": {
+                  "precision": 0.069,
+                  "recall": 0.0435,
+                  "f1": 0.0533,
+                  "tp": 2,
+                  "fp": 27,
+                  "fn": 44
+                },
+                "enhancement": {
+                  "precision": 0.1383,
+                  "recall": 0.4268,
+                  "f1": 0.209,
+                  "tp": 35,
+                  "fp": 218,
+                  "fn": 47
+                },
+                "invalid": {
+                  "precision": 0.0625,
+                  "recall": 0.0303,
+                  "f1": 0.0408,
+                  "tp": 1,
+                  "fp": 15,
+                  "fn": 32
+                },
+                "not a bug": {
+                  "precision": 0.6307,
+                  "recall": 0.5793,
+                  "f1": 0.6039,
+                  "tp": 263,
+                  "fp": 154,
+                  "fn": 191
+                },
+                "question": {
+                  "precision": 0.151,
+                  "recall": 0.8133,
+                  "f1": 0.2547,
+                  "tp": 61,
+                  "fp": 343,
+                  "fn": 14
+                }
+              }
+            },
+            "0.25": {
+              "macro": {
+                "precision": 0.2424,
+                "recall": 0.4073,
+                "f1": 0.2673
+              },
+              "micro": {
+                "precision": 0.3456,
+                "recall": 0.5392,
+                "f1": 0.4212
+              },
+              "n_with_prediction": 922,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3432,
+                  "recall": 0.8189,
+                  "f1": 0.4837,
+                  "tp": 208,
+                  "fp": 398,
+                  "fn": 46
+                },
+                "documentation issue": {
+                  "precision": 0.0625,
+                  "recall": 0.0217,
+                  "f1": 0.0323,
+                  "tp": 1,
+                  "fp": 15,
+                  "fn": 45
+                },
+                "enhancement": {
+                  "precision": 0.1628,
+                  "recall": 0.3415,
+                  "f1": 0.2205,
+                  "tp": 28,
+                  "fp": 144,
+                  "fn": 54
+                },
+                "invalid": {
+                  "precision": 0.0833,
+                  "recall": 0.0303,
+                  "f1": 0.0444,
+                  "tp": 1,
+                  "fp": 11,
+                  "fn": 32
+                },
+                "not a bug": {
+                  "precision": 0.6276,
+                  "recall": 0.4714,
+                  "f1": 0.5384,
+                  "tp": 214,
+                  "fp": 127,
+                  "fn": 240
+                },
+                "question": {
+                  "precision": 0.1748,
+                  "recall": 0.76,
+                  "f1": 0.2843,
+                  "tp": 57,
+                  "fp": 269,
+                  "fn": 18
+                }
+              }
+            },
+            "0.3": {
+              "macro": {
+                "precision": 0.2861,
+                "recall": 0.366,
+                "f1": 0.2686
+              },
+              "micro": {
+                "precision": 0.3733,
+                "recall": 0.4714,
+                "f1": 0.4167
+              },
+              "n_with_prediction": 887,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3588,
+                  "recall": 0.7402,
+                  "f1": 0.4833,
+                  "tp": 188,
+                  "fp": 336,
+                  "fn": 66
+                },
+                "documentation issue": {
+                  "precision": 0.125,
+                  "recall": 0.0217,
+                  "f1": 0.037,
+                  "tp": 1,
+                  "fp": 7,
+                  "fn": 45
+                },
+                "enhancement": {
+                  "precision": 0.1949,
+                  "recall": 0.2805,
+                  "f1": 0.23,
+                  "tp": 23,
+                  "fp": 95,
+                  "fn": 59
+                },
+                "invalid": {
+                  "precision": 0.1667,
+                  "recall": 0.0303,
+                  "f1": 0.0513,
+                  "tp": 1,
+                  "fp": 5,
+                  "fn": 32
+                },
+                "not a bug": {
+                  "precision": 0.6679,
+                  "recall": 0.3899,
+                  "f1": 0.4924,
+                  "tp": 177,
+                  "fp": 88,
+                  "fn": 277
+                },
+                "question": {
+                  "precision": 0.203,
+                  "recall": 0.7333,
+                  "f1": 0.3179,
+                  "tp": 55,
+                  "fp": 216,
+                  "fn": 20
+                }
+              }
+            },
+            "0.35": {
+              "macro": {
+                "precision": 0.284,
+                "recall": 0.3101,
+                "f1": 0.2526
+              },
+              "micro": {
+                "precision": 0.3878,
+                "recall": 0.3972,
+                "f1": 0.3925
+              },
+              "n_with_prediction": 814,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3702,
+                  "recall": 0.6457,
+                  "f1": 0.4706,
+                  "tp": 164,
+                  "fp": 279,
+                  "fn": 90
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 4,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.2386,
+                  "recall": 0.2561,
+                  "f1": 0.2471,
+                  "tp": 21,
+                  "fp": 67,
+                  "fn": 61
+                },
+                "invalid": {
+                  "precision": 0.2,
+                  "recall": 0.0303,
+                  "f1": 0.0526,
+                  "tp": 1,
+                  "fp": 4,
+                  "fn": 32
+                },
+                "not a bug": {
+                  "precision": 0.6842,
+                  "recall": 0.315,
+                  "f1": 0.4314,
+                  "tp": 143,
+                  "fp": 66,
+                  "fn": 311
+                },
+                "question": {
+                  "precision": 0.211,
+                  "recall": 0.6133,
+                  "f1": 0.314,
+                  "tp": 46,
+                  "fp": 172,
+                  "fn": 29
+                }
+              }
+            },
+            "0.4": {
+              "macro": {
+                "precision": 0.2786,
+                "recall": 0.2531,
+                "f1": 0.2244
+              },
+              "micro": {
+                "precision": 0.3855,
+                "recall": 0.3263,
+                "f1": 0.3534
+              },
+              "n_with_prediction": 731,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3753,
+                  "recall": 0.563,
+                  "f1": 0.4504,
+                  "tp": 143,
+                  "fp": 238,
+                  "fn": 111
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 2,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.2031,
+                  "recall": 0.1585,
+                  "f1": 0.1781,
+                  "tp": 13,
+                  "fp": 51,
+                  "fn": 69
+                },
+                "invalid": {
+                  "precision": 0.2,
+                  "recall": 0.0303,
+                  "f1": 0.0526,
+                  "tp": 1,
+                  "fp": 4,
+                  "fn": 32
+                },
+                "not a bug": {
+                  "precision": 0.6788,
+                  "recall": 0.2467,
+                  "f1": 0.3619,
+                  "tp": 112,
+                  "fp": 53,
+                  "fn": 342
+                },
+                "question": {
+                  "precision": 0.2143,
+                  "recall": 0.52,
+                  "f1": 0.3035,
+                  "tp": 39,
+                  "fp": 143,
+                  "fn": 36
+                }
+              }
+            },
+            "0.45": {
+              "macro": {
+                "precision": 0.2945,
+                "recall": 0.2089,
+                "f1": 0.2058
+              },
+              "micro": {
+                "precision": 0.3961,
+                "recall": 0.2585,
+                "f1": 0.3128
+              },
+              "n_with_prediction": 586,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4164,
+                  "recall": 0.4803,
+                  "f1": 0.4461,
+                  "tp": 122,
+                  "fp": 171,
+                  "fn": 132
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 1,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.2264,
+                  "recall": 0.1463,
+                  "f1": 0.1778,
+                  "tp": 12,
+                  "fp": 41,
+                  "fn": 70
+                },
+                "invalid": {
+                  "precision": 0.25,
+                  "recall": 0.0303,
+                  "f1": 0.0541,
+                  "tp": 1,
+                  "fp": 3,
+                  "fn": 32
+                },
+                "not a bug": {
+                  "precision": 0.6581,
+                  "recall": 0.1696,
+                  "f1": 0.2697,
+                  "tp": 77,
+                  "fp": 40,
+                  "fn": 377
+                },
+                "question": {
+                  "precision": 0.2162,
+                  "recall": 0.4267,
+                  "f1": 0.287,
+                  "tp": 32,
+                  "fp": 116,
+                  "fn": 43
+                }
+              }
+            },
+            "0.5": {
+              "macro": {
+                "precision": 0.261,
+                "recall": 0.1749,
+                "f1": 0.1858
+              },
+              "micro": {
+                "precision": 0.4075,
+                "recall": 0.2193,
+                "f1": 0.2851
+              },
+              "n_with_prediction": 506,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4257,
+                  "recall": 0.4173,
+                  "f1": 0.4215,
+                  "tp": 106,
+                  "fp": 143,
+                  "fn": 148
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 1,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.25,
+                  "recall": 0.1463,
+                  "f1": 0.1846,
+                  "tp": 12,
+                  "fp": 36,
+                  "fn": 70
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 3,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6562,
+                  "recall": 0.1388,
+                  "f1": 0.2291,
+                  "tp": 63,
+                  "fp": 33,
+                  "fn": 391
+                },
+                "question": {
+                  "precision": 0.2342,
+                  "recall": 0.3467,
+                  "f1": 0.2796,
+                  "tp": 26,
+                  "fp": 85,
+                  "fn": 49
+                }
+              }
+            },
+            "0.55": {
+              "macro": {
+                "precision": 0.2605,
+                "recall": 0.1388,
+                "f1": 0.1608
+              },
+              "micro": {
+                "precision": 0.4146,
+                "recall": 0.1748,
+                "f1": 0.2459
+              },
+              "n_with_prediction": 397,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4258,
+                  "recall": 0.3504,
+                  "f1": 0.3844,
+                  "tp": 89,
+                  "fp": 120,
+                  "fn": 165
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1944,
+                  "recall": 0.0854,
+                  "f1": 0.1186,
+                  "tp": 7,
+                  "fp": 29,
+                  "fn": 75
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 2,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6714,
+                  "recall": 0.1035,
+                  "f1": 0.1794,
+                  "tp": 47,
+                  "fp": 23,
+                  "fn": 407
+                },
+                "question": {
+                  "precision": 0.2716,
+                  "recall": 0.2933,
+                  "f1": 0.2821,
+                  "tp": 22,
+                  "fp": 59,
+                  "fn": 53
+                }
+              }
+            },
+            "0.6": {
+              "macro": {
+                "precision": 0.2794,
+                "recall": 0.104,
+                "f1": 0.1359
+              },
+              "micro": {
+                "precision": 0.4387,
+                "recall": 0.125,
+                "f1": 0.1946
+              },
+              "n_with_prediction": 269,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4362,
+                  "recall": 0.2559,
+                  "f1": 0.3226,
+                  "tp": 65,
+                  "fp": 84,
+                  "fn": 189
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1905,
+                  "recall": 0.0488,
+                  "f1": 0.0777,
+                  "tp": 4,
+                  "fp": 17,
+                  "fn": 78
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 2,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6977,
+                  "recall": 0.0661,
+                  "f1": 0.1207,
+                  "tp": 30,
+                  "fp": 13,
+                  "fn": 424
+                },
+                "question": {
+                  "precision": 0.3519,
+                  "recall": 0.2533,
+                  "f1": 0.2946,
+                  "tp": 19,
+                  "fp": 35,
+                  "fn": 56
+                }
+              }
+            },
+            "0.65": {
+              "macro": {
+                "precision": 0.2825,
+                "recall": 0.0807,
+                "f1": 0.114
+              },
+              "micro": {
+                "precision": 0.4439,
+                "recall": 0.0964,
+                "f1": 0.1584
+              },
+              "n_with_prediction": 205,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4425,
+                  "recall": 0.1969,
+                  "f1": 0.2725,
+                  "tp": 50,
+                  "fp": 63,
+                  "fn": 204
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1765,
+                  "recall": 0.0366,
+                  "f1": 0.0606,
+                  "tp": 3,
+                  "fp": 14,
+                  "fn": 79
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 1,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.7188,
+                  "recall": 0.0507,
+                  "f1": 0.0947,
+                  "tp": 23,
+                  "fp": 9,
+                  "fn": 431
+                },
+                "question": {
+                  "precision": 0.3571,
+                  "recall": 0.2,
+                  "f1": 0.2564,
+                  "tp": 15,
+                  "fp": 27,
+                  "fn": 60
+                }
+              }
+            },
+            "0.7": {
+              "macro": {
+                "precision": 0.2842,
+                "recall": 0.0535,
+                "f1": 0.0844
+              },
+              "micro": {
+                "precision": 0.4485,
+                "recall": 0.0646,
+                "f1": 0.113
+              },
+              "n_with_prediction": 136,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4324,
+                  "recall": 0.126,
+                  "f1": 0.1951,
+                  "tp": 32,
+                  "fp": 42,
+                  "fn": 222
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.2222,
+                  "recall": 0.0244,
+                  "f1": 0.044,
+                  "tp": 2,
+                  "fp": 7,
+                  "fn": 80
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 1,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.68,
+                  "recall": 0.0374,
+                  "f1": 0.071,
+                  "tp": 17,
+                  "fp": 8,
+                  "fn": 437
+                },
+                "question": {
+                  "precision": 0.3704,
+                  "recall": 0.1333,
+                  "f1": 0.1961,
+                  "tp": 10,
+                  "fp": 17,
+                  "fn": 65
+                }
+              }
+            },
+            "0.75": {
+              "macro": {
+                "precision": 0.2601,
+                "recall": 0.0267,
+                "f1": 0.0465
+              },
+              "micro": {
+                "precision": 0.4231,
+                "recall": 0.035,
+                "f1": 0.0646
+              },
+              "n_with_prediction": 78,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4318,
+                  "recall": 0.0748,
+                  "f1": 0.1275,
+                  "tp": 19,
+                  "fp": 25,
+                  "fn": 235
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.2,
+                  "recall": 0.0122,
+                  "f1": 0.023,
+                  "tp": 1,
+                  "fp": 4,
+                  "fn": 81
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 1,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6429,
+                  "recall": 0.0198,
+                  "f1": 0.0385,
+                  "tp": 9,
+                  "fp": 5,
+                  "fn": 445
+                },
+                "question": {
+                  "precision": 0.2857,
+                  "recall": 0.0533,
+                  "f1": 0.0899,
+                  "tp": 4,
+                  "fp": 10,
+                  "fn": 71
+                }
+              }
+            },
+            "0.8": {
+              "macro": {
+                "precision": 0.3359,
+                "recall": 0.0195,
+                "f1": 0.0353
+              },
+              "micro": {
+                "precision": 0.4902,
+                "recall": 0.0265,
+                "f1": 0.0503
+              },
+              "n_with_prediction": 51,
+              "per_label": {
+                "bug": {
+                  "precision": 0.5152,
+                  "recall": 0.0669,
+                  "f1": 0.1185,
+                  "tp": 17,
+                  "fp": 16,
+                  "fn": 237
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.25,
+                  "recall": 0.0122,
+                  "f1": 0.0233,
+                  "tp": 1,
+                  "fp": 3,
+                  "fn": 81
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 1,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 1.0,
+                  "recall": 0.011,
+                  "f1": 0.0218,
+                  "tp": 5,
+                  "fp": 0,
+                  "fn": 449
+                },
+                "question": {
+                  "precision": 0.25,
+                  "recall": 0.0267,
+                  "f1": 0.0482,
+                  "tp": 2,
+                  "fp": 6,
+                  "fn": 73
+                }
+              }
+            },
+            "0.85": {
+              "macro": {
+                "precision": 0.3231,
+                "recall": 0.0129,
+                "f1": 0.0239
+              },
+              "micro": {
+                "precision": 0.4444,
+                "recall": 0.0169,
+                "f1": 0.0327
+              },
+              "n_with_prediction": 36,
+              "per_label": {
+                "bug": {
+                  "precision": 0.5217,
+                  "recall": 0.0472,
+                  "f1": 0.0866,
+                  "tp": 12,
+                  "fp": 11,
+                  "fn": 242
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.25,
+                  "recall": 0.0122,
+                  "f1": 0.0233,
+                  "tp": 1,
+                  "fp": 3,
+                  "fn": 81
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 1,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 1.0,
+                  "recall": 0.0044,
+                  "f1": 0.0088,
+                  "tp": 2,
+                  "fp": 0,
+                  "fn": 452
+                },
+                "question": {
+                  "precision": 0.1667,
+                  "recall": 0.0133,
+                  "f1": 0.0247,
+                  "tp": 1,
+                  "fp": 5,
+                  "fn": 74
+                }
+              }
+            },
+            "0.9": {
+              "macro": {
+                "precision": 0.3241,
+                "recall": 0.0072,
+                "f1": 0.0139
+              },
+              "micro": {
+                "precision": 0.3684,
+                "recall": 0.0074,
+                "f1": 0.0145
+              },
+              "n_with_prediction": 19,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4444,
+                  "recall": 0.0157,
+                  "f1": 0.0304,
+                  "tp": 4,
+                  "fp": 5,
+                  "fn": 250
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.25,
+                  "recall": 0.0122,
+                  "f1": 0.0233,
+                  "tp": 1,
+                  "fp": 3,
+                  "fn": 81
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 1,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 1.0,
+                  "recall": 0.0022,
+                  "f1": 0.0044,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 453
+                },
+                "question": {
+                  "precision": 0.25,
+                  "recall": 0.0133,
+                  "f1": 0.0253,
+                  "tp": 1,
+                  "fp": 3,
+                  "fn": 74
+                }
+              }
+            }
+          },
+          "slices": {
+            "all": {
+              "n_issues": 928,
+              "n_with_prediction": 926,
+              "macro": {
+                "precision": 0.2041,
+                "recall": 0.5552,
+                "f1": 0.2747
+              },
+              "micro": {
+                "precision": 0.2781,
+                "recall": 0.7479,
+                "f1": 0.4054
+              },
+              "per_label": {
+                "bug": {
+                  "support": 254,
+                  "predicted": 789,
+                  "tp": 238,
+                  "fp": 551,
+                  "fn": 16,
+                  "precision": 0.3016,
+                  "recall": 0.937,
+                  "f1": 0.4564
+                },
+                "documentation issue": {
+                  "support": 46,
+                  "predicted": 119,
+                  "tp": 8,
+                  "fp": 111,
+                  "fn": 38,
+                  "precision": 0.0672,
+                  "recall": 0.1739,
+                  "f1": 0.097
+                },
+                "enhancement": {
+                  "support": 82,
+                  "predicted": 417,
+                  "tp": 45,
+                  "fp": 372,
+                  "fn": 37,
+                  "precision": 0.1079,
+                  "recall": 0.5488,
+                  "f1": 0.1804
+                },
+                "invalid": {
+                  "support": 33,
+                  "predicted": 64,
+                  "tp": 2,
+                  "fp": 62,
+                  "fn": 31,
+                  "precision": 0.0312,
+                  "recall": 0.0606,
+                  "f1": 0.0412
+                },
+                "not a bug": {
+                  "support": 454,
+                  "predicted": 577,
+                  "tp": 350,
+                  "fp": 227,
+                  "fn": 104,
+                  "precision": 0.6066,
+                  "recall": 0.7709,
+                  "f1": 0.679
+                },
+                "question": {
+                  "support": 75,
+                  "predicted": 573,
+                  "tp": 63,
+                  "fp": 510,
+                  "fn": 12,
+                  "precision": 0.1099,
+                  "recall": 0.84,
+                  "f1": 0.1944
+                }
+              }
+            },
+            "recent": {
+              "n_issues": 75,
+              "n_with_prediction": 75,
+              "macro": {
+                "precision": 0.2167,
+                "recall": 0.5945,
+                "f1": 0.295
+              },
+              "micro": {
+                "precision": 0.372,
+                "recall": 0.8133,
+                "f1": 0.5105
+              },
+              "per_label": {
+                "bug": {
+                  "support": 40,
+                  "predicted": 65,
+                  "tp": 37,
+                  "fp": 28,
+                  "fn": 3,
+                  "precision": 0.5692,
+                  "recall": 0.925,
+                  "f1": 0.7048
+                },
+                "documentation issue": {
+                  "support": 4,
+                  "predicted": 6,
+                  "tp": 1,
+                  "fp": 5,
+                  "fn": 3,
+                  "precision": 0.1667,
+                  "recall": 0.25,
+                  "f1": 0.2
+                },
+                "enhancement": {
+                  "support": 9,
+                  "predicted": 27,
+                  "tp": 4,
+                  "fp": 23,
+                  "fn": 5,
+                  "precision": 0.1481,
+                  "recall": 0.4444,
+                  "f1": 0.2222
+                },
+                "invalid": {
+                  "support": 2,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 19,
+                  "predicted": 53,
+                  "tp": 18,
+                  "fp": 35,
+                  "fn": 1,
+                  "precision": 0.3396,
+                  "recall": 0.9474,
+                  "f1": 0.5
+                },
+                "question": {
+                  "support": 1,
+                  "predicted": 13,
+                  "tp": 1,
+                  "fp": 12,
+                  "fn": 0,
+                  "precision": 0.0769,
+                  "recall": 1.0,
+                  "f1": 0.1429
+                }
+              }
+            },
+            "post_cutoff": {
+              "n_issues": 51,
+              "n_with_prediction": 51,
+              "macro": {
+                "precision": 0.2215,
+                "recall": 0.4674,
+                "f1": 0.2931
+              },
+              "micro": {
+                "precision": 0.3772,
+                "recall": 0.8431,
+                "f1": 0.5212
+              },
+              "per_label": {
+                "bug": {
+                  "support": 29,
+                  "predicted": 49,
+                  "tp": 29,
+                  "fp": 20,
+                  "fn": 0,
+                  "precision": 0.5918,
+                  "recall": 1.0,
+                  "f1": 0.7436
+                },
+                "documentation issue": {
+                  "support": 3,
+                  "predicted": 4,
+                  "tp": 1,
+                  "fp": 3,
+                  "fn": 2,
+                  "precision": 0.25,
+                  "recall": 0.3333,
+                  "f1": 0.2857
+                },
+                "enhancement": {
+                  "support": 7,
+                  "predicted": 18,
+                  "tp": 4,
+                  "fp": 14,
+                  "fn": 3,
+                  "precision": 0.2222,
+                  "recall": 0.5714,
+                  "f1": 0.32
+                },
+                "invalid": {
+                  "support": 2,
+                  "predicted": 0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 10,
+                  "predicted": 34,
+                  "tp": 9,
+                  "fp": 25,
+                  "fn": 1,
+                  "precision": 0.2647,
+                  "recall": 0.9,
+                  "f1": 0.4091
+                },
+                "question": {
+                  "support": 0,
+                  "predicted": 9,
+                  "tp": 0,
+                  "fp": 9,
+                  "fn": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
+              }
+            }
+          }
         }
       },
       "kNN-keyword (k=10)": {
@@ -5030,6 +8124,1321 @@
                 "precision": 0.5143,
                 "recall": 0.8571,
                 "f1": 0.6429
+              }
+            }
+          }
+        },
+        "merged": {
+          "threshold_by_year": {
+            "2019": 0.1,
+            "2020": 0.1,
+            "2021": 0.1,
+            "2022": 0.1,
+            "2023": 0.1,
+            "2024": 0.1,
+            "2025": 0.1,
+            "2026": 0.1
+          },
+          "threshold_curve": {
+            "0.1": {
+              "macro": {
+                "precision": 0.2119,
+                "recall": 0.6513,
+                "f1": 0.2974
+              },
+              "micro": {
+                "precision": 0.2767,
+                "recall": 0.8167,
+                "f1": 0.4134
+              },
+              "n_with_prediction": 927,
+              "per_label": {
+                "bug": {
+                  "precision": 0.2876,
+                  "recall": 0.9331,
+                  "f1": 0.4397,
+                  "tp": 237,
+                  "fp": 587,
+                  "fn": 17
+                },
+                "documentation issue": {
+                  "precision": 0.082,
+                  "recall": 0.2174,
+                  "f1": 0.119,
+                  "tp": 10,
+                  "fp": 112,
+                  "fn": 36
+                },
+                "enhancement": {
+                  "precision": 0.1215,
+                  "recall": 0.7927,
+                  "f1": 0.2107,
+                  "tp": 65,
+                  "fp": 470,
+                  "fn": 17
+                },
+                "invalid": {
+                  "precision": 0.0686,
+                  "recall": 0.2121,
+                  "f1": 0.1037,
+                  "tp": 7,
+                  "fp": 95,
+                  "fn": 26
+                },
+                "not a bug": {
+                  "precision": 0.5881,
+                  "recall": 0.8458,
+                  "f1": 0.6938,
+                  "tp": 384,
+                  "fp": 269,
+                  "fn": 70
+                },
+                "question": {
+                  "precision": 0.1236,
+                  "recall": 0.9067,
+                  "f1": 0.2176,
+                  "tp": 68,
+                  "fp": 482,
+                  "fn": 7
+                }
+              }
+            },
+            "0.15": {
+              "macro": {
+                "precision": 0.2258,
+                "recall": 0.5218,
+                "f1": 0.2915
+              },
+              "micro": {
+                "precision": 0.3107,
+                "recall": 0.7087,
+                "f1": 0.432
+              },
+              "n_with_prediction": 927,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3033,
+                  "recall": 0.874,
+                  "f1": 0.4503,
+                  "tp": 222,
+                  "fp": 510,
+                  "fn": 32
+                },
+                "documentation issue": {
+                  "precision": 0.0851,
+                  "recall": 0.087,
+                  "f1": 0.086,
+                  "tp": 4,
+                  "fp": 43,
+                  "fn": 42
+                },
+                "enhancement": {
+                  "precision": 0.1257,
+                  "recall": 0.5732,
+                  "f1": 0.2061,
+                  "tp": 47,
+                  "fp": 327,
+                  "fn": 35
+                },
+                "invalid": {
+                  "precision": 0.1026,
+                  "recall": 0.1212,
+                  "f1": 0.1111,
+                  "tp": 4,
+                  "fp": 35,
+                  "fn": 29
+                },
+                "not a bug": {
+                  "precision": 0.6007,
+                  "recall": 0.7423,
+                  "f1": 0.664,
+                  "tp": 337,
+                  "fp": 224,
+                  "fn": 117
+                },
+                "question": {
+                  "precision": 0.1375,
+                  "recall": 0.7333,
+                  "f1": 0.2316,
+                  "tp": 55,
+                  "fp": 345,
+                  "fn": 20
+                }
+              }
+            },
+            "0.2": {
+              "macro": {
+                "precision": 0.2366,
+                "recall": 0.4645,
+                "f1": 0.2843
+              },
+              "micro": {
+                "precision": 0.3381,
+                "recall": 0.6462,
+                "f1": 0.444
+              },
+              "n_with_prediction": 927,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3147,
+                  "recall": 0.8189,
+                  "f1": 0.4546,
+                  "tp": 208,
+                  "fp": 453,
+                  "fn": 46
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 17,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1443,
+                  "recall": 0.5122,
+                  "f1": 0.2252,
+                  "tp": 42,
+                  "fp": 249,
+                  "fn": 40
+                },
+                "invalid": {
+                  "precision": 0.1875,
+                  "recall": 0.0909,
+                  "f1": 0.1224,
+                  "tp": 3,
+                  "fp": 13,
+                  "fn": 30
+                },
+                "not a bug": {
+                  "precision": 0.61,
+                  "recall": 0.6718,
+                  "f1": 0.6394,
+                  "tp": 305,
+                  "fp": 195,
+                  "fn": 149
+                },
+                "question": {
+                  "precision": 0.163,
+                  "recall": 0.6933,
+                  "f1": 0.264,
+                  "tp": 52,
+                  "fp": 267,
+                  "fn": 23
+                }
+              }
+            },
+            "0.25": {
+              "macro": {
+                "precision": 0.2663,
+                "recall": 0.4046,
+                "f1": 0.2808
+              },
+              "micro": {
+                "precision": 0.365,
+                "recall": 0.5657,
+                "f1": 0.4437
+              },
+              "n_with_prediction": 926,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3248,
+                  "recall": 0.752,
+                  "f1": 0.4537,
+                  "tp": 191,
+                  "fp": 397,
+                  "fn": 63
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 6,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1602,
+                  "recall": 0.4024,
+                  "f1": 0.2292,
+                  "tp": 33,
+                  "fp": 173,
+                  "fn": 49
+                },
+                "invalid": {
+                  "precision": 0.2857,
+                  "recall": 0.0606,
+                  "f1": 0.1,
+                  "tp": 2,
+                  "fp": 5,
+                  "fn": 31
+                },
+                "not a bug": {
+                  "precision": 0.6295,
+                  "recall": 0.5727,
+                  "f1": 0.5998,
+                  "tp": 260,
+                  "fp": 153,
+                  "fn": 194
+                },
+                "question": {
+                  "precision": 0.1975,
+                  "recall": 0.64,
+                  "f1": 0.3019,
+                  "tp": 48,
+                  "fp": 195,
+                  "fn": 27
+                }
+              }
+            },
+            "0.3": {
+              "macro": {
+                "precision": 0.2877,
+                "recall": 0.3552,
+                "f1": 0.2725
+              },
+              "micro": {
+                "precision": 0.3944,
+                "recall": 0.5042,
+                "f1": 0.4426
+              },
+              "n_with_prediction": 903,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3521,
+                  "recall": 0.7126,
+                  "f1": 0.4714,
+                  "tp": 181,
+                  "fp": 333,
+                  "fn": 73
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 2,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1644,
+                  "recall": 0.2927,
+                  "f1": 0.2105,
+                  "tp": 24,
+                  "fp": 122,
+                  "fn": 58
+                },
+                "invalid": {
+                  "precision": 0.3333,
+                  "recall": 0.0303,
+                  "f1": 0.0556,
+                  "tp": 1,
+                  "fp": 2,
+                  "fn": 32
+                },
+                "not a bug": {
+                  "precision": 0.641,
+                  "recall": 0.4956,
+                  "f1": 0.559,
+                  "tp": 225,
+                  "fp": 126,
+                  "fn": 229
+                },
+                "question": {
+                  "precision": 0.2356,
+                  "recall": 0.6,
+                  "f1": 0.3383,
+                  "tp": 45,
+                  "fp": 146,
+                  "fn": 30
+                }
+              }
+            },
+            "0.35": {
+              "macro": {
+                "precision": 0.2493,
+                "recall": 0.3122,
+                "f1": 0.262
+              },
+              "micro": {
+                "precision": 0.4174,
+                "recall": 0.4417,
+                "f1": 0.4292
+              },
+              "n_with_prediction": 850,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3579,
+                  "recall": 0.6299,
+                  "f1": 0.4565,
+                  "tp": 160,
+                  "fp": 287,
+                  "fn": 94
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1981,
+                  "recall": 0.2561,
+                  "f1": 0.2234,
+                  "tp": 21,
+                  "fp": 85,
+                  "fn": 61
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 2,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6599,
+                  "recall": 0.4273,
+                  "f1": 0.5187,
+                  "tp": 194,
+                  "fp": 100,
+                  "fn": 260
+                },
+                "question": {
+                  "precision": 0.28,
+                  "recall": 0.56,
+                  "f1": 0.3733,
+                  "tp": 42,
+                  "fp": 108,
+                  "fn": 33
+                }
+              }
+            },
+            "0.4": {
+              "macro": {
+                "precision": 0.2543,
+                "recall": 0.2605,
+                "f1": 0.241
+              },
+              "micro": {
+                "precision": 0.4231,
+                "recall": 0.3644,
+                "f1": 0.3916
+              },
+              "n_with_prediction": 752,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3601,
+                  "recall": 0.5472,
+                  "f1": 0.4344,
+                  "tp": 139,
+                  "fp": 247,
+                  "fn": 115
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1667,
+                  "recall": 0.1585,
+                  "f1": 0.1625,
+                  "tp": 13,
+                  "fp": 65,
+                  "fn": 69
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 2,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.674,
+                  "recall": 0.337,
+                  "f1": 0.4493,
+                  "tp": 153,
+                  "fp": 74,
+                  "fn": 301
+                },
+                "question": {
+                  "precision": 0.325,
+                  "recall": 0.52,
+                  "f1": 0.4,
+                  "tp": 39,
+                  "fp": 81,
+                  "fn": 36
+                }
+              }
+            },
+            "0.45": {
+              "macro": {
+                "precision": 0.266,
+                "recall": 0.2075,
+                "f1": 0.2187
+              },
+              "micro": {
+                "precision": 0.4331,
+                "recall": 0.2881,
+                "f1": 0.3461
+              },
+              "n_with_prediction": 607,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3571,
+                  "recall": 0.4331,
+                  "f1": 0.3915,
+                  "tp": 110,
+                  "fp": 198,
+                  "fn": 144
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.22,
+                  "recall": 0.1341,
+                  "f1": 0.1667,
+                  "tp": 11,
+                  "fp": 39,
+                  "fn": 71
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 2,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.678,
+                  "recall": 0.2643,
+                  "f1": 0.3803,
+                  "tp": 120,
+                  "fp": 57,
+                  "fn": 334
+                },
+                "question": {
+                  "precision": 0.3407,
+                  "recall": 0.4133,
+                  "f1": 0.3735,
+                  "tp": 31,
+                  "fp": 60,
+                  "fn": 44
+                }
+              }
+            },
+            "0.5": {
+              "macro": {
+                "precision": 0.2543,
+                "recall": 0.1578,
+                "f1": 0.1805
+              },
+              "micro": {
+                "precision": 0.4294,
+                "recall": 0.2288,
+                "f1": 0.2985
+              },
+              "n_with_prediction": 502,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3598,
+                  "recall": 0.374,
+                  "f1": 0.3668,
+                  "tp": 95,
+                  "fp": 169,
+                  "fn": 159
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1471,
+                  "recall": 0.061,
+                  "f1": 0.0862,
+                  "tp": 5,
+                  "fp": 29,
+                  "fn": 77
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6992,
+                  "recall": 0.2048,
+                  "f1": 0.3169,
+                  "tp": 93,
+                  "fp": 40,
+                  "fn": 361
+                },
+                "question": {
+                  "precision": 0.3194,
+                  "recall": 0.3067,
+                  "f1": 0.3129,
+                  "tp": 23,
+                  "fp": 49,
+                  "fn": 52
+                }
+              }
+            },
+            "0.55": {
+              "macro": {
+                "precision": 0.2579,
+                "recall": 0.1248,
+                "f1": 0.1575
+              },
+              "micro": {
+                "precision": 0.4351,
+                "recall": 0.1811,
+                "f1": 0.2558
+              },
+              "n_with_prediction": 392,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3654,
+                  "recall": 0.2992,
+                  "f1": 0.329,
+                  "tp": 76,
+                  "fp": 132,
+                  "fn": 178
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1538,
+                  "recall": 0.0488,
+                  "f1": 0.0741,
+                  "tp": 4,
+                  "fp": 22,
+                  "fn": 78
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6887,
+                  "recall": 0.1608,
+                  "f1": 0.2607,
+                  "tp": 73,
+                  "fp": 33,
+                  "fn": 381
+                },
+                "question": {
+                  "precision": 0.3396,
+                  "recall": 0.24,
+                  "f1": 0.2813,
+                  "tp": 18,
+                  "fp": 35,
+                  "fn": 57
+                }
+              }
+            },
+            "0.6": {
+              "macro": {
+                "precision": 0.2629,
+                "recall": 0.0944,
+                "f1": 0.1302
+              },
+              "micro": {
+                "precision": 0.432,
+                "recall": 0.1345,
+                "f1": 0.2052
+              },
+              "n_with_prediction": 293,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3711,
+                  "recall": 0.2323,
+                  "f1": 0.2857,
+                  "tp": 59,
+                  "fp": 100,
+                  "fn": 195
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.2,
+                  "recall": 0.0488,
+                  "f1": 0.0784,
+                  "tp": 4,
+                  "fp": 16,
+                  "fn": 78
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6892,
+                  "recall": 0.1123,
+                  "f1": 0.1932,
+                  "tp": 51,
+                  "fp": 23,
+                  "fn": 403
+                },
+                "question": {
+                  "precision": 0.3171,
+                  "recall": 0.1733,
+                  "f1": 0.2241,
+                  "tp": 13,
+                  "fp": 28,
+                  "fn": 62
+                }
+              }
+            },
+            "0.65": {
+              "macro": {
+                "precision": 0.2604,
+                "recall": 0.0728,
+                "f1": 0.1076
+              },
+              "micro": {
+                "precision": 0.4192,
+                "recall": 0.1017,
+                "f1": 0.1637
+              },
+              "n_with_prediction": 229,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3415,
+                  "recall": 0.1654,
+                  "f1": 0.2228,
+                  "tp": 42,
+                  "fp": 81,
+                  "fn": 212
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1875,
+                  "recall": 0.0366,
+                  "f1": 0.0612,
+                  "tp": 3,
+                  "fp": 13,
+                  "fn": 79
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.6897,
+                  "recall": 0.0881,
+                  "f1": 0.1562,
+                  "tp": 40,
+                  "fp": 18,
+                  "fn": 414
+                },
+                "question": {
+                  "precision": 0.3438,
+                  "recall": 0.1467,
+                  "f1": 0.2056,
+                  "tp": 11,
+                  "fp": 21,
+                  "fn": 64
+                }
+              }
+            },
+            "0.7": {
+              "macro": {
+                "precision": 0.2614,
+                "recall": 0.0473,
+                "f1": 0.0769
+              },
+              "micro": {
+                "precision": 0.4076,
+                "recall": 0.0678,
+                "f1": 0.1163
+              },
+              "n_with_prediction": 157,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3023,
+                  "recall": 0.1024,
+                  "f1": 0.1529,
+                  "tp": 26,
+                  "fp": 60,
+                  "fn": 228
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1538,
+                  "recall": 0.0244,
+                  "f1": 0.0421,
+                  "tp": 2,
+                  "fp": 11,
+                  "fn": 80
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.7436,
+                  "recall": 0.0639,
+                  "f1": 0.1176,
+                  "tp": 29,
+                  "fp": 10,
+                  "fn": 425
+                },
+                "question": {
+                  "precision": 0.3684,
+                  "recall": 0.0933,
+                  "f1": 0.1489,
+                  "tp": 7,
+                  "fp": 12,
+                  "fn": 68
+                }
+              }
+            },
+            "0.75": {
+              "macro": {
+                "precision": 0.2954,
+                "recall": 0.0381,
+                "f1": 0.0645
+              },
+              "micro": {
+                "precision": 0.4545,
+                "recall": 0.053,
+                "f1": 0.0949
+              },
+              "n_with_prediction": 110,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3692,
+                  "recall": 0.0945,
+                  "f1": 0.1505,
+                  "tp": 24,
+                  "fp": 41,
+                  "fn": 230
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1111,
+                  "recall": 0.0122,
+                  "f1": 0.022,
+                  "tp": 1,
+                  "fp": 8,
+                  "fn": 81
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.8636,
+                  "recall": 0.0419,
+                  "f1": 0.0798,
+                  "tp": 19,
+                  "fp": 3,
+                  "fn": 435
+                },
+                "question": {
+                  "precision": 0.4286,
+                  "recall": 0.08,
+                  "f1": 0.1348,
+                  "tp": 6,
+                  "fp": 8,
+                  "fn": 69
+                }
+              }
+            },
+            "0.8": {
+              "macro": {
+                "precision": 0.3101,
+                "recall": 0.0257,
+                "f1": 0.0462
+              },
+              "micro": {
+                "precision": 0.4615,
+                "recall": 0.0318,
+                "f1": 0.0595
+              },
+              "n_with_prediction": 65,
+              "per_label": {
+                "bug": {
+                  "precision": 0.3714,
+                  "recall": 0.0512,
+                  "f1": 0.09,
+                  "tp": 13,
+                  "fp": 22,
+                  "fn": 241
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.1429,
+                  "recall": 0.0122,
+                  "f1": 0.0225,
+                  "tp": 1,
+                  "fp": 6,
+                  "fn": 81
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.8462,
+                  "recall": 0.0242,
+                  "f1": 0.0471,
+                  "tp": 11,
+                  "fp": 2,
+                  "fn": 443
+                },
+                "question": {
+                  "precision": 0.5,
+                  "recall": 0.0667,
+                  "f1": 0.1176,
+                  "tp": 5,
+                  "fp": 5,
+                  "fn": 70
+                }
+              }
+            },
+            "0.85": {
+              "macro": {
+                "precision": 0.2824,
+                "recall": 0.0203,
+                "f1": 0.0366
+              },
+              "micro": {
+                "precision": 0.449,
+                "recall": 0.0233,
+                "f1": 0.0443
+              },
+              "n_with_prediction": 49,
+              "per_label": {
+                "bug": {
+                  "precision": 0.4167,
+                  "recall": 0.0394,
+                  "f1": 0.0719,
+                  "tp": 10,
+                  "fp": 14,
+                  "fn": 244
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 6,
+                  "fn": 82
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.7778,
+                  "recall": 0.0154,
+                  "f1": 0.0302,
+                  "tp": 7,
+                  "fp": 2,
+                  "fn": 447
+                },
+                "question": {
+                  "precision": 0.5,
+                  "recall": 0.0667,
+                  "f1": 0.1176,
+                  "tp": 5,
+                  "fp": 5,
+                  "fn": 70
+                }
+              }
+            },
+            "0.9": {
+              "macro": {
+                "precision": 0.3125,
+                "recall": 0.0127,
+                "f1": 0.0239
+              },
+              "micro": {
+                "precision": 0.48,
+                "recall": 0.0127,
+                "f1": 0.0248
+              },
+              "n_with_prediction": 25,
+              "per_label": {
+                "bug": {
+                  "precision": 0.375,
+                  "recall": 0.0118,
+                  "f1": 0.0229,
+                  "tp": 3,
+                  "fp": 5,
+                  "fn": 251
+                },
+                "documentation issue": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 46
+                },
+                "enhancement": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 5,
+                  "fn": 82
+                },
+                "invalid": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 33
+                },
+                "not a bug": {
+                  "precision": 0.8333,
+                  "recall": 0.011,
+                  "f1": 0.0217,
+                  "tp": 5,
+                  "fp": 1,
+                  "fn": 449
+                },
+                "question": {
+                  "precision": 0.6667,
+                  "recall": 0.0533,
+                  "f1": 0.0988,
+                  "tp": 4,
+                  "fp": 2,
+                  "fn": 71
+                }
+              }
+            }
+          },
+          "slices": {
+            "all": {
+              "n_issues": 928,
+              "n_with_prediction": 927,
+              "macro": {
+                "precision": 0.2119,
+                "recall": 0.6513,
+                "f1": 0.2974
+              },
+              "micro": {
+                "precision": 0.2767,
+                "recall": 0.8167,
+                "f1": 0.4134
+              },
+              "per_label": {
+                "bug": {
+                  "support": 254,
+                  "predicted": 824,
+                  "tp": 237,
+                  "fp": 587,
+                  "fn": 17,
+                  "precision": 0.2876,
+                  "recall": 0.9331,
+                  "f1": 0.4397
+                },
+                "documentation issue": {
+                  "support": 46,
+                  "predicted": 122,
+                  "tp": 10,
+                  "fp": 112,
+                  "fn": 36,
+                  "precision": 0.082,
+                  "recall": 0.2174,
+                  "f1": 0.119
+                },
+                "enhancement": {
+                  "support": 82,
+                  "predicted": 535,
+                  "tp": 65,
+                  "fp": 470,
+                  "fn": 17,
+                  "precision": 0.1215,
+                  "recall": 0.7927,
+                  "f1": 0.2107
+                },
+                "invalid": {
+                  "support": 33,
+                  "predicted": 102,
+                  "tp": 7,
+                  "fp": 95,
+                  "fn": 26,
+                  "precision": 0.0686,
+                  "recall": 0.2121,
+                  "f1": 0.1037
+                },
+                "not a bug": {
+                  "support": 454,
+                  "predicted": 653,
+                  "tp": 384,
+                  "fp": 269,
+                  "fn": 70,
+                  "precision": 0.5881,
+                  "recall": 0.8458,
+                  "f1": 0.6938
+                },
+                "question": {
+                  "support": 75,
+                  "predicted": 550,
+                  "tp": 68,
+                  "fp": 482,
+                  "fn": 7,
+                  "precision": 0.1236,
+                  "recall": 0.9067,
+                  "f1": 0.2176
+                }
+              }
+            },
+            "recent": {
+              "n_issues": 75,
+              "n_with_prediction": 75,
+              "macro": {
+                "precision": 0.186,
+                "recall": 0.6315,
+                "f1": 0.2646
+              },
+              "micro": {
+                "precision": 0.2958,
+                "recall": 0.84,
+                "f1": 0.4375
+              },
+              "per_label": {
+                "bug": {
+                  "support": 40,
+                  "predicted": 69,
+                  "tp": 37,
+                  "fp": 32,
+                  "fn": 3,
+                  "precision": 0.5362,
+                  "recall": 0.925,
+                  "f1": 0.6789
+                },
+                "documentation issue": {
+                  "support": 4,
+                  "predicted": 14,
+                  "tp": 1,
+                  "fp": 13,
+                  "fn": 3,
+                  "precision": 0.0714,
+                  "recall": 0.25,
+                  "f1": 0.1111
+                },
+                "enhancement": {
+                  "support": 9,
+                  "predicted": 43,
+                  "tp": 6,
+                  "fp": 37,
+                  "fn": 3,
+                  "precision": 0.1395,
+                  "recall": 0.6667,
+                  "f1": 0.2308
+                },
+                "invalid": {
+                  "support": 2,
+                  "predicted": 8,
+                  "tp": 0,
+                  "fp": 8,
+                  "fn": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 19,
+                  "predicted": 55,
+                  "tp": 18,
+                  "fp": 37,
+                  "fn": 1,
+                  "precision": 0.3273,
+                  "recall": 0.9474,
+                  "f1": 0.4865
+                },
+                "question": {
+                  "support": 1,
+                  "predicted": 24,
+                  "tp": 1,
+                  "fp": 23,
+                  "fn": 0,
+                  "precision": 0.0417,
+                  "recall": 1.0,
+                  "f1": 0.08
+                }
+              }
+            },
+            "post_cutoff": {
+              "n_issues": 51,
+              "n_with_prediction": 51,
+              "macro": {
+                "precision": 0.1736,
+                "recall": 0.4423,
+                "f1": 0.241
+              },
+              "micro": {
+                "precision": 0.3037,
+                "recall": 0.8039,
+                "f1": 0.4409
+              },
+              "per_label": {
+                "bug": {
+                  "support": 29,
+                  "predicted": 47,
+                  "tp": 26,
+                  "fp": 21,
+                  "fn": 3,
+                  "precision": 0.5532,
+                  "recall": 0.8966,
+                  "f1": 0.6842
+                },
+                "documentation issue": {
+                  "support": 3,
+                  "predicted": 8,
+                  "tp": 0,
+                  "fp": 8,
+                  "fn": 3,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "enhancement": {
+                  "support": 7,
+                  "predicted": 29,
+                  "tp": 6,
+                  "fp": 23,
+                  "fn": 1,
+                  "precision": 0.2069,
+                  "recall": 0.8571,
+                  "f1": 0.3333
+                },
+                "invalid": {
+                  "support": 2,
+                  "predicted": 5,
+                  "tp": 0,
+                  "fp": 5,
+                  "fn": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                },
+                "not a bug": {
+                  "support": 10,
+                  "predicted": 32,
+                  "tp": 9,
+                  "fp": 23,
+                  "fn": 1,
+                  "precision": 0.2812,
+                  "recall": 0.9,
+                  "f1": 0.4286
+                },
+                "question": {
+                  "support": 0,
+                  "predicted": 14,
+                  "tp": 0,
+                  "fp": 14,
+                  "fn": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0
+                }
               }
             }
           }

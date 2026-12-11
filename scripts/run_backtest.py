@@ -80,6 +80,21 @@ def write_doc() -> None:
                          thr_s])
         L.append(table(["Setup", "Macro P", "Macro R", "Macro F1", "Micro F1", "Predicted / n",
                         "Recent: macro F1", "Post-cutoff: macro F1", "Threshold(s)"], rows))
+        mrows = [[name, f(pr["merged"]["slices"]["all"]["macro"]["precision"]),
+                  f(pr["merged"]["slices"]["all"]["macro"]["recall"]),
+                  f"**{f(pr['merged']['slices']['all']['macro']['f1'])}** ({f(pr['slices']['all']['macro']['f1'])})",
+                  f(pr["merged"]["slices"]["all"]["micro"]["f1"]),
+                  f(pr["merged"]["slices"]["all"]["per_label"]["bug"]["f1"]),
+                  f"{f(pr['merged']['slices']['recent']['macro']['f1'])} (n={pr['merged']['slices']['recent']['n_issues']})",
+                  f"{f(pr['merged']['slices']['post_cutoff']['macro']['f1'])} (n={pr['merged']['slices']['post_cutoff']['n_issues']})"]
+                 for name, pr in preds.items() if pr.get("merged")]
+        if mrows:
+            sup = next(pr for pr in preds.values() if pr.get("merged"))["merged"]["slices"]["all"]["per_label"]["bug"]["support"]
+            L += ["", f"Same evaluation with **`upstream bug` merged into `bug`** (truth and predictions; a prediction "
+                  f"of either counts as `bug`; thresholds re-tuned on the merged view). Six labels; merged `bug` "
+                  f"support {sup}. Unmerged macro F1 in brackets (seven labels, so not directly comparable).\n",
+                  table(["Setup", "Macro P", "Macro R", "Macro F1 (unmerged)", "Micro F1", "`bug` F1",
+                         "Recent: macro F1", "Post-cutoff: macro F1"], mrows)]
         names = list(preds)
         L += ["", f"Per-label F1, all 2019+ (support in brackets):\n",
               table(["Label (support)", *names],
@@ -128,14 +143,18 @@ def write_doc() -> None:
         for name, b in (("LLM rerank (best threshold)", d["llm"]["best"]),
                         ("Similarity only: top-1 cosine (best threshold)", d["similarity_baseline"]["best"])):
             rows.append([name, b["threshold"], f"{f(b['precision'])} ({b['correct']}/{b['flagged']})",
-                         f"{f(b['recall'])} ({b['correct']}/{b['n_pos']})", f(b["f1"]),
+                         f"{f(b['recall'])} ({b['correct']}/{b['n_pos']})",
+                         f"{f(b['recall_reachable'])} ({b['correct']}/{b['n_reachable']})", f(b["f1"]),
                          f"{b['false_alarms']}/{b['n_neg']}", b["wrong_candidate"], f(b["precision_at_base_rate"])])
-        L += [table(["Setup", "Threshold", "Precision", "Recall", "F1", "False alarms on non-duplicates",
+        L += [table(["Setup", "Threshold", "Precision", "Recall (all known)", "Recall (original in top 5)", "F1",
+                     "False alarms on non-duplicates",
                      "Flagged wrong candidate", "Precision at base rate"], rows), "",
               "LLM precision / recall vs threshold:\n",
-              table(["Threshold", "Precision", "Recall", "False alarms", "Wrong candidate", "Precision at base rate"],
+              table(["Threshold", "Precision", "Recall (all known)", "Recall (original in top 5)", "False alarms",
+                     "Wrong candidate", "Precision at base rate"],
                     [[b["threshold"], f"{f(b['precision'])} ({b['correct']}/{b['flagged']})",
-                      f"{f(b['recall'])} ({b['correct']}/{b['n_pos']})", f"{b['false_alarms']}/{b['n_neg']}",
+                      f"{f(b['recall'])} ({b['correct']}/{b['n_pos']})",
+                      f"{f(b['recall_reachable'])} ({b['correct']}/{b['n_reachable']})", f"{b['false_alarms']}/{b['n_neg']}",
                       b["wrong_candidate"], f(b["precision_at_base_rate"])] for b in d["llm"]["curve"]]), "",
               f"Verdicts over all {sum(d['verdict_counts'].values())} candidates: " +
               ", ".join(f"{k} {v}" for k, v in d["verdict_counts"].items()) + ".\n"]

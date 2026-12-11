@@ -23,7 +23,7 @@ from __future__ import annotations
 import random
 import subprocess
 from collections import Counter, defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from typing import Protocol
 
@@ -232,8 +232,31 @@ def threshold_curve(data: Data, scores: dict[int, dict[str, float]], numbers: li
     return out
 
 
-def evaluate_scores(data: Data, scores: dict[int, dict[str, float]], scored: bool) -> dict:
-    """Rolling-origin metrics for one predictor's scores (dict issue -> label -> score)."""
+# `bug` vs `upstream bug` is often a judgment call made after investigation; the
+# merged view scores both as one label ("bug") to show how much error is only that.
+MERGE = {"upstream bug": "bug"}
+
+
+def merged_data(data: Data) -> Data:
+    truth = defaultdict(set, {n: {MERGE.get(l, l) for l in ls} for n, ls in data.truth.items()})
+    return replace(data, truth=truth, predictable=[l for l in data.predictable if l not in MERGE])
+
+
+def merged_scores(scores: dict[int, dict[str, float]]) -> dict[int, dict[str, float]]:
+    out = {}
+    for n, sc in scores.items():
+        d: dict[str, float] = {}
+        for l, v in sc.items():
+            m = MERGE.get(l, l)
+            d[m] = max(d.get(m, 0.0), v)
+        out[n] = d
+    return out
+
+
+def evaluate_scores(data: Data, scores: dict[int, dict[str, float]], scored: bool, merged: bool = True) -> dict:
+    """Rolling-origin metrics for one predictor's scores (dict issue -> label -> score).
+    With merged=True also adds entry["merged"]: the same evaluation with `upstream bug`
+    folded into `bug` (truth and predictions; thresholds re-tuned on the merged view)."""
     entry: dict = {}
     if scored:
         thr_by_year = rolling_thresholds(data, scores)
@@ -245,6 +268,8 @@ def evaluate_scores(data: Data, scores: dict[int, dict[str, float]], scored: boo
         pred = _at(scores, [n for n in data.test if n in scores], None)
     entry["slices"] = {name: label_metrics({n: pred[n] for n in nums if n in pred}, data.truth, data.predictable)
                        for name, nums in data.slices().items()}
+    if merged:
+        entry["merged"] = evaluate_scores(merged_data(data), merged_scores(scores), scored, merged=False)
     return entry
 
 
@@ -353,9 +378,11 @@ def dup_flag_metrics(rows: list[dict], flag, thresholds, base_rate: float) -> li
         tpr, fpr = rec, (flagged_neg / len(neg) if neg else 0.0)
         wrong_pos = (flagged_pos - correct) / len(pos) if pos else 0.0
         den = base_rate * (tpr + wrong_pos) + (1 - base_rate) * fpr
+        reachable = sum(1 for r in pos if r["original"] in r["cands"])
         out.append(dict(threshold=t, flagged=flagged, correct=correct, wrong_candidate=flagged_pos - correct,
-                        false_alarms=flagged_neg, n_pos=len(pos), n_neg=len(neg),
+                        false_alarms=flagged_neg, n_pos=len(pos), n_neg=len(neg), n_reachable=reachable,
                         precision=round(prec, 4), recall=round(rec, 4),
+                        recall_reachable=round(correct / reachable, 4) if reachable else 0.0,
                         f1=round(2 * prec * rec / (prec + rec), 4) if prec + rec else 0.0,
                         false_alarm_rate=round(fpr, 4),
                         precision_at_base_rate=round(base_rate * tpr / den, 4) if den else 0.0))

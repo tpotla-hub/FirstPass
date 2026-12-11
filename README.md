@@ -43,6 +43,19 @@ uv run python scripts/embed_issues.py        # local embeddings (BAAI/bge-small-
 uv run python scripts/run_backtest.py        # leak-free backtest -> results/*.json, docs/results.md
 ```
 
+### LLM predictors (budgeted)
+
+Label classifier and duplicate reranker on `claude-haiku-5-5`. Put `ANTHROPIC_API_KEY` in `.env` (optional: `LLM_MODEL`, `LLM_BUDGET_USD`, default 3.00). Every call goes through `firstpass/llm.py`: responses are cached on disk (`data/llm_cache/`, git-ignored), every call is logged to the `llm_calls` table, and a call is refused if it could push recorded spend over the budget.
+
+```bash
+uv run python scripts/run_llm.py --dry-run    # build every prompt, print projected cost, call nothing
+uv run python scripts/run_llm.py --pilot 20   # 20 label issues + 6 duplicate queries, print outputs
+uv run python scripts/run_llm.py              # full eval -> results/llm_*.json, docs/results.md,
+                                              #   docs/possible_unlabeled_dups.md
+```
+
+Re-running reads the cache and costs nothing.
+
 Results so far: [docs/results.md](docs/results.md).
 
 Raw API responses are cached in `data/raw/` (git-ignored; never committed). The fetcher only issues GET requests.

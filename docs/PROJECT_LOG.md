@@ -81,6 +81,9 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 | 2026-12-11 | Fixed system prompt (label descriptions / duplicate rules) sent as a cached system block (`cache_control: ephemeral`) | Labels prompt ≈ 930 tokens, above the 512-token cache minimum; dry run projects $0.73 with caching vs $0.87 without. |
 | 2026-12-11 | Prompts hide issue numbers (neighbours S1.., candidates C1..) | The model may have seen pre-July-2026 PyMuPDF issues in training; numbers would invite recall instead of reasoning. Post-cutoff slice (n=54) is the only memorization-free comparison. |
 | 2026-12-11 | LLM label scores are evaluated under both truth rules from one set of calls | Prompts do not depend on the truth rule, so strict needs no extra calls. |
+| 2026-12-11 | Label metrics also reported with `upstream bug` merged into `bug` (truth and predictions; score = max of the two; thresholds re-tuned on the merged view); stored as `merged` in each predictor's results | Owner request: the two are often a post-investigation judgment; shows how much error is only that confusion. |
+| 2026-12-11 | Duplicate recall reported against all known duplicates (43) and against those whose original is in the hybrid top 5 (23) | Separates retrieval misses from rerank misses. |
+| 2026-12-11 | High-confidence (same_root_cause ≥ 0.8) LLM "false alarms" written to `docs/possible_unlabeled_dups.md` for manual review: issue/candidate numbers, dates and the model's one-line reason only | Some may be real duplicates nobody labelled; no raw issue text committed. |
 | 2026-12-11 | Duplicate rerank eval: the 43 testable duplicates + 43 random non-duplicate issues (no duplicate link, label or state_reason) as negatives; a flag counts only if it points at the known original; precision also re-weighted to the real duplicate base rate; best threshold chosen on the same set (disclosed as optimistic) | Precision needs negatives; the 50/50 mix overstates precision, so the base-rate version is reported too. |
 
 ## Step log
@@ -175,7 +178,7 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Backtest leakage assertion (in `search`) never fired across ~1,000 queries. HNSW vs exact: identical top-10 on 30/30 queries.
 - Cost: $0 (local model, local Postgres). Results JSON contain numbers, label names and issue numbers only.
 
-### 2026-12-11 — Rolling-origin eval and LLM gateway (LLM runs pending)
+### 2026-12-11 — Rolling-origin eval and LLM gateway
 
 **Built**
 - `firstpass/backtest.py`: rolling-origin label eval (per-year thresholds, threshold curve, slices all/recent/post_cutoff), duplicate-rerank metrics (`dup_flag_metrics`, negatives sampler, base rate), similarity-threshold baseline.
@@ -193,6 +196,26 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - `uv run pytest` → 110 passed. `public.llm_calls` empty after tests.
 - LLM spend so far: **$0.00** (no API calls made; `ANTHROPIC_API_KEY` not yet in `.env`).
 
+### 2026-12-11 — LLM labels and duplicate rerank: pilot and full run
+
+**Pilot** (20 label issues + 6 duplicate queries): projected $0.0121, actual **$0.0123**. All 26 outputs valid JSON, no retries. Real system-prompt size ~1,370 tokens (estimate 934); output tokens lower than estimated (labels ~300 vs 400, dups ~470 vs 700), so the errors roughly cancelled.
+
+**Full run**: 1,670 new calls (1,610 label prompts incl. 52 warm-up, 86 duplicate prompts; pilot reused from cache), 0 errors, 450 s with 8 workers, **$0.6721**. Total recorded LLM spend **$0.6843** of $3.00. The script crashed after the calls while writing `docs/results.md` (the report generator had been changed mid-run); re-run from cache for $0.
+
+**Built**
+- `backtest.py`: `merged_data` / `merged_scores` (`upstream bug` → `bug`), `evaluate_scores(..., merged=True)`; duplicate `n_reachable` / `recall_reachable`.
+- `run_llm.py`: `docs/possible_unlabeled_dups.md` review list (≥ 0.8 same_root_cause outside the answer key).
+- `run_backtest.py`: merged-view table, recall columns for all known and reachable duplicates.
+- Baselines re-run ($0) for the merged view. Test added (111 total).
+- README: LLM setup and `run_llm.py` commands; `docs/results.md` notes rewritten.
+
+**Results** (loose rule unless noted; details in `docs/results.md`)
+- Labels macro F1, n=1,558: **LLM 0.48** vs kNN-hybrid 0.35, template-only 0.32, majority 0.14. Recent (n=84): 0.54 vs 0.34. Post-cutoff (n=54): **0.46 vs 0.36**. Strict (n=928): 0.43 vs 0.27.
+- Merged `bug`/`upstream bug`: LLM 0.50, kNN-hybrid 0.36; merged `bug` F1 0.68 vs 0.57.
+- Duplicates: LLM best threshold 0.6 → precision 0.31 (4/13), recall 4/43 (4/23 reachable), 5/43 false alarms. Similarity top-1 ≥ 0.80: 14/57, recall 14/43 (14/23), 19 false alarms. LLM rates 16 of 23 reachable originals only `related`; it ranks the original first in 15/23.
+- Cost: $0.00040 per issue (labels, 2.1 s mean), $0.00051 (dups, 2.7 s).
+- Review list: 5 pairs (3 on random "non-duplicates", 2 alternative originals).
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.
@@ -204,6 +227,8 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Duplicate eval set: resolve the 16 flagged duplicates with no known original by hand?
 - Commit-based fixes: 318 issues referenced from commits (~320 GET calls).
 - Incremental runs (`--since auto`) not yet exercised on real new data.
-- Budget: still $0 of $5 spent; LLM budget guard set to $3.00.
-- LLM pilot (20 issues) and full run pending `ANTHROPIC_API_KEY`; then rewrite the notes block in `docs/results.md` (currently describes the old 12-month window).
+- Duplicate rerank prompt is too strict (16/23 reachable originals rated only `related`). Options: loosen the `same_root_cause` definition, ask for a 0–1 "same issue" probability instead of a 3-way verdict, or combine verdict with similarity. Needs a held-out split, since the 43+43 set is also used to pick the threshold.
+- Owner review of `docs/possible_unlabeled_dups.md`; confirmed pairs go into the answer key.
+- LLM over-predicts `upstream bug` (285 predicted vs 135 true). Consider per-label thresholds, or presenting `bug`/`upstream bug` as one suggestion.
+- Budget: $0.68 of $5 spent (LLM guard $3.00).
 - Is the post-cutoff slice (n=54) big enough to tell LLM vs kNN apart? Report bootstrap intervals for it.

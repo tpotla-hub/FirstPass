@@ -42,3 +42,27 @@ def test_template_only_uses_auto_label_at_creation_only():
     events = {1: [dict(id=1, label="bug", action="labeled", actor="rep", created_at=T0 + timedelta(seconds=2)),
                   dict(id=2, label="question", action="labeled", actor="maint", created_at=T0 + timedelta(hours=1))]}
     assert TemplateOnly().scores(_data(issues, {}, events), 1) == {"bug": 1.0}
+
+
+def test_merged_view_folds_upstream_bug_into_bug():
+    from firstpass.backtest import dup_flag_metrics, merged_data, merged_scores
+    issues = {n: dict(number=n, created_at=T0, author="u") for n in (1, 2)}
+    data = Data(conn=None, rule="loose", snapshot=T0, issues=issues, events={},
+                truth={1: {"upstream bug"}, 2: {"bug", "upstream bug", "question"}},
+                predictable=["bug", "question", "upstream bug"], maintainers=set())
+    m = merged_data(data)
+    assert m.predictable == ["bug", "question"]
+    assert m.truth[1] == {"bug"} and m.truth[2] == {"bug", "question"}
+    assert data.truth[1] == {"upstream bug"}  # original untouched
+    assert merged_scores({1: {"upstream bug": 0.7, "bug": 0.2, "question": 0.1}}) == {1: {"bug": 0.7, "question": 0.1}}
+    # predicting `upstream bug` for a `bug` issue is a hit in the merged view
+    pred = {n: {l for l, v in s.items() if v >= 0.5} for n, s in merged_scores({1: {"upstream bug": 0.9}}).items()}
+    assert label_metrics(pred, m.truth, m.predictable)["per_label"]["bug"]["tp"] == 1
+
+    # duplicate recall against the reachable ceiling (original among candidates)
+    rows = [dict(positive=True, original=10, cands=[10, 11], flag=10),
+            dict(positive=True, original=20, cands=[21, 22], flag=None),
+            dict(positive=False, original=None, cands=[30], flag=30)]
+    (r,) = dup_flag_metrics(rows, lambda row, t: row["flag"], [0.5], base_rate=0.1)
+    assert (r["correct"], r["n_pos"], r["n_reachable"]) == (1, 2, 1)
+    assert r["recall"] == 0.5 and r["recall_reachable"] == 1.0 and r["false_alarms"] == 1
