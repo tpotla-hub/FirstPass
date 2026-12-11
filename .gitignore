@@ -29,3 +29,6 @@ data/
 .idea/
 .vscode/
 results/*_sample*.json
+
+# Claude Code local settings
+.claude/
