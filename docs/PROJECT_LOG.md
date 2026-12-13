@@ -314,7 +314,7 @@ Triagist is a GitHub issue-triage bot. For each new issue on a target repo it pr
 - `scripts/run_app.sh` (Postgres, config check, smee.io forwarding, server); README section; `.env.example`; `*.pem` git-ignored; CLAUDE.md rule for the app's single write path.
 - Tests: 153 (`tests/test_app.py`, 19: signature, allowlist, protected repo, write guard, no double comment, redelivery, existing comment, bots/PRs, error fail-closed, shadow/suggest/silent modes, ref qualifying).
 
-**Live test** on tpotla-hub/FirstPass-Sandbox (App installed on that repo only; check OK: permissions issues:write + metadata:read, events [issues]):
+**Live test** on tpotla-hub/Triagist-Sandbox (App installed on that repo only; check OK: permissions issues:write + metadata:read, events [issues]):
 - #1, a password-protected PDF bug: "This may be expected behaviour rather than a bug" (3 similar PyMuPDF issues) + sample-file request. The `not a bug` call is debatable.
 - #2, WebP output feature request: "This may be a feature request" (1 similar).
 - #3, a page-range text question: "This may be a usage question" (2 similar).
@@ -342,7 +342,7 @@ No recent issue scores >= 0.65 for `not a bug` (3% of tuning issues do), so in p
 
 ### 2026-12-13 — Sandbox re-test and README demo
 
-**Re-test**: sandbox [#4](https://github.com/tpotla-hub/FirstPass-Sandbox/issues/4) (encrypted PDF crash, like #1), with the stricter `not a bug` policy loaded (app restarted: the pipeline caches policy.json at the first event):
+**Re-test**: sandbox [#4](https://github.com/tpotla-hub/Triagist-Sandbox/issues/4) (encrypted PDF crash, like #1), with the stricter `not a bug` policy loaded (app restarted: the pipeline caches policy.json at the first event):
 - exactly one bot comment, asking for a sample file;
 - no "expected behaviour", no `not a bug`; no issue type suggested;
 - scores: not a bug 0.45, upstream bug 0.35, bug 0.2.
@@ -404,6 +404,12 @@ Tests: 160.
 - Label prompts byte-identical (cache keys for 3 shadow issues unchanged); `results/policy.json` byte-identical; held-out policy unchanged (51/75 = 0.68, comments on 77/84). `PIPELINE_VERSION` unchanged, so shadow predictions still match.
 - The composer system prompt names the product, so its cache keys changed. The 30 sample replies were regenerated ($0.0025): all 30 plans identical, 15 replies word-for-word identical, 11 differ only in the greeting, 4 only in the sample-file phrasing; 0 validation failures.
 - Tests: 161.
+
+### Step: point at the renamed sandbox repo (2026-12-13)
+
+The owner renamed the sandbox repo `tpotla-hub/FirstPass-Sandbox` to `tpotla-hub/Triagist-Sandbox` (the old name now returns a 301 redirect), the GitHub App to `triagist-bot` and the local folder to `Triagist`.
+- README demo links and the two live-test entries in this log now point at `tpotla-hub/Triagist-Sandbox`. The "Kept on purpose" note in the rename step above is left as it was, since it records that step.
+- Local setup (not committed): `.venv` rebuilt with `uv sync` for the new folder path; `origin` is `https://github.com/tpotla-hub/Triagist.git`; `.env` `ALLOWED_REPOS` / `REPO_MODES` name `tpotla-hub/Triagist-Sandbox` (suggest mode).
 
 ## Open questions / next steps
 

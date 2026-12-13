@@ -4,14 +4,14 @@ Triagist is a GitHub issue-triage assistant. When a new issue comes in, it compa
 
 ## Demo
 
-**Live test.** I installed Triagist as a GitHub App (`triagist-bot`) on a sandbox repo, [tpotla-hub/FirstPass-Sandbox](https://github.com/tpotla-hub/FirstPass-Sandbox), using PyMuPDF's history as its knowledge base. It posted these comments within seconds of each issue being opened:
+**Live test.** I installed Triagist as a GitHub App (`triagist-bot`) on a sandbox repo, [tpotla-hub/Triagist-Sandbox](https://github.com/tpotla-hub/Triagist-Sandbox), using PyMuPDF's history as its knowledge base. It posted these comments within seconds of each issue being opened:
 
 | Issue | What the bot commented |
 |---|---|
-| [#1](https://github.com/tpotla-hub/FirstPass-Sandbox/issues/1): `fitz.open()` raises RuntimeError on a password-protected PDF | "This may be expected behaviour rather than a bug" (3 similar PyMuPDF issues) and asked for a sample file. **Wrong call**: this led to the stricter `not a bug` rule below. |
-| [#2](https://github.com/tpotla-hub/FirstPass-Sandbox/issues/2): support WebP output in `Pixmap.save()` | "This may be a feature request", citing pymupdf/PyMuPDF#1397. |
-| [#3](https://github.com/tpotla-hub/FirstPass-Sandbox/issues/3): how to extract text from only pages 5–10 | "This may be a usage question", citing 2 similar PyMuPDF issues. |
-| [#4](https://github.com/tpotla-hub/FirstPass-Sandbox/issues/4): encrypted PDF crash with `fitz.open()` (after the fix) | Only asked for a sample file to reproduce it; no issue type was confident enough to suggest. |
+| [#1](https://github.com/tpotla-hub/Triagist-Sandbox/issues/1): `fitz.open()` raises RuntimeError on a password-protected PDF | "This may be expected behaviour rather than a bug" (3 similar PyMuPDF issues) and asked for a sample file. **Wrong call**: this led to the stricter `not a bug` rule below. |
+| [#2](https://github.com/tpotla-hub/Triagist-Sandbox/issues/2): support WebP output in `Pixmap.save()` | "This may be a feature request", citing pymupdf/PyMuPDF#1397. |
+| [#3](https://github.com/tpotla-hub/Triagist-Sandbox/issues/3): how to extract text from only pages 5–10 | "This may be a usage question", citing 2 similar PyMuPDF issues. |
+| [#4](https://github.com/tpotla-hub/Triagist-Sandbox/issues/4): encrypted PDF crash with `fitz.open()` (after the fix) | Only asked for a sample file to reproduce it; no issue type was confident enough to suggest. |
 
 **Fix after #1.** Saying a real bug is "expected behaviour" is worse than not saying anything. Labels that dismiss a report (`not a bug`, `invalid`) now need precision ≥ 0.8 on the tuning issues, and a 90% lower confidence bound ≥ 0.6. `not a bug` moved from threshold 0.55 to 0.65, and `invalid` stays off. A test replays #1's scores against the shipped policy.
 
