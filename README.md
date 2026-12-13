@@ -1,6 +1,36 @@
 # firstpass
 
-firstpass is a GitHub issue-triage assistant. It reads new issues on a target repository (currently [pymupdf/PyMuPDF](https://github.com/pymupdf/PyMuPDF)), compares them with the repo's history, and gives maintainers a first pass: suggested labels, likely duplicates, missing information, and a draft reply grounded in cited sources. It runs in read-only **shadow mode**: it never posts, labels or closes anything on the target repo.
+firstpass is a GitHub issue-triage assistant. When a new issue comes in, it compares it with the repository's history and drafts a maintainer-style first reply: what kind of issue it probably is (citing similar past issues), and a request for a sample file when one is needed. Each part is used only if a leak-free backtest says it is right often enough; otherwise firstpass stays silent. On [pymupdf/PyMuPDF](https://github.com/pymupdf/PyMuPDF) it runs in read-only **shadow mode** (it never posts there). As a GitHub App it can post one comment per issue on repositories that opt in.
+
+## Demo
+
+**Live test.** I installed firstpass as a GitHub App (`firstpass-bot`) on a sandbox repo, [tpotla-hub/FirstPass-Sandbox](https://github.com/tpotla-hub/FirstPass-Sandbox), using PyMuPDF's history as its knowledge base. It posted these comments within seconds of each issue being opened:
+
+| Issue | What the bot commented |
+|---|---|
+| [#1](https://github.com/tpotla-hub/FirstPass-Sandbox/issues/1): `fitz.open()` raises RuntimeError on a password-protected PDF | "This may be expected behaviour rather than a bug" (3 similar PyMuPDF issues) and asked for a sample file. **Wrong call**: this led to the stricter `not a bug` rule below. |
+| [#2](https://github.com/tpotla-hub/FirstPass-Sandbox/issues/2): support WebP output in `Pixmap.save()` | "This may be a feature request", citing pymupdf/PyMuPDF#1397. |
+| [#3](https://github.com/tpotla-hub/FirstPass-Sandbox/issues/3): how to extract text from only pages 5–10 | "This may be a usage question", citing 2 similar PyMuPDF issues. |
+| [#4](https://github.com/tpotla-hub/FirstPass-Sandbox/issues/4): encrypted PDF crash with `fitz.open()` (after the fix) | Only asked for a sample file to reproduce it; no issue type was confident enough to suggest. |
+
+**Fix after #1.** Saying a real bug is "expected behaviour" is worse than not saying anything. Labels that dismiss a report (`not a bug`, `invalid`) now need precision ≥ 0.8 on the tuning issues, and a 90% lower confidence bound ≥ 0.6. `not a bug` moved from threshold 0.55 to 0.65, and `invalid` stays off. A test replays #1's scores against the shipped policy.
+
+**How often it is right.** These numbers come from a backtest that only uses data from before each issue was filed. Thresholds were tuned on older issues and checked on the 84 PyMuPDF issues from the last 12 months: **0.68 of label suggestions were right (51 of 75)**, and firstpass would have commented on 77 of the 84. Asking for a sample file matched a maintainer's own request 28% of the time. Duplicate detection was too unreliable at PyMuPDF's real duplicate rate, so it is never suggested. Details: [docs/results.md](docs/results.md).
+
+**Safety rails**
+- **Comments only when the repo opts in:** each allowlisted repo defaults to `shadow` mode (store the draft, post nothing); it posts only in `suggest` mode. Repos not on the allowlist are ignored, and pymupdf/PyMuPDF can never be allowlisted.
+- **One comment per issue:** checked in the database and against the issue's existing comments. Bot-opened issues are skipped.
+- **No other actions:** labels appear only as text; it never applies them. It never closes, locks, assigns or edits. Its tokens only have issue permissions for one repo, and "create a comment" is the only write in the code.
+- **Clearly a bot:** every comment ends with "<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>".
+- **Spending limits:** webhooks must be signed, LLM spend is capped at $0.05/day, and any error means silence, not a guess.
+
+**Installing it on your repo (maintainers)**
+1. Build the knowledge base from your repo's history (read-only): set `TARGET_REPO=owner/name` and run the pipeline under [Setup](#setup) and [GitHub App](#github-app-firstpass-bot). This also tunes the label thresholds on your own issues.
+2. Create a GitHub App with **Issues: read & write** and **Metadata: read** only, subscribe it to **Issues** events, and install it on just the repos you want.
+3. Run the webhook server somewhere GitHub can reach (or locally with smee.io), with `ALLOWED_REPOS` set to your repo.
+4. Leave the repo in `shadow` mode for a few weeks, compare the drafts with your own triage in the dashboard, then switch to `suggest` with `REPO_MODES=owner/name=suggest`.
+
+Current limit: one knowledge base per deployment.
 
 ## Setup
 

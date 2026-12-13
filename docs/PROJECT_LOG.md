@@ -340,6 +340,21 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 
 No recent issue scores >= 0.65 for `not a bug` (3% of tuning issues do), so in practice it is rarely said now. Re-run cost $0.0039 (sample replies regenerated). Tests: 155 (stricter-bar rule, threshold selection, and the sandbox #1 scores against the shipped `results/policy.json`).
 
+### 2026-12-13 — Sandbox re-test and README demo
+
+**Re-test**: sandbox [#4](https://github.com/tpotla-hub/FirstPass-Sandbox/issues/4) (encrypted PDF crash, like #1), with the stricter `not a bug` policy loaded (app restarted: the pipeline caches policy.json at the first event):
+- exactly one bot comment, asking for a sample file;
+- no "expected behaviour", no `not a bug`; no issue type suggested;
+- scores: not a bug 0.45, upstream bug 0.35, bug 0.2.
+
+`not a bug` scored below even the old 0.55 threshold, so #4 alone doesn't exercise the fix. The fix is covered by the test that replays #1's scores (0.6) against `results/policy.json`.
+
+Sandbox #5–#7 (redaction rects on rotated pages, DocMDP signatures with saveIncr, get_text garbage/hang) were also opened and each got one comment. The bot called #6 (an invalidated signature) a feature request, which is debatable.
+
+**Stopped**: webhook server, smee forwarder, Streamlit dashboard, Postgres container (`docker compose stop`; data volume kept). A separately started `scripts/shadow.py` loop (under caffeinate, not started from this session) was left running.
+
+**README**: new intro (no longer claims it never posts or suggests duplicates) and a "Demo" section: the 4 sandbox issues and the bot's comments, held-out precision 0.68 (51/75), safety rails, maintainer install steps.
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.
@@ -365,3 +380,4 @@ No recent issue scores >= 0.65 for `not a bug` (3% of tuning issues do), so in p
 - GitHub App: host it (small VM or Fly.io + managed Postgres) instead of smee + laptop; smee is for testing only.
 - App on a non-PyMuPDF repo: needs per-repo knowledge bases (repo column in `issues` and the derived tables) and per-repo policy thresholds; a fresh repo has no history, so start in shadow mode until it has some.
 - `not a bug` now needs 0.65 (tuning 0.83) and fired on 0 of 84 held-out issues: its held-out precision is unmeasured. Watch it in shadow mode; if it never fires, consider dropping it from the comment entirely.
+- Sandbox #4's comment said "so we can reproduce it", speaking as a maintainer; the composer's forbidden-phrase check should catch first-person-plural maintainer talk ("we", "our team").
