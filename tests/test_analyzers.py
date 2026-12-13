@@ -6,11 +6,11 @@ from datetime import datetime, timezone
 import pytest
 from pydantic import ValidationError
 
-from firstpass.analyzers import (asked_fields, fixed_truth, needs_file, predict_missing, prose, suggest_fixed,
+from triagist.analyzers import (asked_fields, fixed_truth, needs_file, predict_missing, prose, suggest_fixed,
                                  vkey)
-from firstpass.llm_tasks import ComposeOutput, compose_request
-from firstpass.policy import Plan, decide, label_thresholds, passes
-from firstpass.config import PROJECT_ROOT
+from triagist.llm_tasks import ComposeOutput, compose_request
+from triagist.policy import Plan, decide, label_thresholds, passes
+from triagist.config import PROJECT_ROOT
 
 T = datetime(2026, 2, 17, tzinfo=timezone.utc)
 

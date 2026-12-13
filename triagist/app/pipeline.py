@@ -15,17 +15,18 @@ from datetime import datetime
 
 import psycopg
 
-from firstpass.analyzers import predict_missing, suggest_fixed
-from firstpass.llm import LLM, BudgetExceeded, LLMError
-from firstpass.llm_tasks import (FOOTER, ComposeOutput, LabelOutput, compose_request, issue_texts,
+from triagist.analyzers import predict_missing, suggest_fixed
+from triagist.llm import LLM, BudgetExceeded, LLMError
+from triagist.llm_tasks import (FOOTER, ComposeOutput, LabelOutput, compose_request, issue_texts,
                                  label_request_for)
-from firstpass.parse import build_specs, parse_issue
-from firstpass.policy import decide, label_evidence
-from firstpass.retrieve import query_for_text, search
-from firstpass.shadow import PIPELINE_VERSION, POLICY_FILE
+from triagist.parse import build_specs, parse_issue
+from triagist.policy import decide, label_evidence
+from triagist.retrieve import query_for_text, search
+from triagist.shadow import PIPELINE_VERSION, POLICY_FILE
 
 APP_PURPOSE = "app_"
-MARKER = "<!-- firstpass -->"          # hidden; lets the app recognise its own comment
+MARKER = "<!-- triagist -->"           # hidden; lets the app recognise its own comment
+LEGACY_MARKERS = ("<!-- firstpass -->",)  # comments posted before the rename still count as ours
 _REF = re.compile(r"(?<![\w/])#(\d+)\b")
 ISSUE_KEYS = ("clean_text", "primary_error", "pymupdf_version", "mupdf_version", "python_version", "os",
               "template", "has_pdf", "has_image", "has_attachment", "code_block_count")

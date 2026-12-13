@@ -8,9 +8,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from firstpass.config import get_settings
-from firstpass.db import connect
-from firstpass.shadow import Shadow, score_prediction, summarize
+from triagist.config import get_settings
+from triagist.db import connect
+from triagist.shadow import Shadow, score_prediction, summarize
 
 T0 = datetime(2026, 12, 1, tzinfo=timezone.utc)
 PLAN = dict(post=True, labels=[dict(label="bug", confidence=0.8, similar=[1])],
@@ -74,7 +74,7 @@ def conn():
 
 
 def test_poller_uses_conditional_get_and_skips_prs(conn, monkeypatch):
-    monkeypatch.setattr("firstpass.shadow.next_link", lambda r: None)
+    monkeypatch.setattr("triagist.shadow.next_link", lambda r: None)
     items = [dict(number=1, updated_at="2026-12-10T10:00:00Z"),
              dict(number=2, updated_at="2026-12-10T11:00:00Z", pull_request={})]
     client = GetOnlyClient([(200, items, {"etag": 'W/"abc"', "last-modified": "Thu, 10 Dec 2026 11:00:00 GMT"}),

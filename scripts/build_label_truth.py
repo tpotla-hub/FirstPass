@@ -13,9 +13,9 @@ import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from firstpass.config import PROJECT_ROOT
-from firstpass.db import connect, init_db
-from firstpass.labels import (LABEL_ALIASES, MIN_EXAMPLES, canonical, infer_aliases,
+from triagist.config import PROJECT_ROOT
+from triagist.db import connect, init_db
+from triagist.labels import (LABEL_ALIASES, MIN_EXAMPLES, canonical, infer_aliases,
                               labels_at_triage, load_label_classes)
 
 OUT = PROJECT_ROOT / "docs" / "label_truth_report.md"
@@ -100,7 +100,7 @@ def main() -> int:
          "- **strict**: only labels a maintainer added within the window (the Prompt 3 rule).",
          "- Maintainers = the derived `maintainers` table. "
          f"All {auto_events} non-maintainer label events are template auto-labels.\n",
-         "## Alias map (`firstpass/labels.py`)\n",
+         "## Alias map (`triagist/labels.py`)\n",
          table(["Old name", "Canonical"], [[f"`{k}`", f"`{v}`" if v else "(dropped)"]
                                            for k, v in LABEL_ALIASES.items()]),
          "\nAutomatic rename inference (labels in events that no longer exist; share of their issues "
@@ -109,7 +109,7 @@ def main() -> int:
                [[f"`{s['old']}`", f"`{s['new']}`" if s['new'] else "-", s["issues"],
                  f"{100 * s['share']:.0f}%", "yes" if s["accepted"] else "no"] for s in suggestions]),
          "\n`has test` → `Has a test` is a manual merge (both labels still exist).\n",
-         "## Classes (`firstpass/label_classes.toml`)\n",
+         "## Classes (`triagist/label_classes.toml`)\n",
          "- TRIAGE: " + ", ".join(f"`{l}`" for l in sorted(classes) if classes[l] == "TRIAGE"),
          "- LIFECYCLE: " + ", ".join(f"`{l}`" for l in sorted(classes) if classes[l] == "LIFECYCLE"),
          "", "## Coverage\n",

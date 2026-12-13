@@ -24,17 +24,17 @@ from datetime import datetime, timedelta, timezone
 import psycopg
 from psycopg.types.json import Jsonb
 
-from firstpass.analyzers import asked_fields, predict_missing, suggest_fixed
-from firstpass.backtest import MERGE
-from firstpass.config import PROJECT_ROOT
-from firstpass.derive import MAINTAINER_ASSOC, is_bot
-from firstpass.github_fetch import next_link
-from firstpass.labels import canonical, labels_at_triage, load_label_classes
-from firstpass.llm import LLM, BudgetExceeded, LLMError
-from firstpass.llm_tasks import FOOTER, ComposeOutput, LabelOutput, compose_request, label_request
-from firstpass.parse import build_specs, parse_issue, store_parsed
-from firstpass.policy import decide, label_evidence
-from firstpass.retrieve import search
+from triagist.analyzers import asked_fields, predict_missing, suggest_fixed
+from triagist.backtest import MERGE
+from triagist.config import PROJECT_ROOT
+from triagist.derive import MAINTAINER_ASSOC, is_bot
+from triagist.github_fetch import next_link
+from triagist.labels import canonical, labels_at_triage, load_label_classes
+from triagist.llm import LLM, BudgetExceeded, LLMError
+from triagist.llm_tasks import FOOTER, ComposeOutput, LabelOutput, compose_request, label_request
+from triagist.parse import build_specs, parse_issue, store_parsed
+from triagist.policy import decide, label_evidence
+from triagist.retrieve import search
 
 PIPELINE_VERSION = "v1 (Haiku labels k=10 + analyzers + policy.json + per-item composer)"
 DAILY_CAP_USD = 0.05
@@ -247,7 +247,7 @@ class Shadow:
             out["issue_number"] = n
             parsed.append(out)
         store_parsed(self.conn, parsed)
-        from firstpass.embed import MODEL_NAME, embed_texts, max_tokens, token_lengths   # torch: load lazily
+        from triagist.embed import MODEL_NAME, embed_texts, max_tokens, token_lengths   # torch: load lazily
         texts = [p["clean_text"] for p in parsed]
         vecs = embed_texts(texts)
         lens = token_lengths(texts)

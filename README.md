@@ -1,10 +1,10 @@
-# firstpass
+# Triagist
 
-firstpass is a GitHub issue-triage assistant. When a new issue comes in, it compares it with the repository's history and drafts a maintainer-style first reply: what kind of issue it probably is (citing similar past issues), and a request for a sample file when one is needed. Each part is used only if a leak-free backtest says it is right often enough; otherwise firstpass stays silent. On [pymupdf/PyMuPDF](https://github.com/pymupdf/PyMuPDF) it runs in read-only **shadow mode** (it never posts there). As a GitHub App it can post one comment per issue on repositories that opt in.
+Triagist is a GitHub issue-triage assistant. When a new issue comes in, it compares it with the repository's history and drafts a maintainer-style first reply: what kind of issue it probably is (citing similar past issues), and a request for a sample file when one is needed. Each part is used only if a leak-free backtest says it is right often enough; otherwise Triagist stays silent. On [pymupdf/PyMuPDF](https://github.com/pymupdf/PyMuPDF) it runs in read-only **shadow mode** (it never posts there). As a GitHub App it can post one comment per issue on repositories that opt in.
 
 ## Demo
 
-**Live test.** I installed firstpass as a GitHub App (`firstpass-bot`) on a sandbox repo, [tpotla-hub/FirstPass-Sandbox](https://github.com/tpotla-hub/FirstPass-Sandbox), using PyMuPDF's history as its knowledge base. It posted these comments within seconds of each issue being opened:
+**Live test.** I installed Triagist as a GitHub App (`triagist-bot`) on a sandbox repo, [tpotla-hub/FirstPass-Sandbox](https://github.com/tpotla-hub/FirstPass-Sandbox), using PyMuPDF's history as its knowledge base. It posted these comments within seconds of each issue being opened:
 
 | Issue | What the bot commented |
 |---|---|
@@ -15,26 +15,26 @@ firstpass is a GitHub issue-triage assistant. When a new issue comes in, it comp
 
 **Fix after #1.** Saying a real bug is "expected behaviour" is worse than not saying anything. Labels that dismiss a report (`not a bug`, `invalid`) now need precision ≥ 0.8 on the tuning issues, and a 90% lower confidence bound ≥ 0.6. `not a bug` moved from threshold 0.55 to 0.65, and `invalid` stays off. A test replays #1's scores against the shipped policy.
 
-**How often it is right.** These numbers come from a backtest that only uses data from before each issue was filed. Thresholds were tuned on older issues and checked on the 84 PyMuPDF issues from the last 12 months: **0.68 of label suggestions were right (51 of 75)**, and firstpass would have commented on 77 of the 84. Asking for a sample file matched a maintainer's own request 28% of the time. Duplicate detection was too unreliable at PyMuPDF's real duplicate rate, so it is never suggested. Details: [docs/results.md](docs/results.md).
+**How often it is right.** These numbers come from a backtest that only uses data from before each issue was filed. Thresholds were tuned on older issues and checked on the 84 PyMuPDF issues from the last 12 months: **0.68 of label suggestions were right (51 of 75)**, and Triagist would have commented on 77 of the 84. Asking for a sample file matched a maintainer's own request 28% of the time. Duplicate detection was too unreliable at PyMuPDF's real duplicate rate, so it is never suggested. Details: [docs/results.md](docs/results.md).
 
 **Safety rails**
 - **Comments only when the repo opts in:** each allowlisted repo defaults to `shadow` mode (store the draft, post nothing); it posts only in `suggest` mode. Repos not on the allowlist are ignored, and pymupdf/PyMuPDF can never be allowlisted.
 - **One comment per issue:** checked in the database and against the issue's existing comments. Bot-opened issues are skipped.
 - **No other actions:** labels appear only as text; it never applies them. It never closes, locks, assigns or edits. Its tokens only have issue permissions for one repo, and "create a comment" is the only write in the code.
-- **Clearly a bot:** every comment ends with "<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>".
+- **Clearly a bot:** every comment ends with "<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>".
 - **Spending limits:** webhooks must be signed, LLM spend is capped at $0.05/day, and any error means silence, not a guess.
 
 **Installing it on your repo:** see [Install on your repo](#install-on-your-repo). What it costs: see [Cost](#cost).
 
 ## Install on your repo
 
-firstpass is **bring your own keys**. You create your own GitHub App and use your own LLM API key, and every secret is read only from your environment or `.env`. Nothing in this repository points at the author's App, keys or accounts. The server refuses to start, and lists what is missing, until every required setting is filled in.
+Triagist is **bring your own keys**. You create your own GitHub App and use your own LLM API key, and every secret is read only from your environment or `.env`. Nothing in this repository points at the author's App, keys or accounts. The server refuses to start, and lists what is missing, until every required setting is filled in.
 
 You need: Docker, Python 3.11+ with [uv](https://docs.astral.sh/uv/), and admin access to the repository you want to triage. Node.js is only needed for local testing with smee.io.
 
 **1. Get the code and your config file**
 ```bash
-git clone https://github.com/tpotla-hub/FirstPass.git firstpass && cd firstpass
+git clone https://github.com/tpotla-hub/Triagist.git triagist && cd triagist
 cp .env.example .env          # every <placeholder> in it must be replaced with your own value
 uv sync
 docker compose -f docker/docker-compose.yml up -d   # local Postgres + pgvector
@@ -48,7 +48,7 @@ docker compose -f docker/docker-compose.yml up -d   # local Postgres + pgvector
 **3. Your LLM API key**
 - Create an Anthropic API key at [console.anthropic.com](https://console.anthropic.com/settings/keys) (API keys → Create key), and put it in `.env` as `ANTHROPIC_API_KEY=...`.
 - The calls are billed to your Anthropic account. Setting a monthly spend limit in the Console is recommended.
-- firstpass has its own hard caps on top: `LLM_BUDGET_USD` for the whole setup, and `APP_DAILY_CAP_USD` per day for the App.
+- Triagist has its own hard caps on top: `LLM_BUDGET_USD` for the whole setup, and `APP_DAILY_CAP_USD` per day for the App.
 
 **4. Build the knowledge base from your repo's history** (read-only; about $0.0005 of LLM per past issue, see [Cost](#cost))
 ```bash
@@ -62,7 +62,7 @@ This writes `results/policy.json`: which labels, asks and thresholds are reliabl
 
 **5. Create your own GitHub App**
 1. Go to Settings → Developer settings → GitHub Apps → New GitHub App, on your account or on your organization (Organization settings → Developer settings).
-2. **Name:** anything you like, for example `yourproject-firstpass` (names are unique across GitHub). **Homepage URL:** your repo.
+2. **Name:** anything you like, for example `yourproject-triagist` (names are unique across GitHub). **Homepage URL:** your repo.
 3. **Webhook URL:** your server's public address plus `/webhook` (for example `https://triage.example.org/webhook`). For a local test, create a channel at [smee.io/new](https://smee.io/new), use its URL, and put it in `.env` as `SMEE_URL`.
 4. **Webhook secret:** generate it straight into `.env` and onto your clipboard, without displaying it, then paste it into the form:
    ```bash
@@ -74,9 +74,9 @@ This writes `results/policy.json`: which labels, asks and thresholds are reliabl
 7. Click **Create GitHub App**. Copy the **App ID** into `.env` (`GITHUB_APP_ID`).
 8. Under **Private keys**, click Generate a private key. Move the downloaded `.pem` outside the repo and lock it down:
    ```bash
-   mkdir -p ~/.config/firstpass && mv ~/Downloads/*.private-key.pem ~/.config/firstpass/app.pem && chmod 600 ~/.config/firstpass/app.pem
+   mkdir -p ~/.config/triagist && mv ~/Downloads/*.private-key.pem ~/.config/triagist/app.pem && chmod 600 ~/.config/triagist/app.pem
    ```
-   Then set `GITHUB_APP_PRIVATE_KEY_PATH=~/.config/firstpass/app.pem`. `*.pem` is git-ignored.
+   Then set `GITHUB_APP_PRIVATE_KEY_PATH=~/.config/triagist/app.pem`. `*.pem` is git-ignored.
 9. Click **Install App**, pick your account or organization, choose **Only select repositories**, and select just your repo.
 
 **6. Allowlist your repo and start in shadow mode**
@@ -88,21 +88,21 @@ KB_REPO=owner/name                  # same as TARGET_REPO
 
 **7. Check, then run**
 ```bash
-uv run python -m firstpass.app.check      # must end with OK; prints no secrets
+uv run python -m triagist.app.check      # must end with OK; prints no secrets
 scripts/run_app.sh                         # local: Postgres + smee forwarding + server
 # or, on a server behind HTTPS:
-uv run uvicorn --factory firstpass.app.server:create_app --host 0.0.0.0 --port 8000
+uv run uvicorn --factory triagist.app.server:create_app --host 0.0.0.0 --port 8000
 ```
 
 **8. Review, then switch on comments.** While the App is in shadow mode:
 - Each new issue's draft is stored in `app_issues`.
 - To compare the drafts with what your maintainers actually do, run the [shadow poller and dashboard](#shadow-mode-and-dashboard-run-locally) for a few weeks.
 
-When you're happy with the precision, set `REPO_MODES=owner/name=suggest` and restart. From then on firstpass posts at most one comment per new issue.
+When you're happy with the precision, set `REPO_MODES=owner/name=suggest` and restart. From then on Triagist posts at most one comment per new issue.
 
 ## Cost
 
-All numbers are measured from the `llm_calls` log (every LLM call is recorded with its tokens and cost). Model: `claude-haiku-5-5`. Prices per million tokens, from Anthropic's pricing page as configured in `firstpass/config.py`:
+All numbers are measured from the `llm_calls` log (every LLM call is recorded with its tokens and cost). Model: `claude-haiku-5-5`. Prices per million tokens, from Anthropic's pricing page as configured in `triagist/config.py`:
 
 | | Input | Cache read | Cache write | Output |
 |---|---|---|---|---|
@@ -198,7 +198,7 @@ uv run python scripts/run_backtest.py        # leak-free backtest -> results/*.j
 
 ### LLM predictors (budgeted)
 
-Label classifier and duplicate reranker on `claude-haiku-5-5`. Put `ANTHROPIC_API_KEY` in `.env` (optional: `LLM_MODEL`, `LLM_BUDGET_USD`, default 3.00). Every call goes through `firstpass/llm.py`: responses are cached on disk (`data/llm_cache/`, git-ignored), every call is logged to the `llm_calls` table, and a call is refused if it could push recorded spend over the budget.
+Label classifier and duplicate reranker on `claude-haiku-5-5`. Put `ANTHROPIC_API_KEY` in `.env` (optional: `LLM_MODEL`, `LLM_BUDGET_USD`, default 3.00). Every call goes through `triagist/llm.py`: responses are cached on disk (`data/llm_cache/`, git-ignored), every call is logged to the `llm_calls` table, and a call is refused if it could push recorded spend over the budget.
 
 ```bash
 uv run python scripts/run_llm.py --dry-run    # build every prompt, print projected cost, call nothing
@@ -217,7 +217,7 @@ uv run python scripts/compose_replies.py --dry-run  # policy + composer cost pro
 uv run python scripts/compose_replies.py            # results/policy.json, docs/sample_replies.md
 ```
 
-`firstpass/policy.py` decides what goes into the single comment (only components that passed their backtest; nothing if none pass). The composer writes one sentence per planned item and each sentence is checked against the plan's facts.
+`triagist/policy.py` decides what goes into the single comment (only components that passed their backtest; nothing if none pass). The composer writes one sentence per planned item and each sentence is checked against the plan's facts.
 
 Results so far: [docs/results.md](docs/results.md).
 
@@ -258,9 +258,9 @@ Raw API responses are cached in `data/raw/` (git-ignored; never committed). The 
 
 Project status, decisions and roadmap live in [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md).
 
-## GitHub App (firstpass-bot)
+## GitHub App (triagist-bot)
 
-The same pipeline as shadow mode, run on `issues.opened` webhooks. In `suggest` mode it posts **one** comment per issue. Suggested labels appear only in the comment text; the app never applies labels, closes, locks, assigns or edits anything. Code: `firstpass/app/`.
+The same pipeline as shadow mode, run on `issues.opened` webhooks. In `suggest` mode it posts **one** comment per issue. Suggested labels appear only in the comment text; the app never applies labels, closes, locks, assigns or edits anything. Code: `triagist/app/`.
 
 Safety rails:
 - **Allowlist:** `ALLOWED_REPOS`. Events from any other repo are ignored before anything runs. `pymupdf/PyMuPDF` can never be allowlisted; the config refuses to load.
@@ -279,7 +279,7 @@ GitHub can't reach localhost, so [smee.io](https://smee.io) forwards the webhook
 
 ```bash
 # once: create a channel at https://smee.io/new and put it in .env as SMEE_URL=...
-uv run python -m firstpass.app.check    # verifies App ID, key, secret, permissions, installations (prints no secrets)
+uv run python -m triagist.app.check    # verifies App ID, key, secret, permissions, installations (prints no secrets)
 scripts/run_app.sh                      # Postgres + smee forwarding + server on 127.0.0.1:8000
 ```
 

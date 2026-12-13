@@ -1,4 +1,4 @@
-"""LLM predictors in the leak-free backtest (Claude Haiku via firstpass/llm.py).
+"""LLM predictors in the leak-free backtest (Claude Haiku via triagist/llm.py).
 
   uv run python scripts/run_llm.py --dry-run            # build every prompt, project cost, call nothing
   uv run python scripts/run_llm.py --pilot 20           # 20 label issues + 6 duplicate queries, print outputs
@@ -21,14 +21,14 @@ import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from firstpass.backtest import (DUP_SCORERS, SEED, TRUTH_DAYS, base_config, cv_dup, duplicate_base_rate,
+from triagist.backtest import (DUP_SCORERS, SEED, TRUTH_DAYS, base_config, cv_dup, duplicate_base_rate,
                                 duplicate_negatives, duplicate_pairs, duplicate_policy, evaluate_scores,
                                 issues_per_month, label_config, llm_best, load_data)
-from firstpass.config import PROJECT_ROOT, get_settings
-from firstpass.db import connect
-from firstpass.llm import LLM, BudgetExceeded, LLMError
-from firstpass.llm_tasks import DupOutput, LabelOutput, dup_request, label_request
-from firstpass.retrieve import search
+from triagist.config import PROJECT_ROOT, get_settings
+from triagist.db import connect
+from triagist.llm import LLM, BudgetExceeded, LLMError
+from triagist.llm_tasks import DupOutput, LabelOutput, dup_request, label_request
+from triagist.retrieve import search
 
 RESULTS = PROJECT_ROOT / "results"
 OUT_TOKENS = {"labels": 400, "dup_prob": 500}   # expected output tokens incl. thinking (dry-run estimate)

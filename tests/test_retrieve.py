@@ -12,8 +12,8 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pytest
 
-from firstpass import retrieve
-from firstpass.db import SCHEMA_FILE
+from triagist import retrieve
+from triagist.db import SCHEMA_FILE
 
 T0 = datetime(2024, 1, 1, tzinfo=timezone.utc)
 
@@ -52,7 +52,7 @@ def _vec(seed, base=None, noise=0.0):
 @pytest.fixture(scope="module")
 def db():
     try:
-        from firstpass.db import connect
+        from triagist.db import connect
         conn = connect()
     except Exception as e:  # pragma: no cover
         pytest.skip(f"Postgres not available: {e}")

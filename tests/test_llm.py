@@ -13,10 +13,10 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from firstpass.config import get_settings
-from firstpass.db import connect
-from firstpass.llm import LLM, BudgetExceeded, LLMError, Request, cost_usd
-from firstpass.llm_tasks import DupOutput, LabelOutput
+from triagist.config import get_settings
+from triagist.db import connect
+from triagist.llm import LLM, BudgetExceeded, LLMError, Request, cost_usd
+from triagist.llm_tasks import DupOutput, LabelOutput
 
 SCHEMA = {"type": "object"}
 GOOD = '{"labels": [{"label": "bug", "confidence": 0.8, "reason": "x"}]}'

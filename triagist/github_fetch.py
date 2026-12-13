@@ -28,7 +28,7 @@ from typing import Any
 
 import httpx
 
-from firstpass.config import PROJECT_ROOT
+from triagist.config import PROJECT_ROOT
 
 API = "https://api.github.com"
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
@@ -71,7 +71,7 @@ class GitHubClient:
                 "Authorization": f"Bearer {token}",
                 "Accept": "application/vnd.github+json",
                 "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "firstpass-readonly-fetcher",
+                "User-Agent": "triagist-readonly-fetcher",
             },
             timeout=60,
         )

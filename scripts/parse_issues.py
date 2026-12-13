@@ -10,8 +10,8 @@ import argparse
 import sys
 import time
 
-from firstpass.db import connect, init_db
-from firstpass.parse import PARSE_VERSION, build_specs, parse_issue, store_parsed
+from triagist.db import connect, init_db
+from triagist.parse import PARSE_VERSION, build_specs, parse_issue, store_parsed
 
 def main() -> int:
     ap = argparse.ArgumentParser()

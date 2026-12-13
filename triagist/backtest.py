@@ -29,10 +29,10 @@ from typing import Protocol
 
 import psycopg
 
-from firstpass.embed import MODEL_NAME
-from firstpass.labels import canonical, is_auto_label
-from firstpass.parse import PARSE_VERSION
-from firstpass.retrieve import search
+from triagist.embed import MODEL_NAME
+from triagist.labels import canonical, is_auto_label
+from triagist.parse import PARSE_VERSION
+from triagist.retrieve import search
 
 TRUTH_DAYS = 7
 SEED = 42

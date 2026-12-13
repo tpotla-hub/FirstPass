@@ -13,8 +13,8 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from itertools import combinations
 
-from firstpass.config import PROJECT_ROOT, get_settings
-from firstpass.db import connect
+from triagist.config import PROJECT_ROOT, get_settings
+from triagist.db import connect
 
 OUT = PROJECT_ROOT / "docs" / "data_report.md"
 RARE = 15

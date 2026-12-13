@@ -2,7 +2,7 @@
 
 from datetime import datetime, timedelta, timezone
 
-from firstpass.backtest import Data, Majority, TemplateOnly, label_metrics
+from triagist.backtest import Data, Majority, TemplateOnly, label_metrics
 
 T0 = datetime(2024, 1, 1, tzinfo=timezone.utc)
 
@@ -45,7 +45,7 @@ def test_template_only_uses_auto_label_at_creation_only():
 
 
 def test_merged_view_folds_upstream_bug_into_bug():
-    from firstpass.backtest import dup_flag_metrics, merged_data, merged_scores
+    from triagist.backtest import dup_flag_metrics, merged_data, merged_scores
     issues = {n: dict(number=n, created_at=T0, author="u") for n in (1, 2)}
     data = Data(conn=None, rule="loose", snapshot=T0, issues=issues, events={},
                 truth={1: {"upstream bug"}, 2: {"bug", "upstream bug", "question"}},
@@ -81,7 +81,7 @@ def _dup_rows():
 
 
 def test_cv_dup_holds_out_each_query_and_matches_in_sample_when_stable():
-    from firstpass.backtest import blend_best, cv_dup, llm_best
+    from triagist.backtest import blend_best, cv_dup, llm_best
     rows = _dup_rows()
     assert llm_best(rows[0]) == (100, 0.9)
     assert blend_best(rows[0], 0.5)[0] == 100          # rank 1 + high probability
@@ -95,7 +95,7 @@ def test_cv_dup_holds_out_each_query_and_matches_in_sample_when_stable():
 
 
 def test_cv_dup_does_not_use_held_out_query():
-    from firstpass.backtest import cv_dup
+    from triagist.backtest import cv_dup
     # one duplicate with a unique score: in LOO, its own score cannot set the threshold.
     rows = [dict(positive=True, original=1, cands=[1], top1_sim=0.9, probs={1: 0.35}),
             dict(positive=False, original=None, cands=[2], top1_sim=0.9, probs={2: 0.3}),
@@ -107,7 +107,7 @@ def test_cv_dup_does_not_use_held_out_query():
 
 
 def test_duplicate_policy_silent_when_precision_low():
-    from firstpass.backtest import duplicate_policy
+    from triagist.backtest import duplicate_policy
     m = dict(correct=10, wrong_candidate=0, n_pos=40, false_alarms=4, n_neg=40)
     pol = duplicate_policy(m, base_rate=0.026, per_month=100)
     # right = 100*0.026*0.25 = 0.65; suggestions = 0.65 + 100*0.974*0.1 = 10.39

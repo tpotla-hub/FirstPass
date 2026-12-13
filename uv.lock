@@ -562,47 +562,6 @@ wheels = [
 ]
 
 [[package]]
-name = "firstpass"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "anthropic" },
-    { name = "fastapi" },
-    { name = "httpx" },
-    { name = "pgvector" },
-    { name = "psycopg", extra = ["binary"] },
-    { name = "pydantic" },
-    { name = "pyjwt", extra = ["crypto"] },
-    { name = "python-dotenv" },
-    { name = "sentence-transformers" },
-    { name = "streamlit" },
-    { name = "uvicorn" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "anthropic", specifier = ">=2.20.0" },
-    { name = "fastapi", specifier = ">=0.167.0" },
-    { name = "httpx" },
-    { name = "pgvector" },
-    { name = "psycopg", extras = ["binary"] },
-    { name = "pydantic" },
-    { name = "pyjwt", extras = ["crypto"], specifier = ">=2.15.1" },
-    { name = "python-dotenv" },
-    { name = "sentence-transformers", specifier = ">=6.3.0" },
-    { name = "streamlit", specifier = ">=1.68.0" },
-    { name = "uvicorn", specifier = ">=0.56.0" },
-]
-
-[package.metadata.requires-dev]
-dev = [{ name = "pytest" }]
-
-[[package]]
 name = "fsspec"
 version = "2026.9.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3035,6 +2994,47 @@ sdist = { url = "https://files.pythonhosted.org/packages/38/72/8777364cce07ee8b3
 wheels = [
     { url = "https://files.pythonhosted.org/packages/aa/4a/8685d77929f94747517cb0ecbb0262ebbe9e2888c5655353a97126dad7c3/transformers-5.27.0-py3-none-any.whl", hash = "sha256:ce1887eb0c67d2d2a9fb7638c3f979a4b0619845ac9343a88a0c3bf7068d3b84", size = 14023720, upload-time = "2026-12-07T17:05:09.518Z" },
 ]
+
+[[package]]
+name = "triagist"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "anthropic" },
+    { name = "fastapi" },
+    { name = "httpx" },
+    { name = "pgvector" },
+    { name = "psycopg", extra = ["binary"] },
+    { name = "pydantic" },
+    { name = "pyjwt", extra = ["crypto"] },
+    { name = "python-dotenv" },
+    { name = "sentence-transformers" },
+    { name = "streamlit" },
+    { name = "uvicorn" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "anthropic", specifier = ">=2.20.0" },
+    { name = "fastapi", specifier = ">=0.167.0" },
+    { name = "httpx" },
+    { name = "pgvector" },
+    { name = "psycopg", extras = ["binary"] },
+    { name = "pydantic" },
+    { name = "pyjwt", extras = ["crypto"], specifier = ">=2.15.1" },
+    { name = "python-dotenv" },
+    { name = "sentence-transformers", specifier = ">=6.3.0" },
+    { name = "streamlit", specifier = ">=1.68.0" },
+    { name = "uvicorn", specifier = ">=0.56.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest" }]
 
 [[package]]
 name = "triton"

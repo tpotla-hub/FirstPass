@@ -20,8 +20,8 @@ from typing import Callable
 import psycopg
 from psycopg.types.json import Jsonb
 
-from firstpass.app.config import AppConfig
-from firstpass.app.pipeline import MARKER, Draft
+from triagist.app.config import AppConfig
+from triagist.app.pipeline import LEGACY_MARKERS, MARKER, Draft
 
 
 def is_bot_user(u: dict | None) -> bool:
@@ -30,7 +30,8 @@ def is_bot_user(u: dict | None) -> bool:
 
 
 def ours(comment: dict, bot_login: str | None) -> bool:
-    return MARKER in (comment.get("body") or "") or bool(
+    body = comment.get("body") or ""
+    return any(m in body for m in (MARKER, *LEGACY_MARKERS)) or bool(
         bot_login and (comment.get("user") or {}).get("login", "").lower() == bot_login.lower())
 
 

@@ -23,7 +23,7 @@ from datetime import datetime
 import numpy as np
 import psycopg
 
-from firstpass.labels import labels_as_of, load_label_classes
+from triagist.labels import labels_as_of, load_label_classes
 
 MODES = ("vector", "keyword", "hybrid", "error")
 RRF_K = 60
@@ -80,8 +80,8 @@ def query_for_issue(conn: psycopg.Connection, number: int) -> Query:
 
 def query_for_text(conn: psycopg.Connection, title: str, body: str | None) -> Query:
     """Query for a new issue that is not in the DB (live / shadow mode)."""
-    from firstpass.embed import embed_texts
-    from firstpass.parse import build_specs, parse_issue
+    from triagist.embed import embed_texts
+    from triagist.parse import build_specs, parse_issue
     specs = build_specs([dict(name=n, content=c, first_seen_at=f, last_seen_at=l) for n, c, f, l in
                          conn.execute("SELECT name, content, first_seen_at, last_seen_at FROM issue_templates")])
     p = parse_issue(title, body, specs)

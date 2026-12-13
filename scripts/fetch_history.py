@@ -14,10 +14,10 @@ import math
 import sys
 import time
 
-from firstpass.config import get_settings
-from firstpass.db import connect, init_db
-from firstpass.github_fetch import RAW_DIR, Fetcher, GitHubClient, iter_cached_pages
-from firstpass.load import load_and_derive
+from triagist.config import get_settings
+from triagist.db import connect, init_db
+from triagist.github_fetch import RAW_DIR, Fetcher, GitHubClient, iter_cached_pages
+from triagist.load import load_and_derive
 
 
 def auto_since() -> str | None:

@@ -10,8 +10,8 @@ import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from firstpass.config import PROJECT_ROOT
-from firstpass.db import connect
+from triagist.config import PROJECT_ROOT
+from triagist.db import connect
 
 OUT = PROJECT_ROOT / "docs" / "parse_report.md"
 

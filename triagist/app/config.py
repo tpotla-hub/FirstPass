@@ -23,7 +23,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from firstpass.config import DEFAULT_ENV_FILE
+from triagist.config import DEFAULT_ENV_FILE
 
 MODES = ("shadow", "suggest")
 DEFAULT_MODE = "shadow"
@@ -117,7 +117,7 @@ def _placeholder(v: str) -> bool:
 
 def require_complete(cfg: AppConfig) -> None:
     if problems := cfg.problems():
-        raise ConfigError("firstpass cannot start. Missing or invalid settings (set them in your environment "
+        raise ConfigError("Triagist cannot start. Missing or invalid settings (set them in your environment "
                           "or .env; see .env.example and README 'Install on your repo'):\n  - "
                           + "\n  - ".join(problems))
 

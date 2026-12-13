@@ -1,4 +1,4 @@
-"""Policy layer: decides what (if anything) goes into firstpass's single comment on a new issue.
+"""Policy layer: decides what (if anything) goes into Triagist's single comment on a new issue.
 
 Every component is enabled only if its backtest says it is right often enough:
 
@@ -17,7 +17,7 @@ Every component is enabled only if its backtest says it is right often enough:
 - fixed in vX:   only if the fixed-in backtest precision is >= FIXED_MIN_PRECISION;
 - duplicates:    never (results.md: precision at the real duplicate rate is far below 0.5).
 
-If nothing passes, firstpass posts nothing.
+If nothing passes, Triagist posts nothing.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 
-from firstpass.backtest import MERGE, merged_scores
+from triagist.backtest import MERGE, merged_scores
 
 LABEL_MIN_PRECISION = 0.6
 LABEL_MIN_TP = 10

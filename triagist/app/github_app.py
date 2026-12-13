@@ -15,11 +15,11 @@ from datetime import datetime
 import httpx
 import jwt
 
-from firstpass.app.config import PROTECTED_REPOS, AppConfig
+from triagist.app.config import PROTECTED_REPOS, AppConfig
 
 API = "https://api.github.com"
 HEADERS = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
-           "User-Agent": "firstpass-bot"}
+           "User-Agent": "triagist-bot"}
 
 
 class WriteRefused(RuntimeError):
@@ -53,7 +53,7 @@ class InstallationClient:
 
     def post_issue_comment(self, repo: str, number: int, body: str) -> dict:
         if repo.lower() in PROTECTED_REPOS:
-            raise WriteRefused(f"{repo} is read-only for firstpass")
+            raise WriteRefused(f"{repo} is read-only for Triagist")
         if not self.cfg.may_post(repo):
             raise WriteRefused(f"{repo} is not allowlisted in suggest mode")
         r = self.http.post(f"{API}/repos/{repo}/issues/{number}/comments", json={"body": body}, headers=self._h())

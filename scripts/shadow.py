@@ -15,11 +15,11 @@ import json
 import sys
 import time
 
-from firstpass.config import get_settings
-from firstpass.db import connect, init_db
-from firstpass.github_fetch import GitHubClient
-from firstpass.llm import LLM
-from firstpass.shadow import DAILY_CAP_USD, POLL_SECONDS, SHADOW_PURPOSE, Shadow
+from triagist.config import get_settings
+from triagist.db import connect, init_db
+from triagist.github_fetch import GitHubClient
+from triagist.llm import LLM
+from triagist.shadow import DAILY_CAP_USD, POLL_SECONDS, SHADOW_PURPOSE, Shadow
 
 
 def main() -> int:

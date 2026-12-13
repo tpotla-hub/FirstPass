@@ -1,7 +1,7 @@
 """Plain-code derivations: duplicates, fixing PRs, fixing releases, maintainers.
 
 Pure functions over lists of dicts (shaped like the DB rows), so they are unit
-testable without a database. firstpass.load wires them to Postgres.
+testable without a database. triagist.load wires them to Postgres.
 """
 
 from __future__ import annotations

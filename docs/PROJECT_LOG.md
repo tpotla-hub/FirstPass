@@ -1,10 +1,10 @@
-# firstpass: project log
+# triagist: project log
 
 Living document. Updated after every task, before committing.
 
 ## Overview
 
-firstpass is a GitHub issue-triage bot. For each new issue on a target repo it produces a maintainer-facing "first pass":
+Triagist is a GitHub issue-triage bot. For each new issue on a target repo it produces a maintainer-facing "first pass":
 
 - suggested labels
 - likely duplicates (with links)
@@ -41,9 +41,9 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 | 2026-12-10 | Target repo: pymupdf/PyMuPDF | Large labeled history, useful labels, duplicate labels for eval, steady inflow, no existing bot (see Overview). |
 | 2026-12-10 | Local embeddings (no paid embedding API) | Fits the $5 budget; embedding ~2.5k issues locally is cheap and repeatable. |
 | 2026-12-10 | Claude co-author attribution off (`.claude/settings.json` → `attribution.commit/pr = ""`) | Commits and PRs are authored by the project owner alone. |
-| 2026-12-10 | Docker Postgres published on host port **5433** (not 5432) | A pre-existing local Postgres already listens on localhost:5432 and intercepted connections ("role firstpass does not exist"). Moving the container avoids touching the user's existing install. |
+| 2026-12-10 | Docker Postgres published on host port **5433** (not 5432) | A pre-existing local Postgres already listens on localhost:5432 and intercepted connections ("role Triagist does not exist"). Moving the container avoids touching the user's existing install. |
 | 2026-12-10 | Remote `origin` = github.com/tpotla-hub/firstpass; local history built on top of its `main` (MIT LICENSE) | Keep the existing GitHub history; no conflicts since GitHub only had LICENSE. |
-| 2026-12-10 | Flat package layout (`firstpass/`), pytest in a uv `dev` dependency group | Layout as specified; keeps test tooling out of runtime deps. |
+| 2026-12-10 | Flat package layout (`triagist/`), pytest in a uv `dev` dependency group | Layout as specified; keeps test tooling out of runtime deps. |
 | 2026-12-10 | Raw API cache (`data/raw/`, git-ignored) is the source of truth; each load TRUNCATEs and rebuilds all tables in one transaction | Idempotent and simple; the dataset is small (~2.5k issues, 12k comments), so a full reload takes seconds. No merge logic to get wrong. |
 | 2026-12-10 | REST only, GET only (no GraphQL) | The "read-only, GET only" rule. Cost: GitHub's `closingIssuesReferences` (GraphQL) is unavailable, so fix links come from closed-event commit SHAs, PR text and cross-references. |
 | 2026-12-10 | Repo-level comments endpoint instead of per-issue comments; per-issue timeline only for issues (not PRs) | ~125 calls for all 12k comments instead of ~2.5k. Timelines are the bulk of the cost (2,549 calls). |
@@ -54,8 +54,8 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 | 2026-12-10 | "Fixed in release X" comes mainly from the changelog (GitHub release bodies + `changes.txt`), only discussion links excluded; PR-merge → next release as a third source | Fixes in PyMuPDF rarely go through PRs (47 issues with a fixing PR vs 542 with a changelog release). Where both exist they agree 94%. |
 | 2026-12-10 | PR fix regex scans PR title + body, merged PRs only | Titles like "Fix for #1234" are common here; unmerged PRs fix nothing. |
 | 2026-12-10 | Comments on PRs are not stored | Not needed for issue triage yet; keeps the `comments` FK to `issues` strict. |
-| 2026-12-10 | **Label alias map** (`firstpass/labels.py`): `documentation bug`→`documentation issue`, `documentation`→`documentation issue`, `Announcement`→`announcement`, `has test`→`Has a test`, `v1.7`→dropped | The first three are GitHub renames: 100% of their issues now carry the new name with no labeled event for it (`infer_aliases` reproduces this automatically). `has test`/`Has a test` are two live labels with one meaning; the newer name wins. `v1.7` was a 2015 version label with no successor. |
-| 2026-12-10 | **TRIAGE vs LIFECYCLE split** (`firstpass/label_classes.toml`). TRIAGE (12): bug, upstream bug, not a bug, enhancement, enhancement-upstream, question, documentation issue, building, security, announcement, invalid, junk mail. LIFECYCLE (10): example required, Waiting for information, fix developed, Fixed in next release, Has a test, Works in rebased, resolved, postpone, wontfix, duplicate | TRIAGE = what the issue is (knowable from the report); LIFECYCLE = where it is in its life (depends on later events). `not a bug` and `invalid` are judgments about the report, so TRIAGE. `example required`/`Waiting for information` are LIFECYCLE but feed the missing-info check later. Build fails on any unclassified label. |
+| 2026-12-10 | **Label alias map** (`triagist/labels.py`): `documentation bug`→`documentation issue`, `documentation`→`documentation issue`, `Announcement`→`announcement`, `has test`→`Has a test`, `v1.7`→dropped | The first three are GitHub renames: 100% of their issues now carry the new name with no labeled event for it (`infer_aliases` reproduces this automatically). `has test`/`Has a test` are two live labels with one meaning; the newer name wins. `v1.7` was a 2015 version label with no successor. |
+| 2026-12-10 | **TRIAGE vs LIFECYCLE split** (`triagist/label_classes.toml`). TRIAGE (12): bug, upstream bug, not a bug, enhancement, enhancement-upstream, question, documentation issue, building, security, announcement, invalid, junk mail. LIFECYCLE (10): example required, Waiting for information, fix developed, Fixed in next release, Has a test, Works in rebased, resolved, postpone, wontfix, duplicate | TRIAGE = what the issue is (knowable from the report); LIFECYCLE = where it is in its life (depends on later events). `not a bug` and `invalid` are judgments about the report, so TRIAGE. `example required`/`Waiting for information` are LIFECYCLE but feed the missing-info check later. Build fails on any unclassified label. |
 | 2026-12-10 | **Label truth rule**: TRIAGE labels (after aliasing) added by a maintainer within 7 days of creation and still present at creation+7d (net state) → `label_truth` | "Added within 7 days" taken as net state so corrections (`bug` → `not a bug` on day 2) are not truth. Maintainer = derived `maintainers` table (label events carry no association). Median add delay for the 7 predictable labels is ≤0.7 days; 86–100% of adds happen within 7 days. |
 | 2026-12-10 | ~~Template auto-labels are NOT truth (pending)~~ superseded below by the loose rule | Kept for history. |
 | 2026-12-10 | Issue template history fetched from git (commits touching `.github/ISSUE_TEMPLATE`, blobs deduplicated; `issue_templates`) | ~400 issues (2019–2023) use an old Markdown template that no longer exists. 7 distinct structures; when headings tie, the version live at issue creation wins. Cost: ~160 GET calls. |
@@ -76,7 +76,7 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 | 2026-12-11 | `.claude/` untracked and git-ignored (file kept locally) | Local tool settings, not project code. Attribution stays off via the local `.claude/settings.json`; the no-co-author rule is also in `CLAUDE.md`. |
 | 2026-12-11 | **Rolling-origin label eval** replaces the 12-month window: every issue with truth created in [2019-01-01, snapshot − 7 d) is a test case, predicted from data before its `created_at`; pre-2019 truth issues (52) are warm-up only. Scored predictors get a threshold per calendar year, tuned on issues whose truth was final before Jan 1 of that year (macro F1, ties → lower threshold). Slices: all / recent (last 365 d) / post_cutoff (≥ 2026-07-01) | n grows from 84 to 1,558 (loose) / 928 (strict); per-year re-tuning keeps tuning leak-free. |
 | 2026-12-11 | LLM model `claude-haiku-5-5`, prices in `config.LLM_PRICES` (≤100K-token prompts: $0.10 in, $0.125 5-min cache write, $0.01 cache read, $0.50 out per MTok; long-prompt tier above 100K), from Anthropic's models/pricing docs on 2026-12-10 | Cheapest current Claude model; prices are looked up, not guessed. |
-| 2026-12-11 | One gateway `firstpass/llm.py`: disk cache keyed by sha256 of the full request (model + system + user + schema + params) in `data/llm_cache/`; every API attempt logged to `llm_calls` (tokens, cost, latency, ok/error); **hard budget** `LLM_BUDGET_USD` (default 3.00) checked before each call against recorded spend + in-flight reservations + this call's worst case (estimated input × 1.5 at the higher of input/cache-write price + max_tokens output) | A call that could overshoot is refused before it is sent; concurrent workers cannot race past the budget. |
+| 2026-12-11 | One gateway `triagist/llm.py`: disk cache keyed by sha256 of the full request (model + system + user + schema + params) in `data/llm_cache/`; every API attempt logged to `llm_calls` (tokens, cost, latency, ok/error); **hard budget** `LLM_BUDGET_USD` (default 3.00) checked before each call against recorded spend + in-flight reservations + this call's worst case (estimated input × 1.5 at the higher of input/cache-write price + max_tokens output) | A call that could overshoot is refused before it is sent; concurrent workers cannot race past the budget. |
 | 2026-12-11 | Structured output via `output_config.format` json_schema + pydantic validation; one retry on invalid JSON or max_tokens; invalid output is billed and logged but never cached. Effort `low`, adaptive thinking left at the model default; no sampling params (rejected by the model) | Valid JSON by construction; the retry covers truncation. |
 | 2026-12-11 | Fixed system prompt (label descriptions / duplicate rules) sent as a cached system block (`cache_control: ephemeral`) | Labels prompt ≈ 930 tokens, above the 512-token cache minimum; dry run projects $0.73 with caching vs $0.87 without. |
 | 2026-12-11 | Prompts hide issue numbers (neighbours S1.., candidates C1..) | The model may have seen pre-July-2026 PyMuPDF issues in training; numbers would invite recall instead of reasoning. Post-cutoff slice (n=54) is the only memorization-free comparison. |
@@ -88,7 +88,7 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 | 2026-12-11 | Sample-file rule = no PDF attached AND the text refers to a specific file ("this PDF", "my document") | Best of five rules tried (precision 0.28 vs 0.17–0.20); maintainers ask for the file, not for code. |
 | 2026-12-11 | Fixed-in truth = a maintainer comment (30 days) naming a release *published before the issue* ("fixed in", "does not occur with", "upgrade to", release link), or a generic "upgrade to the latest"; sentences about next/future releases skipped | "Fixed in 1.24.10" usually announces the fix for this issue, which is not what the suggestion predicts. |
 | 2026-12-11 | Fixed-in rule = most similar of the hybrid top 5 (as of creation) whose fix release is newer than the reporter's version; variant without a known version also reported | Leak-free via `facts_as_of` (only releases published before the issue). |
-| 2026-12-11 | **Policy** (`firstpass/policy.py`): labels need precision ≥ 0.6 and ≥ 10 correct at their threshold, tuned on issues before snapshot − 365 d and checked on the last year; `upstream bug` folded into `bug`; at most one issue-type label; missing-info fields need precision ≥ 0.25 and a bug-like report; fixed-in needs ≥ 0.6; duplicates never; nothing passes → no comment | Unmerged labels gave held-out precision 0.47 (`bug` drift: 0.29); merged 0.66, one-type 0.68. The 0.25 bar for asks is my choice (the request said "include missing-info asks"): field asks with precision ≈ 0 would put five requests on almost every issue. |
+| 2026-12-11 | **Policy** (`triagist/policy.py`): labels need precision ≥ 0.6 and ≥ 10 correct at their threshold, tuned on issues before snapshot − 365 d and checked on the last year; `upstream bug` folded into `bug`; at most one issue-type label; missing-info fields need precision ≥ 0.25 and a bug-like report; fixed-in needs ≥ 0.6; duplicates never; nothing passes → no comment | Unmerged labels gave held-out precision 0.47 (`bug` drift: 0.29); merged 0.66, one-type 0.68. The 0.25 bar for asks is my choice (the request said "include missing-info asks"): field asks with precision ≈ 0 would put five requests on almost every issue. |
 | 2026-12-11 | Per-issue LLM label scores stored in `results/llm_labels_*.json` (`scores`: numbers only) | Needed to tune policy thresholds on a time split. |
 | 2026-12-11 | **Composer**: the model returns a greeting + one sentence per plan item (L/A/F ids); each sentence validated against its own item's issue numbers, versions and links; questions only in ask items and each ask must name its field; no maintainer/follow-up talk or "label applied" claims; code assembles and adds a fixed footer; invalid twice → post nothing | The free-text version passed a whole-comment fact check but invented asks and claimed actions. |
 | 2026-12-11 | `docs/sample_replies.md` shows the maintainer's reply as a link plus derived facts (asked fields, labels added, outcome); the quoted text goes to `data/sample_replies_full.md` (git-ignored) | Standing rule: no raw issue text in git. |
@@ -115,8 +115,8 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Git repo (`main`), `.gitignore` (ignores `.env`, Python artifacts, `.venv`, `data/`, `.claude/settings.local.json`).
 - `.claude/settings.json` disabling Claude attribution on commits and PRs.
 - `pyproject.toml` (uv, Python ≥3.11) with deps: psycopg[binary], pgvector, httpx, python-dotenv, pydantic; pytest (dev group). `uv.lock` committed.
-- `firstpass/config.py`: pydantic `Settings` loaded from `.env` (GITHUB_TOKEN, DATABASE_URL, TARGET_REPO, default `pymupdf/PyMuPDF`, validated as `owner/name`). Real env vars override `.env`.
-- `firstpass/db.py`: `connect()` (registers pgvector adapter) and idempotent `init_db()` (`CREATE EXTENSION IF NOT EXISTS vector`). No tables yet.
+- `triagist/config.py`: pydantic `Settings` loaded from `.env` (GITHUB_TOKEN, DATABASE_URL, TARGET_REPO, default `pymupdf/PyMuPDF`, validated as `owner/name`). Real env vars override `.env`.
+- `triagist/db.py`: `connect()` (registers pgvector adapter) and idempotent `init_db()` (`CREATE EXTENSION IF NOT EXISTS vector`). No tables yet.
 - `docker/docker-compose.yml`: `pgvector/pgvector:pg16`, named volume `pgdata`, host port 5433 → container 5432, healthcheck.
 - `scripts/check_setup.py`: PASS/FAIL for .env, Postgres, pgvector, GitHub token (`GET /rate_limit`, prints remaining quota).
 - `tests/test_config.py`: 4 tests on config loading with a fake env file.
@@ -126,17 +126,17 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - `uv sync` resolved on Python 3.11.14; `uv run pytest` → 4 passed.
 - `check_setup.py` without `.env` → clean FAIL message, exit code 1.
 - `docker compose up -d` → container `firstpass-db` healthy (OrbStack).
-- First `check_setup.py` run: Postgres FAIL ("role firstpass does not exist") because a local Postgres (PID 912) owns localhost:5432. Fixed by publishing the container on 5433 and updating `DATABASE_URL` in `.env.example` and `.env`.
+- First `check_setup.py` run: Postgres FAIL ("role Triagist does not exist") because a local Postgres (PID 912) owns localhost:5432. Fixed by publishing the container on 5433 and updating `DATABASE_URL` in `.env.example` and `.env`.
 - Second run: all 4 PASS: .env loads; Postgres 16.16; pgvector 1.0.0 (test distance query OK); GitHub token authenticated, core quota 5000/5000.
 
 ### 2026-12-10 — Prompt 2: fetch PyMuPDF history
 
 **Built**
-- `firstpass/schema.sql` (applied idempotently by `init_db()`): `issues`, `pull_requests`, `comments`, `labels`, `issue_labels` (current snapshot), `label_events`, `timeline_events`, `duplicate_links` (+ `target_evidence`), `issue_fixes`, `releases`, `issue_releases`, `maintainers`, `repo_docs`.
-- `firstpass/github_fetch.py`: GET-only `GitHubClient` (core/search rate-limit buckets, sleep until reset below a 300-call reserve, retry with backoff on 5xx, 403/429 secondary limits and network errors; 404 → None). Cached, resumable pagination (each page file stores its `next` URL; atomic writes). Timelines refetched only when the issue's `updated_at` changed. Docs via the contents API.
+- `triagist/schema.sql` (applied idempotently by `init_db()`): `issues`, `pull_requests`, `comments`, `labels`, `issue_labels` (current snapshot), `label_events`, `timeline_events`, `duplicate_links` (+ `target_evidence`), `issue_fixes`, `releases`, `issue_releases`, `maintainers`, `repo_docs`.
+- `triagist/github_fetch.py`: GET-only `GitHubClient` (core/search rate-limit buckets, sleep until reset below a 300-call reserve, retry with backoff on 5xx, 403/429 secondary limits and network errors; 404 → None). Cached, resumable pagination (each page file stores its `next` URL; atomic writes). Timelines refetched only when the issue's `updated_at` changed. Docs via the contents API.
 - `scripts/fetch_history.py`: prints a call estimate first (`--estimate-only` to stop there), then fetches issues+PRs, pulls, comments, labels, releases, docs, timelines; `--since <ts>|auto` for incremental pulls; `--load-only` to rebuild the DB from cache.
-- `firstpass/load.py`: cache → Postgres (NUL bytes stripped) + derivations in one transaction.
-- `firstpass/derive.py` (pure functions): `extract_duplicate_refs`, `extract_fix_refs`, `extract_issue_mentions`, `extract_release_fixed`, `parse_changes_txt`, `compute_maintainers`, `resolve_label_target`, `derive_duplicate_links`, `derive_issue_fixes`, `derive_issue_releases`.
+- `triagist/load.py`: cache → Postgres (NUL bytes stripped) + derivations in one transaction.
+- `triagist/derive.py` (pure functions): `extract_duplicate_refs`, `extract_fix_refs`, `extract_issue_mentions`, `extract_release_fixed`, `parse_changes_txt`, `compute_maintainers`, `resolve_label_target`, `derive_duplicate_links`, `derive_issue_fixes`, `derive_issue_releases`.
 - `scripts/data_report.py` → `docs/data_report.md` (aggregates only).
 - Tests: `tests/test_derive.py` (regex extractors incl. negation/quote/code/discussion-link cases; duplicate, fix and release derivations on `tests/fixtures/mini_repo.json`, synthetic data), `tests/test_github_client.py` (GET-only, bucket tracking, 5xx retry, 404, Link parsing; mocked transport).
 
@@ -161,10 +161,10 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 ### 2026-12-10 — Prompt 3: label truth and parse step
 
 **Built**
-- `firstpass/labels.py` (`LABEL_ALIASES`, `canonical`, `load_label_classes`, `infer_aliases`, `labels_at_triage`), `firstpass/label_classes.toml`.
+- `triagist/labels.py` (`LABEL_ALIASES`, `canonical`, `load_label_classes`, `infer_aliases`, `labels_at_triage`), `triagist/label_classes.toml`.
 - `scripts/build_label_truth.py` → tables `label_truth`, `label_truth_summary`; `docs/label_truth_report.md`.
 - Template history: `Fetcher.fetch_template_history()` (step 5 of `fetch_history.py`), table `issue_templates` (77 blobs → 7 distinct structures).
-- `firstpass/parse.py` (`parse_issue` + extractors: errors/normalization, traceback signature incl. IPython format, versions incl. form fields and old-template config bullets, code blocks, attachments, template match + section status, clean_text), `scripts/parse_issues.py` → `parsed_issues` (2,549 rows in ~2 s, parse_version 5), `scripts/parse_report.py` → `docs/parse_report.md`.
+- `triagist/parse.py` (`parse_issue` + extractors: errors/normalization, traceback signature incl. IPython format, versions incl. form fields and old-template config bullets, code blocks, attachments, template match + section status, clean_text), `scripts/parse_issues.py` → `parsed_issues` (2,549 rows in ~2 s, parse_version 5), `scripts/parse_report.py` → `docs/parse_report.md`.
 - Load now `TRUNCATE ... CASCADE`s (derived tables reference `issues`); `fetch_history.py` prints the rebuild commands.
 
 **Results**
@@ -183,10 +183,10 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 ### 2026-12-10 — Prompt 4: retrieval and leak-free backtest
 
 **Built**
-- Label truth v2: `labels_at_triage(rule="loose"|"strict")`, `is_auto_label`, `labels_as_of` in `firstpass/labels.py`; `label_truth.source`; `label_truth_stats` (per label × rule) replaces `label_truth_summary`; `build_label_truth.py` reports both rules.
-- `firstpass/embed.py`, `scripts/embed_issues.py`: `issue_embeddings` (vector(384) + HNSW cosine index, `fts` tsvector + GIN, model, parse_version, truncated flag). Dependency: `sentence-transformers` (torch 2.15, local).
-- `firstpass/retrieve.py`: `search(conn, issue, k, as_of, mode=vector|keyword|hybrid|error)`, `query_for_text` for new issues, `facts_as_of`, `state_as_of`, `rrf`.
-- `firstpass/backtest.py` + `scripts/run_backtest.py`: predictors template-only, majority-class, kNN (hybrid/vector/keyword); duplicate recall@k/MRR for vector/keyword/hybrid/exact-error; `results/backtest_{loose,strict}.json`; `docs/results.md` (hand-written notes block preserved on regenerate).
+- Label truth v2: `labels_at_triage(rule="loose"|"strict")`, `is_auto_label`, `labels_as_of` in `triagist/labels.py`; `label_truth.source`; `label_truth_stats` (per label × rule) replaces `label_truth_summary`; `build_label_truth.py` reports both rules.
+- `triagist/embed.py`, `scripts/embed_issues.py`: `issue_embeddings` (vector(384) + HNSW cosine index, `fts` tsvector + GIN, model, parse_version, truncated flag). Dependency: `sentence-transformers` (torch 2.15, local).
+- `triagist/retrieve.py`: `search(conn, issue, k, as_of, mode=vector|keyword|hybrid|error)`, `query_for_text` for new issues, `facts_as_of`, `state_as_of`, `rrf`.
+- `triagist/backtest.py` + `scripts/run_backtest.py`: predictors template-only, majority-class, kNN (hybrid/vector/keyword); duplicate recall@k/MRR for vector/keyword/hybrid/exact-error; `results/backtest_{loose,strict}.json`; `docs/results.md` (hand-written notes block preserved on regenerate).
 - README: pipeline steps, Limitations section (current-text-only, small duplicate key, truncation).
 
 **Results** (details and caveats in `docs/results.md`)
@@ -202,9 +202,9 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 ### 2026-12-11 — Rolling-origin eval and LLM gateway
 
 **Built**
-- `firstpass/backtest.py`: rolling-origin label eval (per-year thresholds, threshold curve, slices all/recent/post_cutoff), duplicate-rerank metrics (`dup_flag_metrics`, negatives sampler, base rate), similarity-threshold baseline.
-- `firstpass/llm.py`: budgeted, cached, logged LLM gateway with dry-run cost projection; `llm_calls` table in `schema.sql`; `LLM_MODEL`/`LLM_BUDGET_USD` settings in `config.py`; `ANTHROPIC_API_KEY` in `.env.example`; dependency `anthropic`.
-- `firstpass/llm_tasks.py`: label-classifier and duplicate-rerank prompts, JSON schemas and pydantic output models.
+- `triagist/backtest.py`: rolling-origin label eval (per-year thresholds, threshold curve, slices all/recent/post_cutoff), duplicate-rerank metrics (`dup_flag_metrics`, negatives sampler, base rate), similarity-threshold baseline.
+- `triagist/llm.py`: budgeted, cached, logged LLM gateway with dry-run cost projection; `llm_calls` table in `schema.sql`; `LLM_MODEL`/`LLM_BUDGET_USD` settings in `config.py`; `ANTHROPIC_API_KEY` in `.env.example`; dependency `anthropic`.
+- `triagist/llm_tasks.py`: label-classifier and duplicate-rerank prompts, JSON schemas and pydantic output models.
 - `scripts/run_llm.py`: `--dry-run`, `--pilot N`, `--sample N` (stratified by year), `--tasks`, `--workers`; writes `results/llm_labels_{loose,strict}.json`, `results/llm_duplicates.json`.
 - `scripts/run_backtest.py`: `docs/results.md` generator now merges baseline and LLM results (slice tables, per-label P/R/F1, threshold curves, duplicate rerank, cost/latency).
 - `tests/test_llm.py` (8 tests, fake client, throwaway schema): cost math, cache hit, retry, no caching of invalid output, hard budget, dry run.
@@ -255,9 +255,9 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 ### 2026-12-11 — Missing-info and fixed-in analyzers, policy layer, reply composer
 
 **Built**
-- `firstpass/analyzers.py`: `predict_missing`, `needs_file`, `asked_fields` (truth), `fixed_truth`, `suggest_fixed`, `vkey`; `scripts/run_analyzers.py` → `results/analyzers.json` ($0).
-- `firstpass/policy.py`: `build_config` (per-label thresholds on a time split, merged bug labels, component switches from backtest precision), `decide` → `Plan`.
-- `firstpass/llm_tasks.py`: per-item composer prompt, `ComposeOutput` validation and assembly, `FOOTER`.
+- `triagist/analyzers.py`: `predict_missing`, `needs_file`, `asked_fields` (truth), `fixed_truth`, `suggest_fixed`, `vkey`; `scripts/run_analyzers.py` → `results/analyzers.json` ($0).
+- `triagist/policy.py`: `build_config` (per-label thresholds on a time split, merged bug labels, component switches from backtest precision), `decide` → `Plan`.
+- `triagist/llm_tasks.py`: per-item composer prompt, `ComposeOutput` validation and assembly, `FOOTER`.
 - `scripts/compose_replies.py`: policy config (`results/policy.json`), held-out policy simulation, 30 recent issues → `results/replies.json`, `docs/sample_replies.md`, `data/sample_replies_full.md`.
 - `run_backtest.write_doc`: missing-info, fixed-in, policy and composer sections; cost rows for the replies.
 - Tests: 129 (`tests/test_analyzers.py`: truth patterns, release-before-issue rule, policy merging and silence, composer rejects invented issues/versions/asks/actions).
@@ -273,13 +273,13 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 ### 2026-12-11 — Shadow mode and dashboard
 
 **Built**
-- Reply wording: footer is now "<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>"; the issue type is phrased tentatively ("This may be a bug report"). Sample replies regenerated ($0.0020).
-- `firstpass/shadow.py` + `scripts/shadow.py`: poller (every 10 min, or `--once`).
+- Reply wording: footer is now "<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>"; the issue type is phrased tentatively ("This may be a bug report"). Sample replies regenerated ($0.0020).
+- `triagist/shadow.py` + `scripts/shadow.py`: poller (every 10 min, or `--once`).
   - Lists issues with `since=` + `If-None-Match`/`If-Modified-Since` (304 = no rate-limit cost). Refreshes the timeline of updated issues, then parses and embeds.
   - Predicts each new issue with the full pipeline as of its `created_at`. Stores the plan and draft in `shadow_predictions`; nothing is posted.
 - `shadow_outcomes`: first maintainer reply (+ what it asked for), TRIAGE labels within 7 days, labels added, state/close reason.
 - `shadow_scores`: scored once a maintainer acts, or after 7 days (provisional until day 7, then final). Same rules as results.md: merged `upstream bug`→`bug`; an ask counts if the first maintainer reply asked for it.
-- `firstpass/llm.py`: optional daily cap scoped by purpose prefix. Shadow calls are tagged `shadow_*` and capped at $0.05/UTC day; at the cap, prediction stops for that issue (fail closed, retried next run).
+- `triagist/llm.py`: optional daily cap scoped by purpose prefix. Shadow calls are tagged `shadow_*` and capped at $0.05/UTC day; at the cap, prediction stops for that issue (fail closed, retried next run).
 - `GitHubClient.get` accepts conditional headers and returns 304s.
 - `app/dashboard.py` (Streamlit, light theme): status pills, KPI row, and four tabs: live feed (draft next to maintainer actions with ✓/✗ per suggestion), shadow vs backtest, backtest tables from `results/*.json`, and cost (budget and daily-cap bars, spend by day and purpose).
 - README: how to run shadow mode locally, with the shadow, backtest and cost screenshots. Screenshots in `docs/img/` (tabs without issue text only; the live-feed screenshot has issue titles and stays in `data/img/`).
@@ -289,10 +289,10 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 
 **Running shadow numbers** (10 scored, 4 final; very small): label precision 1/2, ask precision 1/4 (backtest 0.28), comments on 9/10 (backtest 79/84). Only 3/10 issues got a type label from a maintainer within the window.
 
-### 2026-12-13 — GitHub App (firstpass-bot)
+### 2026-12-13 — GitHub App (triagist-bot)
 
 **Built**
-- `firstpass/app/`:
+- `triagist/app/`:
   - `server.py`: FastAPI, `POST /webhook` and `GET /healthz`, run with `uvicorn --factory`.
   - `handler.py`: the safety rails.
   - `pipeline.py`: the shadow pipeline for issues that are not in the knowledge-base DB.
@@ -324,7 +324,7 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 
 **Why**: sandbox #1 (crash opening a password-protected PDF, a real bug) got "This may be expected behaviour rather than a bug". `not a bug` passed the policy at 0.55 with tuning precision 0.62 (130/209), right at the 0.6 bar, and was right 2/4 on held-out issues.
 
-**Change** (`firstpass/policy.py`): labels that dismiss a report (`DISMISSIVE` = not a bug, invalid) need tuning precision >= 0.8 **and** a 90% Wilson lower bound >= 0.6 (plus >= 10 correct); otherwise they are never suggested. Chosen on the tuning issues only; the held-out set is only reported. Tuning table for `not a bug`: 0.55 → 0.62, 0.60 → 0.65, **0.65 → 0.83 (38/46, lower bound 0.72)**, 0.75 → 0.84 (21/25). `invalid` never reaches it (already off).
+**Change** (`triagist/policy.py`): labels that dismiss a report (`DISMISSIVE` = not a bug, invalid) need tuning precision >= 0.8 **and** a 90% Wilson lower bound >= 0.6 (plus >= 10 correct); otherwise they are never suggested. Chosen on the tuning issues only; the held-out set is only reported. Tuning table for `not a bug`: 0.55 → 0.62, 0.60 → 0.65, **0.65 → 0.83 (38/46, lower bound 0.72)**, 0.75 → 0.84 (21/25). `invalid` never reaches it (already off).
 
 **Before → after** (held out = 84 issues from the last 12 months):
 
@@ -370,7 +370,7 @@ Sandbox #5–#7 (redaction rects on rotated pages, DocMDP signatures with saveIn
 - non-numeric App ID; key file missing or not a PEM; secret shorter than 16 characters;
 - empty `ALLOWED_REPOS`; `.env.example` placeholders left in.
 
-The message never contains secret values. The app no longer needs `GITHUB_TOKEN` (it read TARGET_REPO via `get_settings`). Before, a missing Anthropic key only showed up at the first issue, as a silent pipeline error. `firstpass.app.check` uses the same checks.
+The message never contains secret values. The app no longer needs `GITHUB_TOKEN` (it read TARGET_REPO via `get_settings`). Before, a missing Anthropic key only showed up at the first issue, as a silent pipeline error. `triagist.app.check` uses the same checks.
 
 **`.env.example`**: `<placeholder>` values only, grouped by purpose; a test enforces that.
 
@@ -385,6 +385,25 @@ Tests: 160.
 ### 2026-12-13 — CLAUDE.md is local only
 
 `CLAUDE.md` (working rules for Claude Code) removed from the repository with `git rm --cached` and added to `.gitignore`; the file stays on the owner's machine and still applies locally. It remains in past commits (dd3ec8a … 8baf771); history not rewritten. It holds no secrets.
+
+### 2026-12-13 — Renamed firstpass → Triagist
+
+**Name check** (anonymous/read-only GETs): `triagist` free on PyPI (`triagist`, `triagist-bot`) and as a GitHub App name (`triagist`, `triagist-bot`); no GitHub repository named `triagist` (two unrelated ones contain it: `khujta-triagista`, 0★; `triagist-mobile-app`, 1★, 2023). A GitHub *account* named `triagist` exists. `triagent` was rejected first: taken on PyPI by a Claude-powered Azure DevOps CLI, and a GitHub App "TriAgent" exists.
+
+**Rename**:
+- Package `firstpass/` → `triagist/` (`git mv`); imports, `python -m triagist.app.check`, `uvicorn --factory triagist.app.server:create_app`; pyproject name `triagist`.
+- "Triagist" in prose (README, docs, docstrings, dashboard, error messages, CLAUDE.md). Earlier log entries now use the new name too, except the original-remote row.
+- Footer: "Automated suggestions by Triagist; please ignore if not helpful."; User-Agents `triagist-bot` / `triagist-readonly-fetcher`; logger `triagist.app`.
+
+**Kept on purpose** (behaviour and local setup unchanged):
+- Docker Compose project, container `firstpass-db`, Postgres user/password/database `firstpass`, and so the default `DATABASE_URL`: renaming the Compose project would start an empty volume.
+- The real sandbox repo name `tpotla-hub/FirstPass-Sandbox`.
+- Hidden comment marker: new comments carry `<!-- triagist -->`; `<!-- firstpass -->` is still recognised (`LEGACY_MARKERS`), so the 7 existing sandbox comments still block a second comment. Test added.
+
+**Behaviour check**:
+- Label prompts byte-identical (cache keys for 3 shadow issues unchanged); `results/policy.json` byte-identical; held-out policy unchanged (51/75 = 0.68, comments on 77/84). `PIPELINE_VERSION` unchanged, so shadow predictions still match.
+- The composer system prompt names the product, so its cache keys changed. The 30 sample replies were regenerated ($0.0025): all 30 plans identical, 15 replies word-for-word identical, 11 differ only in the greeting, 4 only in the sample-file phrasing; 0 validation failures.
+- Tests: 161.
 
 ## Open questions / next steps
 

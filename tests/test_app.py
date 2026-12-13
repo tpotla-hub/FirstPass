@@ -13,16 +13,16 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from firstpass.app.config import AppConfig, ConfigError, load_app_config, require_complete
-from firstpass.app.github_app import InstallationClient, WriteRefused
-from firstpass.app.handler import Handler
-from firstpass.app.pipeline import MARKER, Draft, comment_body, qualify_refs
-from firstpass.app.server import create_app, verify_signature
-from firstpass.config import get_settings
-from firstpass.db import connect
+from triagist.app.config import AppConfig, ConfigError, load_app_config, require_complete
+from triagist.app.github_app import InstallationClient, WriteRefused
+from triagist.app.handler import Handler
+from triagist.app.pipeline import MARKER, Draft, comment_body, qualify_refs
+from triagist.app.server import create_app, verify_signature
+from triagist.config import get_settings
+from triagist.db import connect
 
 SECRET = "test-secret"
-SANDBOX = "example-org/firstpass-sandbox"
+SANDBOX = "example-org/triagist-sandbox"
 
 
 def cfg(mode: str | None = "suggest", allowed=(SANDBOX,)) -> AppConfig:
@@ -102,7 +102,7 @@ def db():
 def make(db, mode="suggest", gh=None, pipe=None, allowed=(SANDBOX,)):
     gh, pipe = gh or FakeGitHub(), pipe or FakePipeline()
     c = cfg(mode, allowed)
-    h = Handler(c, connect=db, github=gh, pipeline=pipe, bot_login="firstpass-bot[bot]", log=lambda *_: None)
+    h = Handler(c, connect=db, github=gh, pipeline=pipe, bot_login="triagist-bot[bot]", log=lambda *_: None)
     return TestClient(create_app(c, h)), gh, pipe, h
 
 
@@ -165,7 +165,7 @@ def test_event_from_other_repo_is_ignored(db):
 
 def test_allowlist_is_case_insensitive(db):
     client, gh, *_ = make(db)
-    deliver(client, payload(repo="Example-Org/FirstPass-Sandbox"))
+    deliver(client, payload(repo="Example-Org/Triagist-Sandbox"))
     assert len(gh.posted) == 1
 
 
@@ -211,13 +211,20 @@ def test_redelivery_with_same_id_is_dropped(db):
 
 
 def test_existing_comment_from_the_app_blocks_posting(db):
-    for existing in ([dict(user=dict(login="firstpass-bot[bot]"), body="hello")],
+    for existing in ([dict(user=dict(login="triagist-bot[bot]"), body="hello")],
                      [dict(user=dict(login="someone"), body="old\n" + MARKER)]):
         gh = FakeGitHub(existing)
         client, *_ = make(db, gh=gh)
         deliver(client, payload(n=len(existing[0]["body"])))
         assert gh.posted == []
     assert {r[3] for r in rows(db)} == {"already_commented"}
+
+
+def test_comments_posted_before_the_rename_still_count_as_ours(db):
+    gh = FakeGitHub([dict(user=dict(login="someone"), body="old comment\n<!-- firstpass -->")])
+    client, *_ = make(db, gh=gh)
+    deliver(client, payload(n=30))
+    assert gh.posted == [] and [r[3] for r in rows(db)] == ["already_commented"]
 
 
 def test_human_comments_do_not_block(db):
@@ -271,8 +278,8 @@ def test_suggest_mode_stays_silent_when_policy_passes_nothing(db):
 
 
 def test_handler_has_no_label_close_or_edit_paths():
-    import firstpass.app.github_app as g
-    import firstpass.app.handler as h
+    import triagist.app.github_app as g
+    import triagist.app.handler as h
     src = Path(g.__file__).read_text() + Path(h.__file__).read_text()
     for verb in (".patch(", ".put(", ".delete(", "/labels", "/lock", "/assignees", '"state"'):
         assert verb not in src
@@ -360,7 +367,7 @@ def test_startup_error_never_contains_secret_values(clean_env, tmp_path):
 
 
 def test_env_example_has_placeholders_only():
-    from firstpass.config import PROJECT_ROOT
+    from triagist.config import PROJECT_ROOT
     text = (PROJECT_ROOT / ".env.example").read_text()
     for line in text.splitlines():
         line = line.lstrip("# ").strip()

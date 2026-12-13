@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from firstpass import derive
+from triagist import derive
 
 REPO = "owner/repo"
 FIX = json.loads((Path(__file__).parent / "fixtures" / "mini_repo.json").read_text())

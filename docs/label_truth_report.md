@@ -8,7 +8,7 @@ Generated 2026-12-10 23:29 UTC by `scripts/build_label_truth.py`. Aggregates onl
 - **strict**: only labels a maintainer added within the window (the Prompt 3 rule).
 - Maintainers = the derived `maintainers` table. All 993 non-maintainer label events are template auto-labels.
 
-## Alias map (`firstpass/labels.py`)
+## Alias map (`triagist/labels.py`)
 
 | Old name | Canonical |
 |---|---|
@@ -29,7 +29,7 @@ Automatic rename inference (labels in events that no longer exist; share of thei
 
 `has test` → `Has a test` is a manual merge (both labels still exist).
 
-## Classes (`firstpass/label_classes.toml`)
+## Classes (`triagist/label_classes.toml`)
 
 - TRIAGE: `announcement`, `bug`, `building`, `documentation issue`, `enhancement`, `enhancement-upstream`, `invalid`, `junk mail`, `not a bug`, `question`, `security`, `upstream bug`
 - LIFECYCLE: `Fixed in next release`, `Has a test`, `Waiting for information`, `Works in rebased`, `duplicate`, `example required`, `fix developed`, `postpone`, `resolved`, `wontfix`

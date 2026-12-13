@@ -3,7 +3,7 @@ import os
 import pytest
 from pydantic import ValidationError
 
-from firstpass.config import load_settings
+from triagist.config import load_settings
 
 KEYS = ("GITHUB_TOKEN", "DATABASE_URL", "TARGET_REPO")
 

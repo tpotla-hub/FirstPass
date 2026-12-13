@@ -1,4 +1,4 @@
-"""firstpass dashboard: shadow-mode live feed, running precision vs the backtest, backtest tables, cost.
+"""Triagist dashboard: shadow-mode live feed, running precision vs the backtest, backtest tables, cost.
 
   uv run streamlit run app/dashboard.py
 
@@ -14,15 +14,15 @@ from html import escape
 import pandas as pd
 import streamlit as st
 
-from firstpass.config import PROJECT_ROOT, get_settings
-from firstpass.db import connect
-from firstpass.shadow import DAILY_CAP_USD, PIPELINE_VERSION, SHADOW_PURPOSE, summarize
+from triagist.config import PROJECT_ROOT, get_settings
+from triagist.db import connect
+from triagist.shadow import DAILY_CAP_USD, PIPELINE_VERSION, SHADOW_PURPOSE, summarize
 
 RESULTS = PROJECT_ROOT / "results"
 REPO = get_settings().target_repo
 ISSUE_URL = f"https://github.com/{REPO}/issues/"
 
-st.set_page_config(page_title="firstpass · shadow mode", page_icon="📮", layout="wide")
+st.set_page_config(page_title="Triagist · shadow mode", page_icon="📮", layout="wide")
 
 st.markdown("""
 <style>
@@ -120,7 +120,7 @@ analyzers = results("analyzers.json")
 # Header
 # --------------------------------------------------------------------------
 
-st.title("firstpass")
+st.title("Triagist")
 st.markdown(f'<div class="fp-sub">A read-only triage assistant for <a href="https://github.com/{REPO}">{REPO}</a>. '
             "It reads every new issue, drafts the first-pass comment a maintainer might want (labels, missing "
             "information), and <b>never posts</b>: in shadow mode each draft is compared with what the maintainers "
@@ -344,5 +344,5 @@ with tab_cost:
         with b:
             st.markdown("**By purpose**")
             st.dataframe(by_purpose, hide_index=True, use_container_width=True)
-    st.caption("Every call goes through firstpass/llm.py: disk cache, logged to llm_calls, refused before sending "
+    st.caption("Every call goes through triagist/llm.py: disk cache, logged to llm_calls, refused before sending "
                "if it could exceed the project budget or the daily shadow cap. Model: claude-haiku-5-5.")

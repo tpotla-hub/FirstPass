@@ -4,8 +4,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from firstpass import parse
-from firstpass.parse import normalize_error as norm
+from triagist import parse
+from triagist.parse import normalize_error as norm
 
 UTC = timezone.utc
 

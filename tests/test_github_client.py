@@ -2,7 +2,7 @@
 
 import httpx
 
-from firstpass.github_fetch import GitHubClient, next_link
+from triagist.github_fetch import GitHubClient, next_link
 
 
 def _client(handler):

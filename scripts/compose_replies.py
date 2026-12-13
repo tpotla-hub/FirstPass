@@ -7,7 +7,7 @@
 1. Builds the policy config (results/policy.json) from the backtest results. Label thresholds are tuned
    on issues filed more than 12 months before the snapshot and checked on the last 12 months.
 2. Runs the policy on the held-out recent eval issues (cached label scores) to measure how often
-   firstpass would comment and how often its suggested labels are right.
+   Triagist would comment and how often its suggested labels are right.
 3. For the N most recent issues that got a maintainer reply: label call (Haiku, cached if already in the
    eval), missing-info and fixed-in analyzers, policy decision, and, if anything passes, the composer
    call. Everything uses only data from before each issue's creation.
@@ -27,15 +27,15 @@ from datetime import timedelta
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from run_llm import call_stats, run_calls  # noqa: E402
 
-from firstpass.analyzers import (FIELD_NAMES, asked_fields, fixed_truth, maintainer_comments, parsed_rows,  # noqa: E402
+from triagist.analyzers import (FIELD_NAMES, asked_fields, fixed_truth, maintainer_comments, parsed_rows,  # noqa: E402
                                  predict_missing, release_dates, suggest_fixed)
-from firstpass.backtest import MERGE, TRUTH_DAYS, base_config, load_data  # noqa: E402
-from firstpass.config import PROJECT_ROOT, get_settings  # noqa: E402
-from firstpass.db import connect  # noqa: E402
-from firstpass.llm import LLM  # noqa: E402
-from firstpass.llm_tasks import FOOTER, ComposeOutput, LabelOutput, compose_request, label_request  # noqa: E402
-from firstpass.policy import Plan, build_config, decide, label_evidence  # noqa: E402
-from firstpass.retrieve import search  # noqa: E402
+from triagist.backtest import MERGE, TRUTH_DAYS, base_config, load_data  # noqa: E402
+from triagist.config import PROJECT_ROOT, get_settings  # noqa: E402
+from triagist.db import connect  # noqa: E402
+from triagist.llm import LLM  # noqa: E402
+from triagist.llm_tasks import FOOTER, ComposeOutput, LabelOutput, compose_request, label_request  # noqa: E402
+from triagist.policy import Plan, build_config, decide, label_evidence  # noqa: E402
+from triagist.retrieve import search  # noqa: E402
 
 RESULTS = PROJECT_ROOT / "results"
 DOC = PROJECT_ROOT / "docs" / "sample_replies.md"
@@ -183,11 +183,11 @@ def main() -> int:
             else:
                 L.append("")
             if r["reply"]:
-                L += ["**firstpass would post:**\n", "\n".join("> " + x for x in r["reply"].splitlines()), ""]
+                L += ["**Triagist would post:**\n", "\n".join("> " + x for x in r["reply"].splitlines()), ""]
             elif r["reply_error"]:
-                L += [f"**firstpass would post nothing** (composer output failed validation: {r['reply_error']}).\n"]
+                L += [f"**Triagist would post nothing** (composer output failed validation: {r['reply_error']}).\n"]
             else:
-                L += ["**firstpass would post nothing** (no component passed the policy).\n"]
+                L += ["**Triagist would post nothing** (no component passed the policy).\n"]
             did = [f"asked for {', '.join(m['asked'])}" if m["asked"] else "no ask for information",
                    f"labels {', '.join(f'`{x}`' for x in m['labels_added'])}" if m["labels_added"] else "no labels",
                    {"specific": "pointed to an earlier release", "generic": "suggested upgrading"}.get(

@@ -7,7 +7,7 @@ from pathlib import Path
 import psycopg
 from pgvector.psycopg import register_vector
 
-from firstpass.config import get_settings
+from triagist.config import get_settings
 
 SCHEMA_FILE = Path(__file__).with_name("schema.sql")
 

@@ -1,5 +1,5 @@
 [project]
-name = "firstpass"
+name = "triagist"
 version = "0.1.0"
 description = "Read-only GitHub issue-triage bot: labels, duplicates, missing info and grounded draft replies."
 authors = [

@@ -1,4 +1,4 @@
--- firstpass schema. Idempotent: applied by firstpass.db.init_db() on every run.
+-- Triagist schema. Idempotent: applied by triagist.db.init_db() on every run.
 -- Every row that describes something happening carries a timestamp, so the
 -- backtest can reconstruct "what was known at time T".
 
@@ -133,7 +133,7 @@ CREATE TABLE IF NOT EXISTS issue_releases (
     PRIMARY KEY (issue_number, release_tag, source)
 );
 
--- Who counts as a maintainer (derived; see firstpass/derive.py).
+-- Who counts as a maintainer (derived; see triagist/derive.py).
 CREATE TABLE IF NOT EXISTS maintainers (
     login  text PRIMARY KEY,
     reason text NOT NULL
@@ -157,7 +157,7 @@ CREATE TABLE IF NOT EXISTS issue_templates (
     last_seen_at  timestamptz
 );
 
--- Ground-truth triage labels at creation + window_days (see firstpass/labels.py).
+-- Ground-truth triage labels at creation + window_days (see triagist/labels.py).
 -- Rows are the LOOSE rule; source='maintainer' rows alone are the STRICT rule
 -- (strict is a subset of loose by construction).
 CREATE TABLE IF NOT EXISTS label_truth (

@@ -33,8 +33,8 @@ from typing import TypeVar
 import anthropic
 from pydantic import BaseModel, ValidationError
 
-from firstpass.config import LLM_PRICES, PROJECT_ROOT, llm_settings
-from firstpass.db import connect
+from triagist.config import LLM_PRICES, PROJECT_ROOT, llm_settings
+from triagist.db import connect
 
 CACHE_DIR = PROJECT_ROOT / "data" / "llm_cache"
 # Characters per token used for dry-run estimates. Conservative for English +

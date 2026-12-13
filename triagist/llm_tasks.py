@@ -15,7 +15,7 @@ from typing import Literal
 import psycopg
 from pydantic import BaseModel, Field, ValidationInfo, field_validator, model_validator
 
-from firstpass.llm import Request
+from triagist.llm import Request
 
 ISSUE_CHARS_LABELS = 6000
 ISSUE_CHARS_DUPS = 4000
@@ -252,8 +252,8 @@ def dup_request(conn: psycopg.Connection, number: int, candidates) -> Request:
 # Reply composer
 # --------------------------------------------------------------------------
 
-COMPOSE_SYSTEM = """You write the text of firstpass's single comment on a new GitHub issue in the PyMuPDF repository.
-firstpass is an automated triage assistant running in shadow mode; a maintainer always follows up.
+COMPOSE_SYSTEM = """You write the text of Triagist's single comment on a new GitHub issue in the PyMuPDF repository.
+Triagist is an automated triage assistant running in shadow mode; a maintainer always follows up.
 
 You get a PLAN: a list of items, each with an id and the only facts you may use for it. Return:
 - "greeting": one short thank-you sentence (no question, no promise);
@@ -362,7 +362,7 @@ class ComposeOutput(BaseModel):
 LABEL_PHRASES = {"bug": "a bug report", "enhancement": "a feature request", "question": "a usage question",
                  "not a bug": "expected behaviour rather than a bug", "documentation issue": "a documentation issue",
                  "invalid": "not a valid PyMuPDF report"}
-FOOTER = "\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>"
+FOOTER = "\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>"
 
 
 def release_url(repo: str, tag: str) -> str:

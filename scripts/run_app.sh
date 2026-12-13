@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the firstpass GitHub App locally: Postgres, a config check, smee.io forwarding, the webhook server.
+# Run the Triagist GitHub App locally: Postgres, a config check, smee.io forwarding, the webhook server.
 #
 #   scripts/run_app.sh            # PORT=8000 by default
 #
@@ -16,12 +16,12 @@ if [ -z "$SMEE_URL" ]; then
 fi
 
 docker compose -f docker/docker-compose.yml up -d
-uv run python -c "from firstpass.db import init_db; init_db()"
-uv run python -m firstpass.app.check
+uv run python -c "from triagist.db import init_db; init_db()"
+uv run python -m triagist.app.check
 
 # smee.io receives GitHub's webhooks and forwards them to this machine (signature header included).
 npx --yes smee-client --url "$SMEE_URL" --target "http://127.0.0.1:${PORT}/webhook" &
 SMEE_PID=$!
 trap 'kill "$SMEE_PID" 2>/dev/null || true' EXIT
 
-uv run uvicorn --factory firstpass.app.server:create_app --host 127.0.0.1 --port "$PORT"
+uv run uvicorn --factory triagist.app.server:create_app --host 127.0.0.1 --port "$PORT"

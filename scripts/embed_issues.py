@@ -10,8 +10,8 @@ import argparse
 import sys
 import time
 
-from firstpass.db import connect, init_db
-from firstpass.embed import MODEL_NAME, embed_texts, max_tokens, token_lengths
+from triagist.db import connect, init_db
+from triagist.embed import MODEL_NAME, embed_texts, max_tokens, token_lengths
 
 FTS_SQL = """
 UPDATE issue_embeddings e SET fts =

@@ -2,7 +2,7 @@
 
 from datetime import datetime, timedelta, timezone
 
-from firstpass import labels
+from triagist import labels
 
 T0 = datetime(2024, 1, 1, tzinfo=timezone.utc)
 CLASSES = {"bug": "TRIAGE", "not a bug": "TRIAGE", "documentation issue": "TRIAGE",

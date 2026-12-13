@@ -1,6 +1,6 @@
-"""firstpass GitHub App webhook server (FastAPI).
+"""Triagist GitHub App webhook server (FastAPI).
 
-  uv run uvicorn --factory firstpass.app.server:create_app --port 8000
+  uv run uvicorn --factory triagist.app.server:create_app --port 8000
 
 POST /webhook  GitHub deliveries. Every request must carry a valid X-Hub-Signature-256
                (HMAC-SHA256 of the raw body with GITHUB_WEBHOOK_SECRET); otherwise 401.
@@ -19,10 +19,10 @@ import logging
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from firstpass.app.config import AppConfig, load_app_config, require_complete
-from firstpass.app.handler import Handler
+from triagist.app.config import AppConfig, load_app_config, require_complete
+from triagist.app.handler import Handler
 
-log = logging.getLogger("firstpass.app")
+log = logging.getLogger("triagist.app")
 
 
 def verify_signature(secret: str | None, body: bytes, header: str | None) -> bool:
@@ -33,10 +33,10 @@ def verify_signature(secret: str | None, body: bytes, header: str | None) -> boo
 
 
 def default_handler(cfg: AppConfig) -> Handler:
-    from firstpass.app.github_app import GitHubApp
-    from firstpass.app.pipeline import APP_PURPOSE, Pipeline
-    from firstpass.db import connect
-    from firstpass.llm import LLM
+    from triagist.app.github_app import GitHubApp
+    from triagist.app.pipeline import APP_PURPOSE, Pipeline
+    from triagist.db import connect
+    from triagist.llm import LLM
 
     gh = GitHubApp(cfg)
     slug = gh.get_app()["slug"]          # fails here if the App ID and private key don't match
@@ -53,7 +53,7 @@ def create_app(cfg: AppConfig | None = None, handler: Handler | None = None) -> 
     if handler is None:                  # real startup (tests inject a handler): every key must be present
         require_complete(cfg)
         handler = default_handler(cfg)
-    app = FastAPI(title="firstpass-bot", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="triagist-bot", docs_url=None, redoc_url=None, openapi_url=None)
 
     @app.get("/healthz")
     def healthz():

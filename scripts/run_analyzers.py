@@ -15,13 +15,13 @@ import sys
 import time
 from datetime import timedelta
 
-from firstpass.analyzers import (FIELD_NAMES, MISSING_FIELDS, TRUTH_DAYS_COMMENTS, asked_fields, fixed_truth,
+from triagist.analyzers import (FIELD_NAMES, MISSING_FIELDS, TRUTH_DAYS_COMMENTS, asked_fields, fixed_truth,
                                  lifecycle_asks, maintainer_comments, needs_file, parsed_rows, predict_missing,
                                  release_dates, suggest_fixed)
-from firstpass.backtest import ROLLING_START, base_config, load_data
-from firstpass.config import PROJECT_ROOT
-from firstpass.db import connect
-from firstpass.retrieve import search
+from triagist.backtest import ROLLING_START, base_config, load_data
+from triagist.config import PROJECT_ROOT
+from triagist.db import connect
+from triagist.retrieve import search
 
 RESULTS = PROJECT_ROOT / "results"
 

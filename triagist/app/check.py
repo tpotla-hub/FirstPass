@@ -1,6 +1,6 @@
 """Check the GitHub App setup without printing any secret.
 
-  uv run python -m firstpass.app.check
+  uv run python -m triagist.app.check
 
 Prints: which settings are present, the App's slug/permissions/events (GET /app), where it is
 installed and which repositories each installation can see. Exits non-zero on a problem.
@@ -13,8 +13,8 @@ import sys
 
 import httpx
 
-from firstpass.app.config import ConfigError, load_app_config
-from firstpass.app.github_app import API, HEADERS, GitHubApp
+from triagist.app.config import ConfigError, load_app_config
+from triagist.app.github_app import API, HEADERS, GitHubApp
 
 WANT_PERMS = {"issues": "write", "metadata": "read"}
 

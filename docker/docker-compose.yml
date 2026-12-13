@@ -1,3 +1,5 @@
+# Internal names keep the project's original name "firstpass": renaming the Compose project, database or
+# user would start an empty database (new volume). Only these infrastructure names are unchanged.
 name: firstpass
 
 services:

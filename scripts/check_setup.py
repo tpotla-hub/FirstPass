@@ -6,8 +6,8 @@ import sys
 
 import httpx
 
-from firstpass.config import DEFAULT_ENV_FILE, Settings, load_settings
-from firstpass.db import connect, init_db
+from triagist.config import DEFAULT_ENV_FILE, Settings, load_settings
+from triagist.db import connect, init_db
 
 results: list[tuple[str, bool, str]] = []
 
@@ -65,7 +65,7 @@ def check_github(s: Settings) -> None:
                 "Authorization": f"Bearer {s.github_token}",
                 "Accept": "application/vnd.github+json",
                 "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "firstpass-setup-check",
+                "User-Agent": "triagist-setup-check",
             },
             timeout=15,
         )

@@ -5,7 +5,7 @@
 # LIFECYCLE = describes WHERE the issue is in its life (waiting, fixed, closed
 #             because...). Depends on later events; never used as triage truth.
 #
-# Names are the canonical names after LABEL_ALIASES (firstpass/labels.py).
+# Names are the canonical names after LABEL_ALIASES (triagist/labels.py).
 # Every label in the repo must appear in exactly one list (enforced by tests and
 # by build_label_truth.py, which fails on unclassified labels).
 

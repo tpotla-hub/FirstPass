@@ -12,8 +12,8 @@ from pathlib import Path
 
 import psycopg
 
-from firstpass import derive
-from firstpass.github_fetch import RAW_DIR, iter_cached_pages
+from triagist import derive
+from triagist.github_fetch import RAW_DIR, iter_cached_pages
 
 # Timeline events stored elsewhere or not needed.
 _SKIP_EVENTS = {"commented", "committed", "reviewed", "line-commented", "commit-commented",
