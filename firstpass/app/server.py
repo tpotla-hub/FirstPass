@@ -19,7 +19,7 @@ import logging
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from firstpass.app.config import AppConfig, load_app_config
+from firstpass.app.config import AppConfig, load_app_config, require_complete
 from firstpass.app.handler import Handler
 
 log = logging.getLogger("firstpass.app")
@@ -39,9 +39,9 @@ def default_handler(cfg: AppConfig) -> Handler:
     from firstpass.llm import LLM
 
     gh = GitHubApp(cfg)
-    slug = gh.get_app()["slug"]
-    llm = LLM(daily_cap_usd=cfg.daily_cap_usd, daily_cap_prefix=APP_PURPOSE)
-    return Handler(cfg, connect=connect, github=gh, pipeline=Pipeline(cfg.kb_repo, llm),
+    slug = gh.get_app()["slug"]          # fails here if the App ID and private key don't match
+    llm = LLM(daily_cap_usd=cfg.daily_cap_usd, daily_cap_prefix=APP_PURPOSE, database_url=cfg.database_url)
+    return Handler(cfg, connect=lambda: connect(cfg.database_url), github=gh, pipeline=Pipeline(cfg.kb_repo, llm),
                    bot_login=f"{slug}[bot]", log=log.info)
 
 
@@ -50,7 +50,9 @@ def create_app(cfg: AppConfig | None = None, handler: Handler | None = None) -> 
     cfg = cfg or load_app_config()
     if not cfg.webhook_secret:
         raise RuntimeError("GITHUB_WEBHOOK_SECRET is not set; refusing to start")
-    handler = handler or default_handler(cfg)
+    if handler is None:                  # real startup (tests inject a handler): every key must be present
+        require_complete(cfg)
+        handler = default_handler(cfg)
     app = FastAPI(title="firstpass-bot", docs_url=None, redoc_url=None, openapi_url=None)
 
     @app.get("/healthz")

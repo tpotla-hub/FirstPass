@@ -355,6 +355,33 @@ Sandbox #5–#7 (redaction rects on rotated pages, DocMDP signatures with saveIn
 
 **README**: new intro (no longer claims it never posts or suggests duplicates) and a "Demo" section: the 4 sandbox issues and the bot's comments, held-out precision 0.68 (51/75), safety rails, maintainer install steps.
 
+### 2026-12-13 — Bring your own keys, install guide, cost
+
+**Audit** (script reads the real `.env` values and prints key names and counts only):
+- Checked the working tree and all 15 commits, including commit messages, for: Anthropic key, GitHub token, App ID, webhook secret, private-key path and key body, smee channel. **No matches.**
+- Generic patterns (`sk-ant-`, `ghp_`, `github_pat_`, PEM headers, smee channel URLs): none.
+- Never committed: `.env`, `data/`, `*.pem`. `.claude/settings.json` was in the first commit (it only holds empty attribution settings) before `.claude/` was untracked.
+- `DATABASE_URL` in `.env.example` is the local docker-compose default, not a secret.
+- Account references left on purpose: the README demo links and the project log (public sandbox), `pyproject.toml` author name and email, and git commit metadata.
+- Removed: the sandbox repo from `.env.example` and from test fixtures (now `example-org/...`).
+
+**Fail at startup**: `AppConfig.problems()` / `require_complete()`; `create_app` refuses to start and lists every problem at once:
+- missing `ANTHROPIC_API_KEY`, `DATABASE_URL`, `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY_PATH` or `GITHUB_WEBHOOK_SECRET`;
+- non-numeric App ID; key file missing or not a PEM; secret shorter than 16 characters;
+- empty `ALLOWED_REPOS`; `.env.example` placeholders left in.
+
+The message never contains secret values. The app no longer needs `GITHUB_TOKEN` (it read TARGET_REPO via `get_settings`). Before, a missing Anthropic key only showed up at the first issue, as a silent pipeline error. `firstpass.app.check` uses the same checks.
+
+**`.env.example`**: `<placeholder>` values only, grouped by purpose; a test enforces that.
+
+**README**: "Install on your repo" (own PAT, own Anthropic key, own App with minimal permissions, knowledge base, shadow first, then suggest) and "Cost" (measured from `llm_calls`):
+- labels call $0.00050 + composer $0.00014 = $0.00064 per commented issue; measured average $0.00062 over the 7 sandbox issues;
+- 4 demo issues $0.0023;
+- full evaluation $0.74 (one-time, ~$0.0005 per past issue);
+- 30 issues/month (Oct/Nov 2026: 34, 31; 12-month average ~15) → $0.019/month, $0.22/year; hard ceiling $1.50/month from the daily cap.
+
+Tests: 160.
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.

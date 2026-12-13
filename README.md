@@ -24,13 +24,136 @@ firstpass is a GitHub issue-triage assistant. When a new issue comes in, it comp
 - **Clearly a bot:** every comment ends with "<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>".
 - **Spending limits:** webhooks must be signed, LLM spend is capped at $0.05/day, and any error means silence, not a guess.
 
-**Installing it on your repo (maintainers)**
-1. Build the knowledge base from your repo's history (read-only): set `TARGET_REPO=owner/name` and run the pipeline under [Setup](#setup) and [GitHub App](#github-app-firstpass-bot). This also tunes the label thresholds on your own issues.
-2. Create a GitHub App with **Issues: read & write** and **Metadata: read** only, subscribe it to **Issues** events, and install it on just the repos you want.
-3. Run the webhook server somewhere GitHub can reach (or locally with smee.io), with `ALLOWED_REPOS` set to your repo.
-4. Leave the repo in `shadow` mode for a few weeks, compare the drafts with your own triage in the dashboard, then switch to `suggest` with `REPO_MODES=owner/name=suggest`.
+**Installing it on your repo:** see [Install on your repo](#install-on-your-repo). What it costs: see [Cost](#cost).
 
-Current limit: one knowledge base per deployment.
+## Install on your repo
+
+firstpass is **bring your own keys**. You create your own GitHub App and use your own LLM API key, and every secret is read only from your environment or `.env`. Nothing in this repository points at the author's App, keys or accounts. The server refuses to start, and lists what is missing, until every required setting is filled in.
+
+You need: Docker, Python 3.11+ with [uv](https://docs.astral.sh/uv/), and admin access to the repository you want to triage. Node.js is only needed for local testing with smee.io.
+
+**1. Get the code and your config file**
+```bash
+git clone https://github.com/tpotla-hub/FirstPass.git firstpass && cd firstpass
+cp .env.example .env          # every <placeholder> in it must be replaced with your own value
+uv sync
+docker compose -f docker/docker-compose.yml up -d   # local Postgres + pgvector
+```
+
+**2. Your read-only GitHub token** (only for downloading your repo's history)
+- In GitHub, go to Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
+- Repository access: "Public repositories (read-only)". For a private repo, give that repo read-only access to Issues and Metadata.
+- Put it in `.env` as `GITHUB_TOKEN=...`, and set `TARGET_REPO=owner/name` to your repo.
+
+**3. Your LLM API key**
+- Create an Anthropic API key at [console.anthropic.com](https://console.anthropic.com/settings/keys) (API keys → Create key), and put it in `.env` as `ANTHROPIC_API_KEY=...`.
+- The calls are billed to your Anthropic account. Setting a monthly spend limit in the Console is recommended.
+- firstpass has its own hard caps on top: `LLM_BUDGET_USD` for the whole setup, and `APP_DAILY_CAP_USD` per day for the App.
+
+**4. Build the knowledge base from your repo's history** (read-only; about $0.0005 of LLM per past issue, see [Cost](#cost))
+```bash
+uv run python scripts/fetch_history.py --estimate-only && uv run python scripts/fetch_history.py
+uv run python scripts/build_label_truth.py && uv run python scripts/parse_issues.py && uv run python scripts/embed_issues.py
+uv run python scripts/run_backtest.py
+uv run python scripts/run_llm.py --dry-run && uv run python scripts/run_llm.py     # prints projected cost first
+uv run python scripts/run_analyzers.py && uv run python scripts/compose_replies.py  # tunes YOUR label thresholds
+```
+This writes `results/policy.json`: which labels, asks and thresholds are reliable enough for your repo. A label that isn't reliable on your history is never suggested.
+
+**5. Create your own GitHub App**
+1. Go to Settings → Developer settings → GitHub Apps → New GitHub App, on your account or on your organization (Organization settings → Developer settings).
+2. **Name:** anything you like, for example `yourproject-firstpass` (names are unique across GitHub). **Homepage URL:** your repo.
+3. **Webhook URL:** your server's public address plus `/webhook` (for example `https://triage.example.org/webhook`). For a local test, create a channel at [smee.io/new](https://smee.io/new), use its URL, and put it in `.env` as `SMEE_URL`.
+4. **Webhook secret:** generate it straight into `.env` and onto your clipboard, without displaying it, then paste it into the form:
+   ```bash
+   S=$(openssl rand -hex 32); printf '\nGITHUB_WEBHOOK_SECRET=%s\n' "$S" >> .env; printf %s "$S" | pbcopy; unset S
+   ```
+   On Linux, use `xclip -selection clipboard` instead of `pbcopy`. Then delete the `GITHUB_WEBHOOK_SECRET=<placeholder>` line from `.env`.
+5. **Repository permissions:** Issues: **Read and write**, and Metadata: **Read-only**. Everything else: No access.
+6. **Subscribe to events:** Issues. **Where can it be installed:** Only on this account.
+7. Click **Create GitHub App**. Copy the **App ID** into `.env` (`GITHUB_APP_ID`).
+8. Under **Private keys**, click Generate a private key. Move the downloaded `.pem` outside the repo and lock it down:
+   ```bash
+   mkdir -p ~/.config/firstpass && mv ~/Downloads/*.private-key.pem ~/.config/firstpass/app.pem && chmod 600 ~/.config/firstpass/app.pem
+   ```
+   Then set `GITHUB_APP_PRIVATE_KEY_PATH=~/.config/firstpass/app.pem`. `*.pem` is git-ignored.
+9. Click **Install App**, pick your account or organization, choose **Only select repositories**, and select just your repo.
+
+**6. Allowlist your repo and start in shadow mode**
+```
+ALLOWED_REPOS=owner/name
+REPO_MODES=owner/name=shadow        # store drafts only; nothing is posted
+KB_REPO=owner/name                  # same as TARGET_REPO
+```
+
+**7. Check, then run**
+```bash
+uv run python -m firstpass.app.check      # must end with OK; prints no secrets
+scripts/run_app.sh                         # local: Postgres + smee forwarding + server
+# or, on a server behind HTTPS:
+uv run uvicorn --factory firstpass.app.server:create_app --host 0.0.0.0 --port 8000
+```
+
+**8. Review, then switch on comments.** While the App is in shadow mode:
+- Each new issue's draft is stored in `app_issues`.
+- To compare the drafts with what your maintainers actually do, run the [shadow poller and dashboard](#shadow-mode-and-dashboard-run-locally) for a few weeks.
+
+When you're happy with the precision, set `REPO_MODES=owner/name=suggest` and restart. From then on firstpass posts at most one comment per new issue.
+
+## Cost
+
+All numbers are measured from the `llm_calls` log (every LLM call is recorded with its tokens and cost). Model: `claude-haiku-5-5`. Prices per million tokens, from Anthropic's pricing page as configured in `firstpass/config.py`:
+
+| | Input | Cache read | Cache write | Output |
+|---|---|---|---|---|
+| Price per 1M tokens | $0.10 | $0.01 | $0.125 | $0.50 |
+
+**Per new issue.** Each issue needs up to two LLM calls. Average tokens per call, measured over the App's 8 calls of each kind:
+
+| Call | Input | Cache read | Cache write | Output | Cost |
+|---|---|---|---|---|---|
+| Labels (every issue) | 2,303 | 855 | 513 | 387 | 2,303×0.10 + 855×0.01 + 513×0.125 + 387×0.50 = **$0.00050** |
+| Composer (only when posting) | 115 | 97 | 678 | 78 | 115×0.10 + 97×0.01 + 678×0.125 + 78×0.50 = **$0.00014** |
+| **One issue with a comment** | | | | | $0.00050 + $0.00014 = **$0.00064** |
+
+(Each token count is multiplied by its price per million tokens.)
+
+The measured average over all 7 sandbox issues is **$0.00062 per issue**, and the most expensive one cost $0.00080. Shadow mode measured the same: $0.00065 per issue over 13 PyMuPDF issues. Search embeddings run locally on the CPU, and GitHub's API is free within its rate limits, so neither adds anything.
+
+**The 4 demo issues:**
+
+| Sandbox issue | LLM cost |
+|---|---|
+| #1 password-protected PDF crash | $0.00080 |
+| #2 WebP feature request | $0.00040 |
+| #3 page-range question | $0.00035 |
+| #4 encrypted PDF crash | $0.00077 |
+| **Total** | **$0.0023** |
+
+(#2 and #3 had shorter reports, so the labels call was cheaper.)
+
+**One-time setup: the full evaluation run.** This builds the knowledge base and tunes the thresholds; it was run once on PyMuPDF's history:
+
+| Step | Calls | Cost |
+|---|---|---|
+| Label classifier on 1,558 past issues | 1,623 | $0.648 |
+| Duplicate scoring (2 rounds on 86 queries) | 172 | $0.083 |
+| Sample replies (composer) | 109 | $0.009 |
+| **Total** | 1,904 | **$0.74** (about $0.0005 per past issue) |
+
+Re-running reads the disk cache and costs nothing. Everything spent on this project so far, including development, shadow mode and the App, is **$0.75**.
+
+**Monthly estimate for PyMuPDF.** PyMuPDF got 34 and 31 new issues in October and November 2026, so assume **30 issues a month**. (Its 12-month average is about 15.)
+
+| | Math | Per month | Per year |
+|---|---|---|---|
+| Expected | 30 × $0.00062 | **$0.019** | $0.22 |
+| If every issue cost the most expensive one seen | 30 × $0.00080 | $0.024 | $0.29 |
+| Hard ceiling (daily cap hit every day) | $0.05 × 30 days | $1.50 | $18 |
+
+At the observed cost, the $0.05 daily cap allows about 60 issues a day ($0.05 ÷ $0.00080), roughly twice PyMuPDF's monthly volume in a single day. The cap only matters if something goes wrong.
+
+Not included: hosting the webhook server and Postgres (a small Python process, and a Postgres database of about 60 MB for PyMuPDF's history), which depends on where you run it.
 
 ## Setup
 

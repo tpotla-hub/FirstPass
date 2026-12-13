@@ -13,7 +13,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from firstpass.app.config import AppConfig, ConfigError
+from firstpass.app.config import AppConfig, ConfigError, load_app_config, require_complete
 from firstpass.app.github_app import InstallationClient, WriteRefused
 from firstpass.app.handler import Handler
 from firstpass.app.pipeline import MARKER, Draft, comment_body, qualify_refs
@@ -22,7 +22,7 @@ from firstpass.config import get_settings
 from firstpass.db import connect
 
 SECRET = "test-secret"
-SANDBOX = "tpotla-hub/firstpass-sandbox"
+SANDBOX = "example-org/firstpass-sandbox"
 
 
 def cfg(mode: str | None = "suggest", allowed=(SANDBOX,)) -> AppConfig:
@@ -165,7 +165,7 @@ def test_event_from_other_repo_is_ignored(db):
 
 def test_allowlist_is_case_insensitive(db):
     client, gh, *_ = make(db)
-    deliver(client, payload(repo="TPotla-Hub/FirstPass-Sandbox"))
+    deliver(client, payload(repo="Example-Org/FirstPass-Sandbox"))
     assert len(gh.posted) == 1
 
 
@@ -285,3 +285,89 @@ def test_cited_kb_issues_are_qualified_in_other_repos():
     out = qualify_refs(t, {4150, 4151}, "pymupdf/PyMuPDF", SANDBOX)
     assert out == "This may be a bug report (similar: pymupdf/PyMuPDF#4150, pymupdf/PyMuPDF#4151). See also #3."
     assert qualify_refs(t, {4150}, "pymupdf/PyMuPDF", "pymupdf/pymupdf") == t
+
+
+# --- bring your own keys: fail at startup ------------------------------------------
+
+APP_VARS = ("ANTHROPIC_API_KEY", "DATABASE_URL", "GITHUB_APP_ID", "GITHUB_APP_PRIVATE_KEY_PATH", "GITHUB_WEBHOOK_SECRET",
+            "ALLOWED_REPOS", "REPO_MODES", "KB_REPO", "TARGET_REPO", "GITHUB_TOKEN", "APP_DAILY_CAP_USD")
+
+
+@pytest.fixture()
+def clean_env(monkeypatch):
+    for v in APP_VARS:
+        monkeypatch.delenv(v, raising=False)
+    return monkeypatch
+
+
+def full_env(env, tmp_path):
+    key = tmp_path / "app.pem"
+    kind = "RSA " + "PRIVATE KEY"                  # built in pieces so secret scanners don't flag a fake key
+    key.write_text(f"-----BEGIN {kind}-----\nnot-a-real-key\n-----END {kind}-----\n")
+    for k, v in dict(ANTHROPIC_API_KEY="sk-test-not-real", DATABASE_URL="postgresql://u:p@localhost/db",
+                     GITHUB_APP_ID="123456", GITHUB_APP_PRIVATE_KEY_PATH=str(key),
+                     GITHUB_WEBHOOK_SECRET="0123456789abcdef0123", ALLOWED_REPOS=SANDBOX).items():
+        env.setenv(k, v)
+
+
+def test_server_refuses_to_start_and_names_every_missing_key(clean_env):
+    clean_env.setenv("GITHUB_WEBHOOK_SECRET", "0123456789abcdef0123")   # past the first guard
+    with pytest.raises(ConfigError) as e:
+        create_app(load_app_config(env_file=None))      # no injected handler = real startup path
+    msg = str(e.value)
+    for var in ("ANTHROPIC_API_KEY", "DATABASE_URL", "GITHUB_APP_ID", "GITHUB_APP_PRIVATE_KEY_PATH", "ALLOWED_REPOS"):
+        assert var in msg
+    assert "GITHUB_WEBHOOK_SECRET" not in msg and "README" in msg
+
+
+def test_each_key_is_required(clean_env, tmp_path):
+    full_env(clean_env, tmp_path)
+    require_complete(load_app_config(env_file=None))                    # complete: no error, no PAT needed
+    for var in ("ANTHROPIC_API_KEY", "DATABASE_URL", "GITHUB_APP_ID", "GITHUB_APP_PRIVATE_KEY_PATH"):
+        clean_env.delenv(var)
+        with pytest.raises(ConfigError, match=var):
+            require_complete(load_app_config(env_file=None))
+        full_env(clean_env, tmp_path)
+
+
+def test_placeholders_bad_key_file_and_weak_secret_are_rejected(clean_env, tmp_path):
+    full_env(clean_env, tmp_path)
+    clean_env.setenv("ANTHROPIC_API_KEY", "<your-anthropic-api-key>")
+    clean_env.setenv("GITHUB_APP_ID", "my-app")
+    clean_env.setenv("GITHUB_WEBHOOK_SECRET", "short")
+    bad = tmp_path / "not-a-key.pem"
+    bad.write_text("hello")
+    clean_env.setenv("GITHUB_APP_PRIVATE_KEY_PATH", str(bad))
+    problems = "\n".join(load_app_config(env_file=None).problems())
+    assert "ANTHROPIC_API_KEY: still the placeholder" in problems
+    assert "GITHUB_APP_ID: must be the numeric App ID" in problems
+    assert "GITHUB_WEBHOOK_SECRET: too short" in problems
+    assert "not a readable PEM private key" in problems
+    clean_env.setenv("ALLOWED_REPOS", "<owner/name>")
+    assert any(p.startswith("ALLOWED_REPOS: still the placeholder") for p in load_app_config(env_file=None).problems())
+    clean_env.setenv("REPO_MODES", "<owner/name=shadow-or-suggest>")
+    with pytest.raises(ConfigError, match="REPO_MODES: still the placeholder"):
+        load_app_config(env_file=None)
+
+
+def test_startup_error_never_contains_secret_values(clean_env, tmp_path):
+    full_env(clean_env, tmp_path)
+    clean_env.setenv("GITHUB_APP_ID", "abc")
+    with pytest.raises(ConfigError) as e:
+        require_complete(load_app_config(env_file=None))
+    assert "sk-test-not-real" not in str(e.value) and "0123456789abcdef0123" not in str(e.value)
+    assert "sk-test-not-real" not in repr(load_app_config(env_file=None))
+
+
+def test_env_example_has_placeholders_only():
+    from firstpass.config import PROJECT_ROOT
+    text = (PROJECT_ROOT / ".env.example").read_text()
+    for line in text.splitlines():
+        line = line.lstrip("# ").strip()
+        if "=" not in line or line.startswith(("Optional", "GitHub", "Matches")):
+            continue
+        var, _, val = line.partition("=")
+        val = val.split("#")[0].strip()
+        if var in ("ANTHROPIC_API_KEY", "GITHUB_TOKEN", "GITHUB_APP_ID", "GITHUB_WEBHOOK_SECRET",
+                   "GITHUB_APP_PRIVATE_KEY_PATH", "SMEE_URL", "ALLOWED_REPOS", "REPO_MODES"):
+            assert val.startswith("<") and val.endswith(">"), f"{var} in .env.example must be a <placeholder>"

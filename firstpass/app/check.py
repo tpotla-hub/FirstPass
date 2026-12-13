@@ -35,7 +35,12 @@ def main() -> int:
         print(f"  mode {r}: {cfg.mode(r)}")
     print(f"KB_REPO                     {cfg.kb_repo}")
     print(f"APP_DAILY_CAP_USD           {cfg.daily_cap_usd:.2f}")
-    if not (cfg.app_id and key_ok and cfg.webhook_secret):
+    print(f"ANTHROPIC_API_KEY           {'set' if cfg.anthropic_api_key else 'MISSING'}")
+    print(f"DATABASE_URL                {'set' if cfg.database_url else 'MISSING'}")
+    if missing := cfg.problems():
+        print()
+        for m in missing:
+            print(f"MISSING/INVALID: {m}")
         return 1
     if key_ok and (cfg.private_key_path.stat().st_mode & 0o077):
         problems.append(f"private key is readable by others: chmod 600 {cfg.private_key_path}")
