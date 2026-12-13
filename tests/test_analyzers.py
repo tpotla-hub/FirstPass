@@ -9,7 +9,8 @@ from pydantic import ValidationError
 from firstpass.analyzers import (asked_fields, fixed_truth, needs_file, predict_missing, prose, suggest_fixed,
                                  vkey)
 from firstpass.llm_tasks import ComposeOutput, compose_request
-from firstpass.policy import Plan, decide
+from firstpass.policy import Plan, decide, label_thresholds, passes
+from firstpass.config import PROJECT_ROOT
 
 T = datetime(2026, 2, 17, tzinfo=timezone.utc)
 
@@ -88,6 +89,36 @@ def test_policy_posts_nothing_when_nothing_passes():
     q = decide(CFG, 3, label_scores={"enhancement": 0.9}, label_evidence={}, missing_fields={"reproduction"},
                template=None)
     assert [l["label"] for l in q.labels] == ["enhancement"] and not q.missing
+
+
+def test_dismissive_labels_need_a_stricter_bar():
+    # counts on the tuning issues at the old (0.55) and new (0.65) `not a bug` thresholds
+    assert not passes("not a bug", 130, 79)            # 0.62: enough for an issue type, not to dismiss a report
+    assert passes("not a bug", 38, 8)                  # 0.83, 90% lower bound 0.72
+    assert not passes("not a bug", 8, 1)               # precise, but too few correct suggestions
+    assert not passes("not a bug", 12, 3)              # 0.80, but lower bound 0.57 < 0.6
+    assert passes("bug", 130, 79)                      # other labels keep the 0.6 bar
+    # label_thresholds skips the threshold that only clears the normal bar
+    # 20 issues scored 0.55 (7 right), 50 scored 0.70 (45 right): from 0.30 precision is 52/70 = 0.74,
+    # enough for an issue type but not to dismiss; from 0.60 it is 45/50 = 0.90.
+    lo = {i: 0.55 for i in range(20)} | {i: 0.70 for i in range(20, 70)}
+    right = set(range(7)) | set(range(20, 65))
+    for label, want in (("not a bug", 0.6), ("bug", 0.3)):
+        scores = {i: {label: v} for i, v in lo.items()}
+        truth = {i: ({label} if i in right else set()) for i in lo}
+        assert label_thresholds(scores, truth, [label], list(lo), [])[label]["threshold"] == want
+
+
+def test_password_protected_pdf_crash_is_not_called_expected_behaviour():
+    """Sandbox #1: fitz.open() raises RuntimeError on a password-protected PDF. The model gave
+    `not a bug` 0.6; with the shipped policy that must not be suggested, and the sample-file ask stays."""
+    import json
+    cfg = json.loads((PROJECT_ROOT / "results" / "policy.json").read_text())
+    assert cfg["labels"]["not a bug"]["threshold"] is None or cfg["labels"]["not a bug"]["threshold"] >= 0.65
+    p = decide(cfg, 1, label_scores={"not a bug": 0.6, "bug": 0.3}, label_evidence={"not a bug": [3865]},
+               missing_fields={"reproduction"}, template=None)
+    assert "not a bug" not in [l["label"] for l in p.labels]
+    assert [m["field"] for m in p.missing] == ["reproduction"] and p.post
 
 
 def _req():

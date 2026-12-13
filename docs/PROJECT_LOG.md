@@ -320,6 +320,26 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - #3, a page-range text question: "This may be a usage question" (2 similar).
 - Exactly one bot comment per issue, no labels, issues still open. Cost $0.0016 for the 3 (+$0.0007 smoke test).
 
+### 2026-12-13 — Stricter bar for "not a bug"
+
+**Why**: sandbox #1 (crash opening a password-protected PDF, a real bug) got "This may be expected behaviour rather than a bug". `not a bug` passed the policy at 0.55 with tuning precision 0.62 (130/209), right at the 0.6 bar, and was right 2/4 on held-out issues.
+
+**Change** (`firstpass/policy.py`): labels that dismiss a report (`DISMISSIVE` = not a bug, invalid) need tuning precision >= 0.8 **and** a 90% Wilson lower bound >= 0.6 (plus >= 10 correct); otherwise they are never suggested. Chosen on the tuning issues only; the held-out set is only reported. Tuning table for `not a bug`: 0.55 → 0.62, 0.60 → 0.65, **0.65 → 0.83 (38/46, lower bound 0.72)**, 0.75 → 0.84 (21/25). `invalid` never reaches it (already off).
+
+**Before → after** (held out = 84 issues from the last 12 months):
+
+| Label | Threshold | Tuning precision | Held-out right/suggested |
+|---|---|---|---|
+| bug | 0.40 → 0.40 | 0.62 → 0.62 | 38/59 → 38/59 |
+| documentation issue | 0.85 → 0.85 | 0.65 → 0.65 | 2/2 → 2/2 |
+| enhancement | 0.30 → 0.30 | 0.61 → 0.61 | 14/20 → 14/20 |
+| invalid | off → off | – | – |
+| not a bug | 0.55 → **0.65** | 0.62 → **0.83** | 2/4 → 0/0 |
+| question | 0.55 → 0.55 | 0.62 → 0.62 | 1/1 → 1/1 |
+| **all** | | | 53/78 (0.68) → 51/75 (0.68); comments on 79 → 77 of 84 |
+
+No recent issue scores >= 0.65 for `not a bug` (3% of tuning issues do), so in practice it is rarely said now. Re-run cost $0.0039 (sample replies regenerated). Tests: 155 (stricter-bar rule, threshold selection, and the sandbox #1 scores against the shipped `results/policy.json`).
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.
@@ -344,4 +364,4 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Dashboard hosting: Streamlit Community Cloud would need a hosted Postgres or a JSON export of the shadow tables (no issue bodies).
 - GitHub App: host it (small VM or Fly.io + managed Postgres) instead of smee + laptop; smee is for testing only.
 - App on a non-PyMuPDF repo: needs per-repo knowledge bases (repo column in `issues` and the derived tables) and per-repo policy thresholds; a fresh repo has no history, so start in shadow mode until it has some.
-- Sandbox #1 got "may be expected behaviour" for a password-protected PDF bug: is `not a bug` (threshold 0.55, held-out 2/4) too loose for posting? Consider raising its threshold or requiring more support before the app says it.
+- `not a bug` now needs 0.65 (tuning 0.83) and fired on 0 of 84 held-out issues: its held-out precision is unmeasured. Watch it in shadow mode; if it never fires, consider dropping it from the comment entirely.

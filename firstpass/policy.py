@@ -7,6 +7,9 @@ Every component is enabled only if its backtest says it is right often enough:
                  own threshold (and at most one issue type: bug / enhancement / question / not a bug / invalid), chosen on issues filed *before*
                  the evaluation window (lowest threshold with precision >= LABEL_MIN_PRECISION and at
                  least LABEL_MIN_TP correct suggestions); labels that never reach it are never suggested;
+                 labels that dismiss a report (DISMISSIVE: not a bug, invalid) need a stricter bar: precision
+                 >= DISMISSIVE_MIN_PRECISION on the tuning issues and a 90% Wilson lower bound >= LABEL_MIN_PRECISION,
+                 because telling a reporter a real bug is "expected behaviour" costs more than a wrong issue type;
 - missing info:  ask for a field only if the missing-info backtest precision for that field (how often
                  a maintainer asked for it when we flag it) is >= MISSING_MIN_PRECISION, and only on
                  reports that look like bug reports (top suggested label is not enhancement/question,
@@ -19,6 +22,7 @@ If nothing passes, firstpass posts nothing.
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
@@ -27,6 +31,9 @@ from firstpass.backtest import MERGE, merged_scores
 
 LABEL_MIN_PRECISION = 0.6
 LABEL_MIN_TP = 10
+DISMISSIVE = {"not a bug", "invalid"}
+DISMISSIVE_MIN_PRECISION = 0.8
+WILSON_Z = 1.645                                              # one-sided 95% = two-sided 90%
 MISSING_MIN_PRECISION = 0.25
 FIXED_MIN_PRECISION = 0.6
 THRESHOLD_GRID = [round(0.05 * i, 2) for i in range(6, 19)]   # 0.30 .. 0.90
@@ -46,6 +53,23 @@ def _prec(scores, truth, nums, label, t):
     return tp, fp, fn
 
 
+def wilson_lower(k: int, n: int, z: float = WILSON_Z) -> float:
+    if n == 0:
+        return 0.0
+    p = k / n
+    d = 1 + z * z / n
+    return (p + z * z / (2 * n) - z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / d
+
+
+def passes(label: str, tp: int, fp: int) -> bool:
+    """Is a threshold with these tuning-set counts good enough to suggest `label`?"""
+    if tp < LABEL_MIN_TP or tp + fp == 0:
+        return False
+    if label in DISMISSIVE:
+        return tp / (tp + fp) >= DISMISSIVE_MIN_PRECISION and wilson_lower(tp, tp + fp) >= LABEL_MIN_PRECISION
+    return tp / (tp + fp) >= LABEL_MIN_PRECISION
+
+
 def label_thresholds(scores: dict[int, dict[str, float]], truth: dict[int, set[str]], labels: list[str],
                      tune: list[int], held_out: list[int]) -> dict[str, dict]:
     """Per-label threshold tuned on `tune` issues, then measured on `held_out` issues."""
@@ -54,7 +78,7 @@ def label_thresholds(scores: dict[int, dict[str, float]], truth: dict[int, set[s
         thr = None
         for t in THRESHOLD_GRID:
             tp, fp, _ = _prec(scores, truth, tune, l, t)
-            if tp >= LABEL_MIN_TP and tp / (tp + fp) >= LABEL_MIN_PRECISION:
+            if passes(l, tp, fp):
                 thr = t
                 break
         entry = dict(threshold=thr)
@@ -79,6 +103,8 @@ def build_config(*, scores, truth, labels, tune, held_out, cut: datetime, analyz
     dup_policy = {k: m["policy"]["point"]["precision"] for k, m in duplicates.get("methods", {}).items()}
     return dict(
         rules=dict(label_min_precision=LABEL_MIN_PRECISION, label_min_tp=LABEL_MIN_TP,
+                   dismissive_labels=sorted(DISMISSIVE), dismissive_min_precision=DISMISSIVE_MIN_PRECISION,
+                   dismissive_wilson_lower_min=LABEL_MIN_PRECISION,
                    missing_min_precision=MISSING_MIN_PRECISION, fixed_min_precision=FIXED_MIN_PRECISION),
         label_tuning=dict(tuned_on=f"{len(tune)} issues created before {cut.date()}",
                           held_out=f"{len(held_out)} issues created from {cut.date()}",

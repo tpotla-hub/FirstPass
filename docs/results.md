@@ -290,10 +290,10 @@ For each issue (n = 2128), look at its hybrid top 5 at creation time; suggest "m
 | `documentation issue` | 0.85 | 0.65 (11/17) | 1.00 (2/2) | 0.50 (2/4) |
 | `enhancement` | 0.3 | 0.61 (219/357) | 0.70 (14/20) | 0.78 (14/18) |
 | `invalid` | never | - | - | - |
-| `not a bug` | 0.55 | 0.62 (130/209) | 0.50 (2/4) | 0.11 (2/19) |
+| `not a bug` | 0.65 | 0.83 (38/46) | - | 0.00 (0/19) |
 | `question` | 0.55 | 0.62 (181/291) | 1.00 (1/1) | 1.00 (1/1) |
 
-On the **84 held-out recent issues** (last 12 months, with label truth), firstpass would comment on **79**: 78 with a label suggestion, 16 with an ask, 0 with a fixed-in note. Suggested labels right: **53/78 (0.68)** (the issues carry 84 truth labels in all).
+On the **84 held-out recent issues** (last 12 months, with label truth), firstpass would comment on **77**: 75 with a label suggestion, 16 with an ask, 0 with a fixed-in note. Suggested labels right: **51/75 (0.68)** (the issues carry 84 truth labels in all).
 
 ## Reply composer (LLM)
 
@@ -307,8 +307,8 @@ Model `claude-haiku-5-5` (prices in `firstpass/config.py`, from Anthropic's pric
 |---|---|---|---|---|---|---|---|---|---|---|
 | Labels | 1610 | $0.6403 | $0.00040 | 2.13s | 2.03s | 3.05s | 3599748 | 2180592 | 21888 | 511595 |
 | Duplicate rerank | 86 | $0.0394 | $0.00046 | 2.27s | 2.19s | 3.03s | 244174 | 71604 | 7344 | 26608 |
-| Sample replies: labels | 30 | $0.0159 | $0.00053 | 2.45s | 2.46s | 3.53s | 87500 | 30096 | 10944 | 10920 |
-| Sample replies: composer | 28 | $0.0026 | $0.00009 | 1.42s | 1.34s | 1.8s | 3539 | 13956 | 7754 | 2236 |
+| Sample replies: labels | 30 | $0.0163 | $0.00054 | 2.51s | 2.51s | 3.53s | 88216 | 28728 | 12312 | 11244 |
+| Sample replies: composer | 28 | $0.0026 | $0.00009 | 1.47s | 1.42s | 2.07s | 3512 | 13956 | 7754 | 2233 |
 
-Total recorded LLM spend for the project so far: **$0.7429** (hard budget $3.00).
+Total recorded LLM spend for the project so far: **$0.7468** (hard budget $3.00).
 

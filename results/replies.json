@@ -4,17 +4,23 @@
     "truth_days": 7,
     "embedding_model": "BAAI/bge-small-en-v1.5",
     "parse_version": 5,
-    "git_commit": "c5ac1bf",
+    "git_commit": "9d8a331",
     "snapshot": "2026-12-10T22:04:30+00:00",
     "rolling_start": "2019-01-01",
     "model_cutoff": "2026-07-01",
-    "generated": "2026-12-11T20:19:49+00:00",
+    "generated": "2026-12-13T19:37:29+00:00",
     "n": 30
   },
   "policy": {
     "rules": {
       "label_min_precision": 0.6,
       "label_min_tp": 10,
+      "dismissive_labels": [
+        "invalid",
+        "not a bug"
+      ],
+      "dismissive_min_precision": 0.8,
+      "dismissive_wilson_lower_min": 0.6,
       "missing_min_precision": 0.25,
       "fixed_min_precision": 0.6
     },
@@ -81,20 +87,20 @@
         "threshold": null
       },
       "not a bug": {
-        "threshold": 0.55,
+        "threshold": 0.65,
         "tune": {
-          "tp": 130,
-          "fp": 79,
-          "fn": 304,
-          "precision": 0.622,
-          "recall": 0.2995
+          "tp": 38,
+          "fp": 8,
+          "fn": 396,
+          "precision": 0.8261,
+          "recall": 0.0876
         },
         "held_out": {
-          "tp": 2,
-          "fp": 2,
-          "fn": 17,
-          "precision": 0.5,
-          "recall": 0.1053
+          "tp": 0,
+          "fp": 0,
+          "fn": 19,
+          "precision": null,
+          "recall": 0.0
         }
       },
       "question": {
@@ -160,129 +166,47 @@
   },
   "held_out_policy": {
     "n": 84,
-    "posted": 79,
-    "with_labels": 78,
+    "posted": 77,
+    "with_labels": 75,
     "with_missing": 16,
     "with_fixed": 0,
-    "labels_suggested": 78,
-    "labels_right": 53,
-    "label_precision": 0.6795,
+    "labels_suggested": 75,
+    "labels_right": 51,
+    "label_precision": 0.68,
     "truth_labels": 84
   },
   "cost": {
     "labels": {
       "n": 30,
-      "billed_usd": 0.0159,
-      "usd_per_issue": 0.000529,
-      "latency_s_mean": 2.45,
-      "latency_s_p50": 2.46,
+      "billed_usd": 0.0163,
+      "usd_per_issue": 0.000542,
+      "latency_s_mean": 2.51,
+      "latency_s_p50": 2.51,
       "latency_s_p90": 3.53,
       "tokens": {
-        "input_tokens": 87500,
-        "cache_creation_input_tokens": 10944,
-        "cache_read_input_tokens": 30096,
-        "output_tokens": 10920
+        "input_tokens": 88216,
+        "cache_creation_input_tokens": 12312,
+        "cache_read_input_tokens": 28728,
+        "output_tokens": 11244
       }
     },
     "compose": {
       "n": 28,
       "billed_usd": 0.0026,
       "usd_per_issue": 9.2e-05,
-      "latency_s_mean": 1.42,
-      "latency_s_p50": 1.34,
-      "latency_s_p90": 1.8,
+      "latency_s_mean": 1.47,
+      "latency_s_p50": 1.42,
+      "latency_s_p90": 2.07,
       "tokens": {
-        "input_tokens": 3539,
+        "input_tokens": 3512,
         "cache_creation_input_tokens": 7754,
         "cache_read_input_tokens": 13956,
-        "output_tokens": 2236
+        "output_tokens": 2233
       }
     },
-    "total_recorded_spend_usd": 0.7429
+    "total_recorded_spend_usd": 0.7468
   },
   "replies": [
-    {
-      "number": 5239,
-      "created": "2026-11-02",
-      "plan": {
-        "number": 5239,
-        "labels": [
-          {
-            "label": "bug",
-            "confidence": 0.88,
-            "similar": [
-              2634,
-              2088,
-              645
-            ]
-          }
-        ],
-        "missing": [],
-        "fixed_in": null,
-        "skipped": [],
-        "post": true
-      },
-      "label_scores": {
-        "bug": 0.88
-      },
-      "reply": "Thank you for taking the time to report this issue. This may be a bug report (similar: #2634, #2088, #645).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
-      "reply_error": null,
-      "maintainer": {
-        "first_reply_id": 7178326128,
-        "first_reply_at": "2026-11-26",
-        "asked": [],
-        "said_fixed": null,
-        "labels_added": [
-          "Fixed in next release",
-          "Has a test",
-          "bug",
-          "fix developed"
-        ],
-        "state": "closed/completed"
-      }
-    },
-    {
-      "number": 5240,
-      "created": "2026-11-02",
-      "plan": {
-        "number": 5240,
-        "labels": [
-          {
-            "label": "bug",
-            "confidence": 0.9,
-            "similar": [
-              1854,
-              4462
-            ]
-          }
-        ],
-        "missing": [
-          {
-            "field": "reproduction",
-            "name": "sample file (the PDF/document the report is about)"
-          }
-        ],
-        "fixed_in": null,
-        "skipped": [],
-        "post": true
-      },
-      "label_scores": {
-        "bug": 0.9
-      },
-      "reply": "Thank you for opening this issue. This may be a bug report (similar: #1854, #4462). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
-      "reply_error": null,
-      "maintainer": {
-        "first_reply_id": 6578056643,
-        "first_reply_at": "2026-11-02",
-        "asked": [],
-        "said_fixed": null,
-        "labels_added": [
-          "Fixed in next release",
-          "bug"
-        ],
-        "state": "closed/completed"
-      }
-    },
     {
       "number": 5241,
       "created": "2026-11-02",
@@ -904,7 +828,7 @@
         "fixed_in": null,
         "skipped": [
           "label invalid (0.45): never suggested (backtest precision too low)",
-          "label not a bug (0.30): below threshold 0.55",
+          "label not a bug (0.30): below threshold 0.65",
           "missing os: not asked (backtest precision 0.00)",
           "missing pymupdf_version: not asked (backtest precision 0.01)",
           "missing python_version: not asked (backtest precision 0.00)"
@@ -1101,12 +1025,10 @@
         "number": 5319,
         "labels": [
           {
-            "label": "not a bug",
-            "confidence": 0.6,
+            "label": "enhancement",
+            "confidence": 0.45,
             "similar": [
-              4071,
-              3651,
-              4765
+              2525
             ]
           }
         ],
@@ -1118,7 +1040,7 @@
         ],
         "fixed_in": null,
         "skipped": [
-          "label enhancement (0.45): a higher-scoring issue type is already suggested"
+          "label not a bug (0.60): below threshold 0.65"
         ],
         "post": true
       },
@@ -1127,7 +1049,7 @@
         "enhancement": 0.45,
         "documentation issue": 0.15
       },
-      "reply": "Thank you for opening this issue and for the detailed report. This may be expected behaviour rather than a bug (similar: #4071, #3651, #4765). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
+      "reply": "Thank you for taking the time to open this issue. This may be a feature request (similar: #2525). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
       "reply_error": null,
       "maintainer": {
         "first_reply_id": 7258340507,
@@ -1273,7 +1195,7 @@
         "fixed_in": null,
         "skipped": [
           "label invalid (0.50): never suggested (backtest precision too low)",
-          "label not a bug (0.40): below threshold 0.55",
+          "label not a bug (0.40): below threshold 0.65",
           "missing error: not asked (backtest precision 0.00)",
           "missing pymupdf_version: not asked (backtest precision 0.01)",
           "missing python_version: not asked (backtest precision 0.00)"
@@ -1363,7 +1285,7 @@
         "missing": [],
         "fixed_in": null,
         "skipped": [
-          "label not a bug (0.40): below threshold 0.55"
+          "label not a bug (0.40): below threshold 0.65"
         ],
         "post": true
       },
@@ -1423,6 +1345,89 @@
           "wontfix"
         ],
         "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5357,
+      "created": "2026-12-12",
+      "plan": {
+        "number": 5357,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.85,
+            "similar": [
+              5125,
+              4918,
+              710
+            ]
+          }
+        ],
+        "missing": [
+          {
+            "field": "reproduction",
+            "name": "sample file (the PDF/document the report is about)"
+          }
+        ],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "upstream bug": 0.85
+      },
+      "reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #5125, #4918, #710). Could you please share a sample file of the PDF or document this report is about?\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7652861463,
+        "first_reply_at": "2026-12-12",
+        "asked": [],
+        "said_fixed": null,
+        "labels_added": [
+          "not a bug"
+        ],
+        "state": "closed/completed"
+      }
+    },
+    {
+      "number": 5358,
+      "created": "2026-12-13",
+      "plan": {
+        "number": 5358,
+        "labels": [
+          {
+            "label": "bug",
+            "confidence": 0.6,
+            "similar": [
+              5054,
+              5228,
+              3780
+            ]
+          }
+        ],
+        "missing": [],
+        "fixed_in": null,
+        "skipped": [],
+        "post": true
+      },
+      "label_scores": {
+        "upstream bug": 0.6,
+        "bug": 0.35,
+        "enhancement": 0.2
+      },
+      "reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #5054, #5228, #3780).\n\n<sub>Automated suggestions by firstpass; please ignore if not helpful.</sub>",
+      "reply_error": null,
+      "maintainer": {
+        "first_reply_id": 7670334631,
+        "first_reply_at": "2026-12-13",
+        "asked": [
+          "reproduction"
+        ],
+        "said_fixed": null,
+        "labels_added": [
+          "upstream bug"
+        ],
+        "state": "open"
       }
     }
   ]
