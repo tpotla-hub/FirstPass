@@ -302,3 +302,40 @@ CREATE TABLE IF NOT EXISTS shadow_scores (
     details        jsonb NOT NULL                   -- per-label tp/fp/fn, ask hits, posted
 );
 CREATE INDEX IF NOT EXISTS shadow_predictions_issue ON shadow_predictions (issue_number);
+
+-- --------------------------------------------------------------------------
+-- GitHub App (webhook server). Issues of installed repos are NOT stored in `issues`
+-- (that table is the knowledge base, KB_REPO); they live here, keyed by (repo, number).
+-- --------------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS app_deliveries (
+    delivery_id   text PRIMARY KEY,              -- X-GitHub-Delivery (redeliveries reuse it)
+    event         text NOT NULL,
+    action        text,
+    repo          text,
+    issue_number  integer,
+    received_at   timestamptz NOT NULL DEFAULT now(),
+    outcome       text
+);
+
+CREATE TABLE IF NOT EXISTS app_issues (
+    repo              text NOT NULL,             -- lower-case owner/name
+    issue_number      integer NOT NULL,
+    mode              text NOT NULL CHECK (mode IN ('shadow', 'suggest')),
+    -- claimed -> stored (shadow) | silent | posted | already_commented | budget | error
+    status            text NOT NULL,
+    title             text,
+    issue_created_at  timestamptz,
+    pipeline_version  text,
+    label_scores      jsonb,
+    plan              jsonb,
+    draft_reply       text,
+    neighbours        integer[],
+    cost_usd          numeric(12, 6),
+    error             text,
+    comment_id        bigint,
+    comment_url       text,
+    created_at        timestamptz NOT NULL DEFAULT now(),
+    updated_at        timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (repo, issue_number)
+);

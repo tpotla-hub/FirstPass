@@ -162,7 +162,12 @@ def neighbour_lines(neighbours, texts: dict[int, dict]) -> str:
 
 def label_request(conn: psycopg.Connection, number: int, neighbours, predictable: list[str]) -> Request:
     texts = issue_texts(conn, [number, *[c.number for c in neighbours]])
-    user = (f"<new_issue>\n{issue_block(texts[number], ISSUE_CHARS_LABELS)}\n</new_issue>\n\n"
+    return label_request_for(texts[number], neighbours, texts, predictable)
+
+
+def label_request_for(new: dict, neighbours, texts: dict[int, dict], predictable: list[str]) -> Request:
+    """Label request for a new issue given as a dict (issue_texts keys); used for issues outside the DB."""
+    user = (f"<new_issue>\n{issue_block(new, ISSUE_CHARS_LABELS)}\n</new_issue>\n\n"
             f"<similar_earlier_issues>\n{neighbour_lines(neighbours, texts)}\n</similar_earlier_issues>\n\n"
             "Which labels will a maintainer apply to the new issue within a week?")
     return Request("labels", labels_system(predictable), user, labels_schema(predictable),

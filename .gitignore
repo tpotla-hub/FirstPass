@@ -32,3 +32,6 @@ results/*_sample*.json
 
 # Claude Code local settings
 .claude/
+
+# GitHub App private keys
+*.pem

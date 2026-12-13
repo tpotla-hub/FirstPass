@@ -102,6 +102,10 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Shadow labels are only scored on issues where a maintainer set a predictable TRIAGE label (as in the backtest). Issues with no type label count as "unscored", not as false positives. Non-predictable labels (`junk mail`, `wontfix`) are shown but not used as truth.
 - The daily cap counts only `shadow_*` purposes; eval/backfill spend on the same day doesn't block shadow mode. The prefix is not part of the cache key, so cached answers are reused.
 - `shadow_predictions.cost_usd` = billed cost when the prediction was first computed (cache hits are free afterwards).
+- The GitHub App is the only code that writes to GitHub, and only issue comments on allowlisted `suggest` repos. PyMuPDF stays read-only (blocked in config and in the write client).
+- The knowledge base is a single repo (`KB_REPO` must equal `TARGET_REPO`); for the sandbox it is PyMuPDF's history and cited issues are written `pymupdf/PyMuPDF#N` so GitHub links them correctly.
+- The app has its own daily cap (`app_*`) so it can't starve shadow mode, and vice versa.
+- One comment per issue, ever: a claim that survives crashes beats retrying (a missed comment is cheaper than a duplicate).
 
 ## Step log
 
@@ -285,6 +289,37 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 
 **Running shadow numbers** (10 scored, 4 final; very small): label precision 1/2, ask precision 1/4 (backtest 0.28), comments on 9/10 (backtest 79/84). Only 3/10 issues got a type label from a maintainer within the window.
 
+### 2026-12-13 — GitHub App (firstpass-bot)
+
+**Built**
+- `firstpass/app/`:
+  - `server.py`: FastAPI, `POST /webhook` and `GET /healthz`, run with `uvicorn --factory`.
+  - `handler.py`: the safety rails.
+  - `pipeline.py`: the shadow pipeline for issues that are not in the knowledge-base DB.
+  - `github_app.py`: App JWT, installation tokens, comment client.
+  - `config.py`: settings from `.env`.
+  - `check.py`: setup checker that prints no secrets.
+- Rails:
+  - HMAC-SHA256 signature check (401 otherwise); the server refuses to start without a secret.
+  - `ALLOWED_REPOS` allowlist, checked before anything runs; pymupdf/PyMuPDF can never be allowlisted (config error).
+  - Per-repo `REPO_MODES` (default `shadow`: store only, no GitHub call).
+  - No double comment: delivery-id dedupe, a DB claim per (repo, issue) before the pipeline, and an existing-comment check (bot login or hidden `<!-- firstpass -->` marker) right before posting.
+  - Bot-opened issues and PRs are skipped. Errors and the LLM cap fail closed and are never retried.
+- Least privilege:
+  - Installation tokens are minted per event, scoped to one repo and `issues: write`.
+  - The only write call is "create issue comment", and it refuses non-allowlisted or non-suggest repos itself. A test checks that the app code contains no PATCH/PUT/DELETE, labels, lock or assignee paths.
+- LLM: purposes `app_*`, own $0.05/day cap (`APP_DAILY_CAP_USD`), separate from shadow's.
+- `llm_tasks.label_request_for`: label prompt from an issue dict. `label_request` now delegates to it; label prompt cache keys checked identical before/after for 3 shadow issues, so shadow mode is unchanged.
+- `app_deliveries` and `app_issues` tables. Installed-repo issues are kept out of `issues` (the knowledge base), so issue numbers can't collide.
+- `scripts/run_app.sh` (Postgres, config check, smee.io forwarding, server); README section; `.env.example`; `*.pem` git-ignored; CLAUDE.md rule for the app's single write path.
+- Tests: 153 (`tests/test_app.py`, 19: signature, allowlist, protected repo, write guard, no double comment, redelivery, existing comment, bots/PRs, error fail-closed, shadow/suggest/silent modes, ref qualifying).
+
+**Live test** on tpotla-hub/FirstPass-Sandbox (App installed on that repo only; check OK: permissions issues:write + metadata:read, events [issues]):
+- #1, a password-protected PDF bug: "This may be expected behaviour rather than a bug" (3 similar PyMuPDF issues) + sample-file request. The `not a bug` call is debatable.
+- #2, WebP output feature request: "This may be a feature request" (1 similar).
+- #3, a page-range text question: "This may be a usage question" (2 similar).
+- Exactly one bot comment per issue, no labels, issues still open. Cost $0.0016 for the 3 (+$0.0007 smoke test).
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.
@@ -307,3 +342,6 @@ firstpass is a GitHub issue-triage bot. For each new issue on a target repo it p
 - Shadow mode: run the poller continuously (launchd/cron or a small VM) so numbers build up; revisit after ~50 scored issues.
 - In shadow, maintainers rarely set a type label (3/10), so label precision accumulates slowly. Should "closed as not planned / wontfix" count as a signal against `bug`/`enhancement`?
 - Dashboard hosting: Streamlit Community Cloud would need a hosted Postgres or a JSON export of the shadow tables (no issue bodies).
+- GitHub App: host it (small VM or Fly.io + managed Postgres) instead of smee + laptop; smee is for testing only.
+- App on a non-PyMuPDF repo: needs per-repo knowledge bases (repo column in `issues` and the derived tables) and per-repo policy thresholds; a fresh repo has no history, so start in shadow mode until it has some.
+- Sandbox #1 got "may be expected behaviour" for a password-protected PDF bug: is `not a bug` (threshold 0.55, held-out 2/4) too loose for posting? Consider raising its threshold or requiring more support before the app says it.

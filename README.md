@@ -105,6 +105,33 @@ Raw API responses are cached in `data/raw/` (git-ignored; never committed). The 
 
 Project status, decisions and roadmap live in [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md).
 
+## GitHub App (firstpass-bot)
+
+The same pipeline as shadow mode, run on `issues.opened` webhooks. In `suggest` mode it posts **one** comment per issue. Suggested labels appear only in the comment text; the app never applies labels, closes, locks, assigns or edits anything. Code: `firstpass/app/`.
+
+Safety rails:
+- **Allowlist:** `ALLOWED_REPOS`. Events from any other repo are ignored before anything runs. `pymupdf/PyMuPDF` can never be allowlisted; the config refuses to load.
+- **Modes:** each repo has a mode in `REPO_MODES` (`owner/name=suggest`). The default is `shadow`, which stores the draft in `app_issues` and makes no GitHub call.
+- **One comment per issue:** each issue is claimed in the database before anything runs, and the app checks the issue's comments for its own (bot login or a hidden marker) right before posting. Duplicate deliveries are dropped. Errors fail closed and are never retried.
+- **Bots:** issues opened by bots, and pull requests, are skipped.
+- **Least-privilege tokens:** each token is scoped to the one repo and `issues: write`. The only write call in the code is "create issue comment".
+- **Webhook signatures:** every webhook must carry a valid `X-Hub-Signature-256`, or it gets a 401.
+- **LLM cap:** $0.05/day (`APP_DAILY_CAP_USD`), counted separately from shadow mode. At the cap, the app stays silent.
+
+**Knowledge base.** The app searches the history in Postgres (`KB_REPO`, which must equal `TARGET_REPO`). For testing, the sandbox repo uses PyMuPDF's history, and similar issues are cited as `pymupdf/PyMuPDF#N`. A real install on another repo would first run the history pipeline for that repo (`TARGET_REPO=owner/name`, then `fetch_history.py`, `build_label_truth.py`, `parse_issues.py`, `embed_issues.py`, `run_llm.py` and `compose_replies.py` for its own label thresholds), then set `KB_REPO` to it.
+
+### Run locally with smee.io
+
+GitHub can't reach localhost, so [smee.io](https://smee.io) forwards the webhooks. A smee channel is public: anyone with the URL can see the payloads (public issue data here), but they can't forge events without the webhook secret.
+
+```bash
+# once: create a channel at https://smee.io/new and put it in .env as SMEE_URL=...
+uv run python -m firstpass.app.check    # verifies App ID, key, secret, permissions, installations (prints no secrets)
+scripts/run_app.sh                      # Postgres + smee forwarding + server on 127.0.0.1:8000
+```
+
+What happened to each issue: `SELECT repo, issue_number, mode, status, comment_url FROM app_issues;`
+
 ## Limitations
 
 - **We only see the current issue text.** The GitHub REST API returns an issue's current title and body, not the version at creation. If the author edited an issue later (for example, adding a traceback or a version after a maintainer asked), parsing, embeddings and the backtest see the edited text. Backtest numbers may be slightly optimistic because of this. Fixing it would need the GraphQL `userContentEdits` history; not planned for now.
