@@ -35,3 +35,6 @@ results/*_sample*.json
 
 # GitHub App private keys
 *.pem
+
+# Local working rules for Claude Code (kept on the owner's machine only)
+CLAUDE.md

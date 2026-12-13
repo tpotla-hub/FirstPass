@@ -382,6 +382,10 @@ The message never contains secret values. The app no longer needs `GITHUB_TOKEN`
 
 Tests: 160.
 
+### 2026-12-13 — CLAUDE.md is local only
+
+`CLAUDE.md` (working rules for Claude Code) removed from the repository with `git rm --cached` and added to `.gitignore`; the file stays on the owner's machine and still applies locally. It remains in past commits (dd3ec8a … 8baf771); history not rewritten. It holds no secrets.
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.
