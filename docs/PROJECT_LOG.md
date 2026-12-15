@@ -411,6 +411,14 @@ The owner renamed the sandbox repo `tpotla-hub/FirstPass-Sandbox` to `tpotla-hub
 - README demo links and the two live-test entries in this log now point at `tpotla-hub/Triagist-Sandbox`. The "Kept on purpose" note in the rename step above is left as it was, since it records that step.
 - Local setup (not committed): `.venv` rebuilt with `uv sync` for the new folder path; `origin` is `https://github.com/tpotla-hub/Triagist.git`; `.env` `ALLOWED_REPOS` / `REPO_MODES` name `tpotla-hub/Triagist-Sandbox` (suggest mode).
 
+### Step: README rewrite and fresh screenshots (2026-12-15)
+
+No code changes.
+- README reordered: what it is (with the sandbox comment), why, how it works, results (backtest, shadow, sandbox), what didn't work, safety rails, one merged setup section, cost, limitations and next steps. The old "Install on your repo", "Setup", "Pull the history", "Shadow mode" and "GitHub App" sections were merged into "Try it yourself".
+- Screenshots retaken after `shadow.py --once`: headless Chromium (Playwright 1.65.2, run outside the project env so no dependency was added) at 1440px, toolbar/Deploy menu hidden, blank space trimmed. New `docs/img/sandbox_comment.png` from Triagist-Sandbox #2, cropped to the issue and the bot's comment.
+- Shadow numbers in the README as of this step: 14 issues watched, labels right 3/5, sample-file asks 1/5, comments on 12/14, $0.00066 per shadow issue.
+- The sandbox comments #1 to #7 were posted before the rename, so their footer still says "firstpass" (editing them is not allowed). The owner opened sandbox #8 (feature request, annotations to JSON) with the App running via `scripts/run_app.sh`; triagist-bot replied "This may be a feature request" citing pymupdf/PyMuPDF#2411, with the Triagist footer. `docs/img/sandbox_comment.png` is taken from #8, and #8 is in the README's sandbox table. App server and smee stopped afterwards.
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.

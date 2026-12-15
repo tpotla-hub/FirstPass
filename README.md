@@ -1,294 +1,238 @@
 # Triagist
 
-Triagist is a GitHub issue-triage assistant. When a new issue comes in, it compares it with the repository's history and drafts a maintainer-style first reply: what kind of issue it probably is (citing similar past issues), and a request for a sample file when one is needed. Each part is used only if a leak-free backtest says it is right often enough; otherwise Triagist stays silent. On [pymupdf/PyMuPDF](https://github.com/pymupdf/PyMuPDF) it runs in read-only **shadow mode** (it never posts there). As a GitHub App it can post one comment per issue on repositories that opt in.
+Triagist reads each new GitHub issue, compares it with the repo's past issues, and drafts the first reply a maintainer would write: what kind of issue it probably is, a few similar past issues, and a request for a sample file when one is needed. It is for maintainers who want help with first replies but don't want a noisy bot. It only says something when a backtest on the repo's own history shows it is right often enough. Otherwise it stays quiet.
 
-## Demo
+![triagist-bot's comment on a sandbox feature request](docs/img/sandbox_comment.png)
 
-**Live test.** I installed Triagist as a GitHub App (`triagist-bot`) on a sandbox repo, [tpotla-hub/Triagist-Sandbox](https://github.com/tpotla-hub/Triagist-Sandbox), using PyMuPDF's history as its knowledge base. It posted these comments within seconds of each issue being opened:
+## Why I built it
 
-| Issue | What the bot commented |
+A lot of a maintainer's time goes into the same first replies: "is this a bug or a question?", "can you attach the PDF?", "this looks like #1234". Most triage bots answer every issue and are often wrong, so people learn to ignore them. I wanted a bot that has to earn the right to speak. Every part of its comment has to pass a backtest on real history first, and anything that fails stays switched off. I built it against [pymupdf/PyMuPDF](https://github.com/pymupdf/PyMuPDF), which has years of labelled issues to test on. Triagist never posts there. It only reads.
+
+## How it works
+
+1. **History.** Download the repo's issues, comments and label events (GET requests only) into Postgres.
+2. **Search.** For a new issue, find similar past issues with local embeddings plus keyword search. Only issues that existed before the new one are searched.
+3. **Labels.** An LLM (`claude-haiku-5-5`) reads the issue and its 10 nearest neighbours and scores each label.
+4. **Missing info.** A parser checks what the report is missing. Only the sample-file ask turned out to match what maintainers actually ask for.
+5. **Policy.** `results/policy.json` says which parts passed their backtest and at what threshold. Everything else is dropped.
+6. **One comment.** The composer writes one sentence per planned item, each sentence is checked against its facts, and code adds a fixed footer. If nothing passed, nothing is posted.
+
+## Results
+
+### Backtest
+
+Every prediction uses only data from before the issue was created. Thresholds were tuned on older issues, then checked on the 84 PyMuPDF issues from the last 12 months:
+
+- **51 of 75 suggested labels were right (0.68).** Triagist would have commented on 77 of the 84 issues.
+- The LLM labeller beats the best free baseline (kNN over similar issues) on macro F1: **0.48 vs 0.35** over 1,558 issues since 2019.
+- On the 54 issues filed after the model's training cutoff, it still scores 0.46 vs 0.36, so the gain doesn't look like memorization.
+- The sample-file ask matched a maintainer's own request **28%** of the time (159 of 565), 1.6 times the base rate.
+
+Full tables, per-label numbers and caveats: [docs/results.md](docs/results.md).
+
+### Shadow mode on PyMuPDF
+
+Shadow mode runs the whole pipeline on new PyMuPDF issues as they arrive, stores the draft, and later scores it against what the maintainers did. As of 2026-12-15 it has watched 14 issues:
+
+| | Shadow | Backtest |
+|---|---|---|
+| Suggested labels that were right | 3/5 (60%) | 51/75 (68%) |
+| Sample-file asks the maintainer also made | 1/5 (20%) | 159/565 (28%) |
+| Issues that get a comment | 12/14 (86%) | 77/84 (92%) |
+
+That's far too few issues to read much into yet. Expect 15 to 20 points of noise until a few dozen are scored.
+
+![Shadow vs backtest tab](docs/img/dashboard_shadow.png)
+
+![Backtest results tab](docs/img/dashboard_backtest.png)
+
+![Cost tab](docs/img/dashboard_cost.png)
+
+### Live sandbox test
+
+I installed the GitHub App (`triagist-bot`) on a sandbox repo, [tpotla-hub/Triagist-Sandbox](https://github.com/tpotla-hub/Triagist-Sandbox), with PyMuPDF's history as its knowledge base. It replied within seconds of each issue being opened:
+
+| Issue | What the bot said |
 |---|---|
-| [#1](https://github.com/tpotla-hub/Triagist-Sandbox/issues/1): `fitz.open()` raises RuntimeError on a password-protected PDF | "This may be expected behaviour rather than a bug" (3 similar PyMuPDF issues) and asked for a sample file. **Wrong call**: this led to the stricter `not a bug` rule below. |
+| [#1](https://github.com/tpotla-hub/Triagist-Sandbox/issues/1): `fitz.open()` raises RuntimeError on a password-protected PDF | "This may be expected behaviour rather than a bug" and asked for a sample file. Wrong, see below. |
 | [#2](https://github.com/tpotla-hub/Triagist-Sandbox/issues/2): support WebP output in `Pixmap.save()` | "This may be a feature request", citing pymupdf/PyMuPDF#1397. |
-| [#3](https://github.com/tpotla-hub/Triagist-Sandbox/issues/3): how to extract text from only pages 5–10 | "This may be a usage question", citing 2 similar PyMuPDF issues. |
-| [#4](https://github.com/tpotla-hub/Triagist-Sandbox/issues/4): encrypted PDF crash with `fitz.open()` (after the fix) | Only asked for a sample file to reproduce it; no issue type was confident enough to suggest. |
+| [#3](https://github.com/tpotla-hub/Triagist-Sandbox/issues/3): how to extract text from only pages 5 to 10 | "This may be a usage question", citing 2 similar PyMuPDF issues. |
+| [#4](https://github.com/tpotla-hub/Triagist-Sandbox/issues/4): encrypted PDF crash with `fitz.open()` (after the fix) | Only asked for a sample file. No issue type was confident enough to suggest. |
+| [#8](https://github.com/tpotla-hub/Triagist-Sandbox/issues/8): support exporting annotations to JSON | "This may be a feature request", citing pymupdf/PyMuPDF#2411. |
 
-**Fix after #1.** Saying a real bug is "expected behaviour" is worse than not saying anything. Labels that dismiss a report (`not a bug`, `invalid`) now need precision ≥ 0.8 on the tuning issues, and a 90% lower confidence bound ≥ 0.6. `not a bug` moved from threshold 0.55 to 0.65, and `invalid` stays off. A test replays #1's scores against the shipped policy.
+## What didn't work
 
-**How often it is right.** These numbers come from a backtest that only uses data from before each issue was filed. Thresholds were tuned on older issues and checked on the 84 PyMuPDF issues from the last 12 months: **0.68 of label suggestions were right (51 of 75)**, and Triagist would have commented on 77 of the 84. Asking for a sample file matched a maintainer's own request 28% of the time. Duplicate detection was too unreliable at PyMuPDF's real duplicate rate, so it is never suggested. Details: [docs/results.md](docs/results.md).
+**Duplicate detection.** It's turned off. The right original is in the top 5 search results for only 23 of 43 known duplicates. The LLM is good at ranking those candidates, but it can't tell duplicates from non-duplicates: it raised a false alarm on 17 of 43 issues that had no duplicate. Only 2.6% of PyMuPDF issues are duplicates, so at that rate about 2% of its suggestions would be right. Triagist still computes duplicates in shadow mode but never posts them.
 
-**Safety rails**
-- **Comments only when the repo opts in:** each allowlisted repo defaults to `shadow` mode (store the draft, post nothing); it posts only in `suggest` mode. Repos not on the allowlist are ignored, and pymupdf/PyMuPDF can never be allowlisted.
-- **One comment per issue:** checked in the database and against the issue's existing comments. Bot-opened issues are skipped.
-- **No other actions:** labels appear only as text; it never applies them. It never closes, locks, assigns or edits. Its tokens only have issue permissions for one repo, and "create a comment" is the only write in the code.
-- **Clearly a bot:** every comment ends with "<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>".
-- **Spending limits:** webhooks must be signed, LLM spend is capped at $0.05/day, and any error means silence, not a guess.
+**Missing version, OS and traceback.** The parser finds these missing in 15 to 40% of bug reports, but maintainers ask for them in under 1% of cases. Flagging them would just be noise. Only the sample-file ask survived.
 
-**Installing it on your repo:** see [Install on your repo](#install-on-your-repo). What it costs: see [Cost](#cost).
+**"Not a bug" on sandbox issue #1.** The bot told the reporter that a real crash "may be expected behaviour rather than a bug". Telling someone their bug isn't a bug is worse than saying nothing. So now labels that dismiss a report (`not a bug`, `invalid`) need precision of at least 0.8 on the tuning issues and a 90% lower confidence bound of at least 0.6. `not a bug` moved from threshold 0.55 to 0.65, and `invalid` stays off. A test replays #1's scores against the shipped policy. When I filed a similar crash as #4, the bot only asked for a sample file.
 
-## Install on your repo
+## Safety rails
 
-Triagist is **bring your own keys**. You create your own GitHub App and use your own LLM API key, and every secret is read only from your environment or `.env`. Nothing in this repository points at the author's App, keys or accounts. The server refuses to start, and lists what is missing, until every required setting is filled in.
+- **Allowlist and modes.** The App ignores any repo not in `ALLOWED_REPOS`. Each allowed repo defaults to `shadow` mode (store the draft, post nothing) and posts only in `suggest` mode. `pymupdf/PyMuPDF` can never be allowlisted: the config refuses to load.
+- **One comment per issue.** The issue is claimed in the database first, and the App checks the existing comments right before posting. Pull requests and bot-opened issues are skipped.
+- **No other actions.** Labels only appear as text. It never applies labels, closes, locks, assigns or edits. Its token is scoped to one repo, and "create issue comment" is the only write in the code.
+- **Signed webhooks.** Anything without a valid `X-Hub-Signature-256` gets a 401.
+- **Spending caps.** LLM spend is capped at $0.05 a day. Errors mean silence, never a guess.
+- **Clearly a bot.** Every comment ends with "Automated suggestions by Triagist; please ignore if not helpful."
 
-You need: Docker, Python 3.11+ with [uv](https://docs.astral.sh/uv/), and admin access to the repository you want to triage. Node.js is only needed for local testing with smee.io.
+## Try it yourself
 
-**1. Get the code and your config file**
+You bring your own GitHub App and LLM key. Secrets are read only from your environment or `.env`, and the server refuses to start until every required setting is filled in.
+
+You need Docker, Python 3.11+ with [uv](https://docs.astral.sh/uv/), and admin access to the repo you want to triage. Node.js is only needed for local testing with smee.io.
+
+### 1. Install
+
 ```bash
 git clone https://github.com/tpotla-hub/Triagist.git triagist && cd triagist
-cp .env.example .env          # every <placeholder> in it must be replaced with your own value
+cp .env.example .env                                # replace every <placeholder>
 uv sync
-docker compose -f docker/docker-compose.yml up -d   # local Postgres + pgvector
+docker compose -f docker/docker-compose.yml up -d   # Postgres 16 + pgvector on port 5433
 ```
 
-**2. Your read-only GitHub token** (only for downloading your repo's history)
-- In GitHub, go to Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
-- Repository access: "Public repositories (read-only)". For a private repo, give that repo read-only access to Issues and Metadata.
-- Put it in `.env` as `GITHUB_TOKEN=...`, and set `TARGET_REPO=owner/name` to your repo.
+### 2. Add your keys
 
-**3. Your LLM API key**
-- Create an Anthropic API key at [console.anthropic.com](https://console.anthropic.com/settings/keys) (API keys → Create key), and put it in `.env` as `ANTHROPIC_API_KEY=...`.
-- The calls are billed to your Anthropic account. Setting a monthly spend limit in the Console is recommended.
-- Triagist has its own hard caps on top: `LLM_BUDGET_USD` for the whole setup, and `APP_DAILY_CAP_USD` per day for the App.
+- **GitHub token (read-only).** Settings → Developer settings → Personal access tokens → Fine-grained tokens. Give it read-only access to public repos, or to Issues and Metadata on a private repo. Set `GITHUB_TOKEN=...` and `TARGET_REPO=owner/name` in `.env`.
+- **Anthropic API key.** Create one at [console.anthropic.com](https://console.anthropic.com/settings/keys) and set `ANTHROPIC_API_KEY=...`. Calls are billed to your account, so set a monthly limit in the Console too. Triagist adds its own caps: `LLM_BUDGET_USD` for the whole setup (default $3.00) and `APP_DAILY_CAP_USD` per day for the App.
 
-**4. Build the knowledge base from your repo's history** (read-only; about $0.0005 of LLM per past issue, see [Cost](#cost))
+Check the setup:
+
 ```bash
-uv run python scripts/fetch_history.py --estimate-only && uv run python scripts/fetch_history.py
-uv run python scripts/build_label_truth.py && uv run python scripts/parse_issues.py && uv run python scripts/embed_issues.py
-uv run python scripts/run_backtest.py
-uv run python scripts/run_llm.py --dry-run && uv run python scripts/run_llm.py     # prints projected cost first
-uv run python scripts/run_analyzers.py && uv run python scripts/compose_replies.py  # tunes YOUR label thresholds
+uv run python scripts/check_setup.py   # PASS/FAIL for .env, Postgres, pgvector, GitHub token
+uv run pytest
 ```
-This writes `results/policy.json`: which labels, asks and thresholds are reliable enough for your repo. A label that isn't reliable on your history is never suggested.
 
-**5. Create your own GitHub App**
-1. Go to Settings → Developer settings → GitHub Apps → New GitHub App, on your account or on your organization (Organization settings → Developer settings).
-2. **Name:** anything you like, for example `yourproject-triagist` (names are unique across GitHub). **Homepage URL:** your repo.
-3. **Webhook URL:** your server's public address plus `/webhook` (for example `https://triage.example.org/webhook`). For a local test, create a channel at [smee.io/new](https://smee.io/new), use its URL, and put it in `.env` as `SMEE_URL`.
-4. **Webhook secret:** generate it straight into `.env` and onto your clipboard, without displaying it, then paste it into the form:
+### 3. Build the knowledge base
+
+This reads your repo's history and tunes the thresholds for it. It costs about $0.0005 of LLM per past issue.
+
+```bash
+uv run python scripts/fetch_history.py --estimate-only   # API-call estimate, fetches nothing
+uv run python scripts/fetch_history.py                   # full pull, resumable
+uv run python scripts/build_label_truth.py
+uv run python scripts/parse_issues.py
+uv run python scripts/embed_issues.py                    # local embeddings, no API cost
+uv run python scripts/run_backtest.py                    # baselines -> docs/results.md
+uv run python scripts/run_llm.py --dry-run               # prints the projected cost, calls nothing
+uv run python scripts/run_llm.py
+uv run python scripts/run_analyzers.py
+uv run python scripts/compose_replies.py                 # writes results/policy.json
+```
+
+`results/policy.json` lists which labels and asks are reliable enough for your repo. A label that isn't reliable on your history is never suggested. Later, `fetch_history.py --since auto` pulls only what changed. A reload empties the derived tables, so re-run the steps after it.
+
+Every LLM call goes through `triagist/llm.py`: responses are cached in `data/llm_cache/`, each call is logged to the `llm_calls` table, and a call that could go over the budget is refused. Re-running reads the cache and costs nothing.
+
+### 4. Shadow mode and the dashboard
+
+Shadow mode drafts a comment for each new issue and never posts. Run it for a few weeks to see how the drafts compare with what your maintainers do.
+
+```bash
+uv run python scripts/shadow.py --once --backfill-days 14   # one poll, plus the last 14 days
+uv run python scripts/shadow.py                             # poll every 10 minutes (Ctrl-C to stop)
+uv run streamlit run app/dashboard.py                       # http://localhost:8501
+```
+
+A quiet repo costs one conditional GitHub request per poll, which doesn't count against the rate limit. Each draft is scored once a maintainer acts, or after 7 days. Shadow LLM calls stop at $0.05 per UTC day (`--daily-cap`), and a skipped issue is retried the next day.
+
+### 5. Create your GitHub App
+
+1. Settings → Developer settings → GitHub Apps → New GitHub App (or the same under your organization's settings).
+2. **Name:** anything unique, for example `yourproject-triagist`. **Homepage URL:** your repo.
+3. **Webhook URL:** your server's public address plus `/webhook`. For a local test, use a smee.io channel (step 7).
+4. **Webhook secret:** generate it straight into `.env` and your clipboard without showing it, then paste it into the form:
    ```bash
    S=$(openssl rand -hex 32); printf '\nGITHUB_WEBHOOK_SECRET=%s\n' "$S" >> .env; printf %s "$S" | pbcopy; unset S
    ```
    On Linux, use `xclip -selection clipboard` instead of `pbcopy`. Then delete the `GITHUB_WEBHOOK_SECRET=<placeholder>` line from `.env`.
-5. **Repository permissions:** Issues: **Read and write**, and Metadata: **Read-only**. Everything else: No access.
+5. **Repository permissions:** Issues: Read and write. Metadata: Read-only. Nothing else.
 6. **Subscribe to events:** Issues. **Where can it be installed:** Only on this account.
-7. Click **Create GitHub App**. Copy the **App ID** into `.env` (`GITHUB_APP_ID`).
-8. Under **Private keys**, click Generate a private key. Move the downloaded `.pem` outside the repo and lock it down:
+7. Create it and copy the **App ID** into `.env` as `GITHUB_APP_ID`.
+8. Generate a private key and move it out of the repo:
    ```bash
    mkdir -p ~/.config/triagist && mv ~/Downloads/*.private-key.pem ~/.config/triagist/app.pem && chmod 600 ~/.config/triagist/app.pem
    ```
-   Then set `GITHUB_APP_PRIVATE_KEY_PATH=~/.config/triagist/app.pem`. `*.pem` is git-ignored.
-9. Click **Install App**, pick your account or organization, choose **Only select repositories**, and select just your repo.
+   Set `GITHUB_APP_PRIVATE_KEY_PATH=~/.config/triagist/app.pem`.
+9. Install the App on your account, choose **Only select repositories**, and pick just your repo.
 
-**6. Allowlist your repo and start in shadow mode**
+### 6. Allowlist your repo in shadow mode
+
 ```
 ALLOWED_REPOS=owner/name
-REPO_MODES=owner/name=shadow        # store drafts only; nothing is posted
+REPO_MODES=owner/name=shadow        # store drafts only, post nothing
 KB_REPO=owner/name                  # same as TARGET_REPO
 ```
 
-**7. Check, then run**
+### 7. Check and run
+
 ```bash
-uv run python -m triagist.app.check      # must end with OK; prints no secrets
-scripts/run_app.sh                         # local: Postgres + smee forwarding + server
-# or, on a server behind HTTPS:
+uv run python -m triagist.app.check   # must end with OK; prints no secrets
+```
+
+For local testing, GitHub can't reach localhost, so [smee.io](https://smee.io) forwards the webhooks. Create a channel at [smee.io/new](https://smee.io/new), use its URL as the App's webhook URL, and set `SMEE_URL=...` in `.env`. A smee channel is public: anyone with the URL can see the payloads, but they can't forge events without your webhook secret.
+
+```bash
+scripts/run_app.sh   # Postgres + smee forwarding + server on 127.0.0.1:8000
+```
+
+On a real server behind HTTPS:
+
+```bash
 uv run uvicorn --factory triagist.app.server:create_app --host 0.0.0.0 --port 8000
 ```
 
-**8. Review, then switch on comments.** While the App is in shadow mode:
-- Each new issue's draft is stored in `app_issues`.
-- To compare the drafts with what your maintainers actually do, run the [shadow poller and dashboard](#shadow-mode-and-dashboard-run-locally) for a few weeks.
+To see what happened to each issue: `SELECT repo, issue_number, mode, status, comment_url FROM app_issues;`
 
-When you're happy with the precision, set `REPO_MODES=owner/name=suggest` and restart. From then on Triagist posts at most one comment per new issue.
+When you're happy with the drafts, set `REPO_MODES=owner/name=suggest` and restart. From then on Triagist posts at most one comment per new issue.
 
 ## Cost
 
-All numbers are measured from the `llm_calls` log (every LLM call is recorded with its tokens and cost). Model: `claude-haiku-5-5`. Prices per million tokens, from Anthropic's pricing page as configured in `triagist/config.py`:
+Every LLM call is logged with its tokens and cost in `llm_calls`. The model is `claude-haiku-5-5`, with prices per million tokens set in `triagist/config.py` from Anthropic's pricing page:
 
 | | Input | Cache read | Cache write | Output |
 |---|---|---|---|---|
 | Price per 1M tokens | $0.10 | $0.01 | $0.125 | $0.50 |
 
-**Per new issue.** Each issue needs up to two LLM calls. Average tokens per call, measured over the App's 8 calls of each kind:
+**Per new issue.** Up to two LLM calls. Average tokens per call over the App's 8 calls of each kind:
 
 | Call | Input | Cache read | Cache write | Output | Cost |
 |---|---|---|---|---|---|
-| Labels (every issue) | 2,303 | 855 | 513 | 387 | 2,303×0.10 + 855×0.01 + 513×0.125 + 387×0.50 = **$0.00050** |
-| Composer (only when posting) | 115 | 97 | 678 | 78 | 115×0.10 + 97×0.01 + 678×0.125 + 78×0.50 = **$0.00014** |
-| **One issue with a comment** | | | | | $0.00050 + $0.00014 = **$0.00064** |
+| Labels (every issue) | 2,303 | 855 | 513 | 387 | **$0.00050** |
+| Composer (only when posting) | 115 | 97 | 678 | 78 | **$0.00014** |
+| **One issue with a comment** | | | | | **$0.00064** |
 
-(Each token count is multiplied by its price per million tokens.)
+Across all 7 sandbox issues the average was **$0.00062 per issue**, and the most expensive was $0.00080. Shadow mode on PyMuPDF averages $0.00066 per issue. Embeddings run locally, and GitHub's API is free within its rate limits.
 
-The measured average over all 7 sandbox issues is **$0.00062 per issue**, and the most expensive one cost $0.00080. Shadow mode measured the same: $0.00065 per issue over 13 PyMuPDF issues. Search embeddings run locally on the CPU, and GitHub's API is free within its rate limits, so neither adds anything.
-
-**The 4 demo issues:**
-
-| Sandbox issue | LLM cost |
-|---|---|
-| #1 password-protected PDF crash | $0.00080 |
-| #2 WebP feature request | $0.00040 |
-| #3 page-range question | $0.00035 |
-| #4 encrypted PDF crash | $0.00077 |
-| **Total** | **$0.0023** |
-
-(#2 and #3 had shorter reports, so the labels call was cheaper.)
-
-**One-time setup: the full evaluation run.** This builds the knowledge base and tunes the thresholds; it was run once on PyMuPDF's history:
+**One-time setup on PyMuPDF's history:**
 
 | Step | Calls | Cost |
 |---|---|---|
 | Label classifier on 1,558 past issues | 1,623 | $0.648 |
 | Duplicate scoring (2 rounds on 86 queries) | 172 | $0.083 |
 | Sample replies (composer) | 109 | $0.009 |
-| **Total** | 1,904 | **$0.74** (about $0.0005 per past issue) |
+| **Total** | 1,904 | **$0.74** |
 
-Re-running reads the disk cache and costs nothing. Everything spent on this project so far, including development, shadow mode and the App, is **$0.75**.
+Everything spent on the project so far, including development, shadow mode and the App, is **$0.75**.
 
-**Monthly estimate for PyMuPDF.** PyMuPDF got 34 and 31 new issues in October and November 2026, so assume **30 issues a month**. (Its 12-month average is about 15.)
+**Monthly estimate for PyMuPDF.** It got 34 and 31 new issues in October and November 2026, so assume 30 a month:
 
 | | Math | Per month | Per year |
 |---|---|---|---|
 | Expected | 30 × $0.00062 | **$0.019** | $0.22 |
-| If every issue cost the most expensive one seen | 30 × $0.00080 | $0.024 | $0.29 |
+| Every issue as expensive as the worst seen | 30 × $0.00080 | $0.024 | $0.29 |
 | Hard ceiling (daily cap hit every day) | $0.05 × 30 days | $1.50 | $18 |
 
-At the observed cost, the $0.05 daily cap allows about 60 issues a day ($0.05 ÷ $0.00080), roughly twice PyMuPDF's monthly volume in a single day. The cap only matters if something goes wrong.
+The $0.05 daily cap covers about 60 issues a day, so it only matters if something goes wrong. Hosting the server and Postgres (about 60 MB for PyMuPDF's history) is extra and depends on where you run it.
 
-Not included: hosting the webhook server and Postgres (a small Python process, and a Postgres database of about 60 MB for PyMuPDF's history), which depends on where you run it.
+## Limitations and next steps
 
-## Setup
+- **Current text only.** GitHub's REST API returns an issue's current text, not the text at creation. If a reporter added a traceback after a maintainer asked, the backtest sees it, so the numbers may be slightly optimistic.
+- **Small samples.** The duplicate answer key has 43 testable pairs, the post-cutoff slice has 54 issues, and shadow mode has 14. All have wide error bars.
+- **Reconstructed labels.** Ground-truth labels come from label events, and old renamed labels are mapped by a hand-checked alias table.
+- **Long issues are truncated.** Embeddings read at most 512 tokens, which cuts 9% of issues.
+- **`bug` is suggested too often**, including on reports maintainers close as `not a bug` or `wontfix`. `not a bug` didn't fire on any held-out issue, so its real precision is unmeasured.
+- **Next:** run shadow mode continuously until about 50 issues are scored, find a stronger duplicate signal (matching tracebacks, the same reporter, maintainer cross-links), host the App instead of running it on a laptop through smee, and support knowledge bases for more than one repo.
 
-Requirements: Python 3.11+, [uv](https://docs.astral.sh/uv/), Docker.
-
-Postgres is published on host port **5433** (to avoid clashing with a local Postgres on 5432).
-
-```bash
-# 1. Start Postgres 16 + pgvector
-docker compose -f docker/docker-compose.yml up -d
-
-# 2. Configure
-cp .env.example .env        # then put your GitHub token in GITHUB_TOKEN
-
-# 3. Install deps and verify
-uv sync
-uv run python scripts/check_setup.py
-uv run pytest
-```
-
-`check_setup.py` prints PASS/FAIL for: `.env` loading, Postgres connection, pgvector extension, and GitHub token (via `GET /rate_limit`).
-
-## Pull the history (read-only)
-
-```bash
-uv run python scripts/fetch_history.py --estimate-only   # API-call estimate, no fetching
-uv run python scripts/fetch_history.py                   # full pull (~2.8k GET calls, resumable)
-uv run python scripts/fetch_history.py --since auto      # incremental: only items updated since last pull
-uv run python scripts/fetch_history.py --load-only       # rebuild the DB from the local cache
-uv run python scripts/data_report.py                     # writes docs/data_report.md
-```
-
-Then build the derived tables (a reload empties them, so re-run these after `fetch_history.py`):
-
-```bash
-uv run python scripts/build_label_truth.py   # label_truth + docs/label_truth_report.md
-uv run python scripts/parse_issues.py        # parsed_issues (only issues on an older parse_version)
-uv run python scripts/parse_report.py        # docs/parse_report.md
-uv run python scripts/embed_issues.py        # local embeddings (BAAI/bge-small-en-v1.5) + full-text vectors
-uv run python scripts/run_backtest.py        # leak-free backtest -> results/*.json, docs/results.md
-```
-
-### LLM predictors (budgeted)
-
-Label classifier and duplicate reranker on `claude-haiku-5-5`. Put `ANTHROPIC_API_KEY` in `.env` (optional: `LLM_MODEL`, `LLM_BUDGET_USD`, default 3.00). Every call goes through `triagist/llm.py`: responses are cached on disk (`data/llm_cache/`, git-ignored), every call is logged to the `llm_calls` table, and a call is refused if it could push recorded spend over the budget.
-
-```bash
-uv run python scripts/run_llm.py --dry-run    # build every prompt, print projected cost, call nothing
-uv run python scripts/run_llm.py --pilot 20   # 20 label issues + 6 duplicate queries, print outputs
-uv run python scripts/run_llm.py              # full eval -> results/llm_*.json, docs/results.md,
-                                              #   docs/possible_unlabeled_dups.md
-```
-
-Re-running reads the cache and costs nothing.
-
-### Analyzers, policy and replies
-
-```bash
-uv run python scripts/run_analyzers.py              # missing-info + fixed-in backtest ($0) -> results/analyzers.json
-uv run python scripts/compose_replies.py --dry-run  # policy + composer cost projection
-uv run python scripts/compose_replies.py            # results/policy.json, docs/sample_replies.md
-```
-
-`triagist/policy.py` decides what goes into the single comment (only components that passed their backtest; nothing if none pass). The composer writes one sentence per planned item and each sentence is checked against the plan's facts.
-
-Results so far: [docs/results.md](docs/results.md).
-
-## Shadow mode and dashboard (run locally)
-
-Shadow mode runs the full pipeline on new PyMuPDF issues as they arrive and stores the draft comment. It **never posts**: GitHub is only read (GET), and each draft is later scored against what the maintainers actually did.
-
-```bash
-# 1. Start Postgres (same container as above)
-docker compose -f docker/docker-compose.yml up -d
-
-# 2. Poll once, backfilling issues from the last 14 days
-uv run python scripts/shadow.py --once --backfill-days 14
-
-#    ...or keep polling every 10 minutes (Ctrl-C to stop)
-uv run python scripts/shadow.py
-
-# 3. Open the dashboard at http://localhost:8501
-uv run streamlit run app/dashboard.py
-```
-
-How it works:
-- **Polling:** each run asks GitHub only for issues updated since the last run. It sends `If-None-Match` / `If-Modified-Since`, so a quiet repo costs one request that does not count against the rate limit.
-- **Predictions:** each new issue is predicted as of its creation time (search, labels, policy, composer) and stored in `shadow_predictions`.
-- **Maintainer actions:** first reply, labels, and close reason are refreshed each run into `shadow_outcomes`.
-- **Scoring:** a prediction is scored once a maintainer acts, or after 7 days, using the same rules as `docs/results.md`. Scores are stored in `shadow_scores`.
-- **Daily LLM cap:** shadow LLM calls stop at $0.05 per UTC day (`--daily-cap`). If the cap is reached, the issue is skipped and retried the next day, not guessed.
-
-The dashboard has four tabs: the live feed (draft next to what the maintainers did), running shadow precision vs the backtest, the backtest tables, and LLM cost.
-
-![Shadow vs backtest](docs/img/dashboard_shadow.png)
-
-![Backtest results](docs/img/dashboard_backtest.png)
-
-![LLM cost](docs/img/dashboard_cost.png)
-
-Raw API responses are cached in `data/raw/` (git-ignored; never committed). The fetcher only issues GET requests.
-
-Project status, decisions and roadmap live in [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md).
-
-## GitHub App (triagist-bot)
-
-The same pipeline as shadow mode, run on `issues.opened` webhooks. In `suggest` mode it posts **one** comment per issue. Suggested labels appear only in the comment text; the app never applies labels, closes, locks, assigns or edits anything. Code: `triagist/app/`.
-
-Safety rails:
-- **Allowlist:** `ALLOWED_REPOS`. Events from any other repo are ignored before anything runs. `pymupdf/PyMuPDF` can never be allowlisted; the config refuses to load.
-- **Modes:** each repo has a mode in `REPO_MODES` (`owner/name=suggest`). The default is `shadow`, which stores the draft in `app_issues` and makes no GitHub call.
-- **One comment per issue:** each issue is claimed in the database before anything runs, and the app checks the issue's comments for its own (bot login or a hidden marker) right before posting. Duplicate deliveries are dropped. Errors fail closed and are never retried.
-- **Bots:** issues opened by bots, and pull requests, are skipped.
-- **Least-privilege tokens:** each token is scoped to the one repo and `issues: write`. The only write call in the code is "create issue comment".
-- **Webhook signatures:** every webhook must carry a valid `X-Hub-Signature-256`, or it gets a 401.
-- **LLM cap:** $0.05/day (`APP_DAILY_CAP_USD`), counted separately from shadow mode. At the cap, the app stays silent.
-
-**Knowledge base.** The app searches the history in Postgres (`KB_REPO`, which must equal `TARGET_REPO`). For testing, the sandbox repo uses PyMuPDF's history, and similar issues are cited as `pymupdf/PyMuPDF#N`. A real install on another repo would first run the history pipeline for that repo (`TARGET_REPO=owner/name`, then `fetch_history.py`, `build_label_truth.py`, `parse_issues.py`, `embed_issues.py`, `run_llm.py` and `compose_replies.py` for its own label thresholds), then set `KB_REPO` to it.
-
-### Run locally with smee.io
-
-GitHub can't reach localhost, so [smee.io](https://smee.io) forwards the webhooks. A smee channel is public: anyone with the URL can see the payloads (public issue data here), but they can't forge events without the webhook secret.
-
-```bash
-# once: create a channel at https://smee.io/new and put it in .env as SMEE_URL=...
-uv run python -m triagist.app.check    # verifies App ID, key, secret, permissions, installations (prints no secrets)
-scripts/run_app.sh                      # Postgres + smee forwarding + server on 127.0.0.1:8000
-```
-
-What happened to each issue: `SELECT repo, issue_number, mode, status, comment_url FROM app_issues;`
-
-## Limitations
-
-- **We only see the current issue text.** The GitHub REST API returns an issue's current title and body, not the version at creation. If the author edited an issue later (for example, adding a traceback or a version after a maintainer asked), parsing, embeddings and the backtest see the edited text. Backtest numbers may be slightly optimistic because of this. Fixing it would need the GraphQL `userContentEdits` history; not planned for now.
-- Ground truth labels are reconstructed from label events (see `docs/label_truth_report.md`); old renamed labels are mapped by a hand-checked alias table.
-- The duplicate answer key is small (51 pairs; 43 testable, i.e. the original existed when the duplicate was filed), so duplicate metrics have wide error bars.
-- Embeddings read at most 512 tokens; 9% of issues are longer and are truncated (title and the start of the body are kept).
-
+Project decisions and the step-by-step log are in [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md).
