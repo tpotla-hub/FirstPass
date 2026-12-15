@@ -2,6 +2,8 @@
 
 Triagist reads each new GitHub issue, compares it with the repo's past issues, and drafts the first reply a maintainer would write: what kind of issue it probably is, a few similar past issues, and a request for a sample file when one is needed. It is for maintainers who want help with first replies but don't want a noisy bot. It only says something when a backtest on the repo's own history shows it is right often enough. Otherwise it stays quiet.
 
+**[Live dashboard](https://triagist.streamlit.app)**: a read-only snapshot of shadow mode on PyMuPDF, the backtest and the LLM cost.
+
 ![triagist-bot's comment on a sandbox feature request](docs/img/sandbox_comment.png)
 
 ## Why I built it
@@ -136,6 +138,19 @@ uv run streamlit run app/dashboard.py                       # http://localhost:8
 ```
 
 A quiet repo costs one conditional GitHub request per poll, which doesn't count against the rate limit. Each draft is scored once a maintainer acts, or after 7 days. Shadow LLM calls stop at $0.05 per UTC day (`--daily-cap`), and a skipped issue is retried the next day.
+
+**Refresh the public dashboard.** The [live dashboard](https://triagist.streamlit.app) runs `public_dashboard/app.py` on Streamlit Community Cloud. It reads only `public_dashboard/data/snapshot.json`, so it needs no database, secrets or `.env`. To update it, export a new snapshot, then commit and push:
+
+```bash
+uv run python scripts/export_snapshot.py   # Postgres + results/*.json -> public_dashboard/data/snapshot.json
+git add public_dashboard/data/snapshot.json && git commit -m "Refresh dashboard snapshot" && git push
+```
+
+The export keeps only an explicit allowlist of fields (`triagist/snapshot.py`): issue numbers, titles, links, dates, draft replies, labels, asks, scores and cost totals. It never includes issue bodies, comments, errors, tokens or paths, and it refuses to write if anything else gets in. To try the public app locally:
+
+```bash
+uv run --no-project --with-requirements public_dashboard/requirements.txt streamlit run public_dashboard/app.py
+```
 
 ### 5. Create your GitHub App
 

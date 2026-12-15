@@ -1,0 +1,1358 @@
+{
+ "repo": "pymupdf/PyMuPDF",
+ "pipeline": "v1",
+ "budget": 3.0,
+ "daily_cap": 0.05,
+ "spent": 0.7539770000000001,
+ "issues": [
+  {
+   "issue_number": 5361,
+   "title": "Memory leak in Pixmap(src, width, height, clip) - scaled pixmap is never freed",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5361",
+   "mode": "live",
+   "issue_created_at": "2026-12-14T00:04:55+00:00",
+   "predicted_at": "2026-12-14T02:37:00.830739+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #1542, #1543, #3134).\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.00076,
+   "plan": {
+    "labels": [
+     {
+      "label": "bug",
+      "confidence": 0.8,
+      "similar": [
+       1542,
+       1543,
+       3134
+      ]
+     }
+    ],
+    "missing": [],
+    "skipped": [
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-12-14T11:11:50+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5361#issuecomment-7696760104",
+    "asked": [],
+    "labels_added": [
+     "fix developed",
+     "upstream bug"
+    ],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": false,
+    "details": {
+     "suggested": [
+      "bug"
+     ],
+     "truth": [
+      "bug"
+     ],
+     "asks": [],
+     "asked": [],
+     "missed": [],
+     "has_truth": true,
+     "posted": true,
+     "labels": {
+      "bug": {
+       "tp": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "issue_number": 5358,
+   "title": "apply_redactions() removes text outside the redaction rect when a font's /Descent is between -2000 and -3000 (follow-up to #5052)",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5358",
+   "mode": "live",
+   "issue_created_at": "2026-12-13T07:44:28+00:00",
+   "predicted_at": "2026-12-13T15:03:24.432136+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #5054, #5228, #3780).\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.000727,
+   "plan": {
+    "labels": [
+     {
+      "label": "bug",
+      "confidence": 0.6,
+      "similar": [
+       5054,
+       5228,
+       3780
+      ]
+     }
+    ],
+    "missing": [],
+    "skipped": [
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-12-13T10:11:40+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5358#issuecomment-7670334631",
+    "asked": [
+     "reproduction"
+    ],
+    "labels_added": [
+     "upstream bug"
+    ],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": false,
+    "details": {
+     "suggested": [
+      "bug"
+     ],
+     "truth": [
+      "bug"
+     ],
+     "asks": [],
+     "asked": [
+      "reproduction"
+     ],
+     "missed": [],
+     "has_truth": true,
+     "posted": true,
+     "labels": {
+      "bug": {
+       "tp": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "issue_number": 5357,
+   "title": "Opening a PDF takes quadratic time in the number of classic xref subsections (pdf_xref_find_subsection)",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5357",
+   "mode": "backfill",
+   "issue_created_at": "2026-12-12T13:50:01+00:00",
+   "predicted_at": "2026-12-13T15:03:06.159978+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #5125, #4918, #710). Could you please share a sample file of the PDF or document this report is about?\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.00081,
+   "plan": {
+    "labels": [
+     {
+      "label": "bug",
+      "confidence": 0.85,
+      "similar": [
+       5125,
+       4918,
+       710
+      ]
+     }
+    ],
+    "missing": [
+     {
+      "field": "reproduction",
+      "name": "sample file (the PDF/document the report is about)"
+     }
+    ],
+    "skipped": [
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-12-12T13:59:28+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5357#issuecomment-7652861463",
+    "asked": [],
+    "labels_added": [
+     "not a bug"
+    ],
+    "state": "closed",
+    "state_reason": "completed"
+   },
+   "score": {
+    "final": false,
+    "details": {
+     "suggested": [
+      "bug"
+     ],
+     "truth": [
+      "not a bug"
+     ],
+     "asks": [
+      "reproduction"
+     ],
+     "asked": [],
+     "missed": [
+      "not a bug"
+     ],
+     "has_truth": true,
+     "posted": true,
+     "labels": {
+      "bug": {
+       "tp": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "issue_number": 5354,
+   "title": "Reinstanciate `pymupdf4llm` CLI",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5354",
+   "mode": "backfill",
+   "issue_created_at": "2026-12-10T11:40:33+00:00",
+   "predicted_at": "2026-12-11T20:10:12.474437+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue. This may be a feature request.\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.000436,
+   "plan": {
+    "labels": [
+     {
+      "label": "enhancement",
+      "confidence": 0.8,
+      "similar": []
+     }
+    ],
+    "missing": [],
+    "skipped": [
+     "missing os: not asked (backtest precision 0.00)",
+     "missing pymupdf_version: not asked (backtest precision 0.01)",
+     "missing python_version: not asked (backtest precision 0.00)",
+     "missing reproduction: not asked (not a bug report: top label enhancement)",
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-12-10T11:46:55+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5354#issuecomment-7584911739",
+    "asked": [],
+    "labels_added": [
+     "wontfix"
+    ],
+    "state": "closed",
+    "state_reason": "completed"
+   },
+   "score": {
+    "final": false,
+    "details": {
+     "suggested": [
+      "enhancement"
+     ],
+     "truth": [
+      "enhancement"
+     ],
+     "asks": [],
+     "asked": [],
+     "missed": [],
+     "has_truth": true,
+     "posted": true,
+     "labels": {
+      "enhancement": {
+       "tp": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "issue_number": 5350,
+   "title": "get_text() returns C0 control characters, including NUL, for glyphs without a Unicode mapping",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5350",
+   "mode": "backfill",
+   "issue_created_at": "2026-12-09T12:02:56+00:00",
+   "predicted_at": "2026-12-11T20:10:10.951933+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue. This may be a feature request (similar: #4150, #4151).\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.000575,
+   "plan": {
+    "labels": [
+     {
+      "label": "enhancement",
+      "confidence": 0.55,
+      "similar": [
+       4150,
+       4151
+      ]
+     }
+    ],
+    "missing": [],
+    "skipped": [
+     "label not a bug (0.40): below threshold 0.55",
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-12-10T11:31:23+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5350#issuecomment-7584532771",
+    "asked": [],
+    "labels_added": [
+     "not a bug",
+     "wontfix"
+    ],
+    "state": "closed",
+    "state_reason": "completed"
+   },
+   "score": {
+    "final": false,
+    "details": {
+     "suggested": [
+      "enhancement"
+     ],
+     "truth": [
+      "not a bug"
+     ],
+     "asks": [],
+     "asked": [],
+     "missed": [
+      "not a bug"
+     ],
+     "has_truth": true,
+     "posted": true,
+     "labels": {
+      "enhancement": {
+       "tp": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "issue_number": 5344,
+   "title": "insert_pdf() empties the source's /AcroForm/Fields, so later calls from the same source copy no widgets",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5344",
+   "mode": "backfill",
+   "issue_created_at": "2026-12-08T11:12:41+00:00",
+   "predicted_at": "2026-12-11T20:10:09.591579+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #5101). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.000612,
+   "plan": {
+    "labels": [
+     {
+      "label": "bug",
+      "confidence": 0.8,
+      "similar": [
+       5101
+      ]
+     }
+    ],
+    "missing": [
+     {
+      "field": "reproduction",
+      "name": "sample file (the PDF/document the report is about)"
+     }
+    ],
+    "skipped": [
+     "missing error: not asked (backtest precision 0.00)",
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-12-08T14:15:33+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5344#issuecomment-7519733057",
+    "asked": [
+     "reproduction"
+    ],
+    "labels_added": [
+     "Fixed in next release",
+     "Has a test",
+     "Waiting for information",
+     "example required",
+     "fix developed"
+    ],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [
+      "bug"
+     ],
+     "truth": [],
+     "asks": [
+      "reproduction"
+     ],
+     "asked": [
+      "reproduction"
+     ],
+     "missed": [],
+     "has_truth": false,
+     "posted": true,
+     "labels": {}
+    }
+   }
+  },
+  {
+   "issue_number": 5343,
+   "title": "Missing markdown from 4llm",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5343",
+   "mode": "backfill",
+   "issue_created_at": "2026-12-07T15:42:08+00:00",
+   "predicted_at": "2026-12-11T20:10:06.921926+00:00",
+   "post": false,
+   "draft_reply": null,
+   "cost_usd": 0.000397,
+   "plan": {
+    "labels": [],
+    "missing": [],
+    "skipped": [
+     "label invalid (0.60): never suggested (backtest precision too low)",
+     "label not a bug (0.30): below threshold 0.55",
+     "missing os: not asked (backtest precision 0.00)",
+     "missing python_version: not asked (backtest precision 0.00)",
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": null,
+    "first_reply_url": null,
+    "asked": [],
+    "labels_added": [
+     "fix developed"
+    ],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [],
+     "truth": [],
+     "asks": [],
+     "asked": [],
+     "missed": [],
+     "has_truth": false,
+     "posted": false,
+     "labels": {}
+    }
+   }
+  },
+  {
+   "issue_number": 5342,
+   "title": "PyMuPDF Pro was benched in neurotic_docx_bench 2026-12",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5342",
+   "mode": "backfill",
+   "issue_created_at": "2026-12-07T07:58:10+00:00",
+   "predicted_at": "2026-12-11T20:10:05.228952+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue and for sharing your report with us. Could you please share a sample file, such as the PDF or document this report is about?\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.000714,
+   "plan": {
+    "labels": [],
+    "missing": [
+     {
+      "field": "reproduction",
+      "name": "sample file (the PDF/document the report is about)"
+     }
+    ],
+    "skipped": [
+     "label invalid (0.50): never suggested (backtest precision too low)",
+     "label not a bug (0.40): below threshold 0.55",
+     "missing error: not asked (backtest precision 0.00)",
+     "missing pymupdf_version: not asked (backtest precision 0.01)",
+     "missing python_version: not asked (backtest precision 0.00)",
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-12-08T14:46:55+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5342#issuecomment-7520614236",
+    "asked": [],
+    "labels_added": [
+     "junk mail"
+    ],
+    "state": "closed",
+    "state_reason": "completed"
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [],
+     "truth": [],
+     "asks": [
+      "reproduction"
+     ],
+     "asked": [],
+     "missed": [],
+     "has_truth": false,
+     "posted": true,
+     "labels": {}
+    }
+   }
+  },
+  {
+   "issue_number": 5336,
+   "title": "macOS: C++ bindings call the signal mask saving setjmp(), get_text() is 3 to 5 times slower",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5336",
+   "mode": "backfill",
+   "issue_created_at": "2026-12-06T11:47:05+00:00",
+   "predicted_at": "2026-12-11T20:10:03.551690+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue. This may be a bug report.\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.00059,
+   "plan": {
+    "labels": [
+     {
+      "label": "bug",
+      "confidence": 0.85,
+      "similar": []
+     }
+    ],
+    "missing": [],
+    "skipped": [
+     "missing error: not asked (backtest precision 0.00)",
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-12-09T15:42:00+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5336#issuecomment-7556621273",
+    "asked": [],
+    "labels_added": [],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [
+      "bug"
+     ],
+     "truth": [],
+     "asks": [],
+     "asked": [],
+     "missed": [],
+     "has_truth": false,
+     "posted": true,
+     "labels": {}
+    }
+   }
+  },
+  {
+   "issue_number": 5334,
+   "title": "Word spaces lost on tightly justified lines: fixed 0.15 em space threshold (SPACE_DIST) has no option",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5334",
+   "mode": "backfill",
+   "issue_created_at": "2026-12-06T11:21:59+00:00",
+   "predicted_at": "2026-12-11T20:10:00.631261+00:00",
+   "post": true,
+   "draft_reply": "Thank you for taking the time to open this issue. This may be a bug report (similar: #5255, #5218, #5054). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.00078,
+   "plan": {
+    "labels": [
+     {
+      "label": "bug",
+      "confidence": 0.6,
+      "similar": [
+       5255,
+       5218,
+       5054
+      ]
+     }
+    ],
+    "missing": [
+     {
+      "field": "reproduction",
+      "name": "sample file (the PDF/document the report is about)"
+     }
+    ],
+    "skipped": [
+     "label enhancement (0.50): a higher-scoring issue type is already suggested",
+     "fixed in 2.0 (via #5054): not posted (backtest precision 0.03)",
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-12-06T12:44:00+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5334#issuecomment-7457599012",
+    "asked": [],
+    "labels_added": [
+     "Waiting for information",
+     "enhancement-upstream"
+    ],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [
+      "bug"
+     ],
+     "truth": [],
+     "asks": [
+      "reproduction"
+     ],
+     "asked": [],
+     "missed": [],
+     "has_truth": false,
+     "posted": true,
+     "labels": {}
+    }
+   }
+  },
+  {
+   "issue_number": 5330,
+   "title": "PyMuPDF Office: segfault opening a DOCX whose character styles form a basedOn cycle",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5330",
+   "mode": "backfill",
+   "issue_created_at": "2026-12-03T16:33:05+00:00",
+   "predicted_at": "2026-12-11T20:09:56.107124+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue and taking the time to report it. This may be a bug report (similar: #4533, #4919, #5259).\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.000584,
+   "plan": {
+    "labels": [
+     {
+      "label": "bug",
+      "confidence": 0.7,
+      "similar": [
+       4533,
+       4919,
+       5259
+      ]
+     }
+    ],
+    "missing": [],
+    "skipped": [
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": null,
+    "first_reply_url": null,
+    "asked": [],
+    "labels_added": [],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [
+      "bug"
+     ],
+     "truth": [],
+     "asks": [],
+     "asked": [],
+     "missed": [],
+     "has_truth": false,
+     "posted": true,
+     "labels": {}
+    }
+   }
+  },
+  {
+   "issue_number": 5327,
+   "title": "2.1: `Table.extract()` splits a number where padding spaces lie under it (\"600.000\" comes back as \"6 00.000\") — regression from 2.0",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5327",
+   "mode": "backfill",
+   "issue_created_at": "2026-12-03T04:48:52+00:00",
+   "predicted_at": "2026-12-11T20:09:52.560135+00:00",
+   "post": true,
+   "draft_reply": "Thank you for reporting this issue. This may be a bug report (similar: #4716).\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.000756,
+   "plan": {
+    "labels": [
+     {
+      "label": "bug",
+      "confidence": 0.85,
+      "similar": [
+       4716
+      ]
+     }
+    ],
+    "missing": [],
+    "skipped": [
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": null,
+    "first_reply_url": null,
+    "asked": [],
+    "labels_added": [],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [
+      "bug"
+     ],
+     "truth": [],
+     "asks": [],
+     "asked": [],
+     "missed": [],
+     "has_truth": false,
+     "posted": true,
+     "labels": {}
+    }
+   }
+  },
+  {
+   "issue_number": 5322,
+   "title": "Heuristic to_markdown() returns empty Markdown for pages rotated 90, 180 or 270 degrees",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5322",
+   "mode": "backfill",
+   "issue_created_at": "2026-11-30T19:01:58+00:00",
+   "predicted_at": "2026-12-11T20:09:52.381947+00:00",
+   "post": false,
+   "draft_reply": null,
+   "cost_usd": 0.000635,
+   "plan": {
+    "labels": [],
+    "missing": [],
+    "skipped": [
+     "label invalid (0.40): never suggested (backtest precision too low)",
+     "label bug (0.35): below threshold 0.4",
+     "missing error: not asked (backtest precision 0.00)",
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-12-01T12:02:09+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5322#issuecomment-7310546172",
+    "asked": [],
+    "labels_added": [
+     "not a bug"
+    ],
+    "state": "closed",
+    "state_reason": "completed"
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [],
+     "truth": [
+      "not a bug"
+     ],
+     "asks": [],
+     "asked": [],
+     "missed": [
+      "not a bug"
+     ],
+     "has_truth": true,
+     "posted": false,
+     "labels": {}
+    }
+   }
+  },
+  {
+   "issue_number": 5319,
+   "title": "get_text keeps descending-x glyphs in content order, reversing numbers (7,0 → 0,7)",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5319",
+   "mode": "backfill",
+   "issue_created_at": "2026-11-28T18:08:26+00:00",
+   "predicted_at": "2026-12-11T20:09:42.275517+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue and for the detailed report. This may be expected behaviour rather than a bug (similar: #4071, #3651, #4765). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.000821,
+   "plan": {
+    "labels": [
+     {
+      "label": "not a bug",
+      "confidence": 0.6,
+      "similar": [
+       4071,
+       3651,
+       4765
+      ]
+     }
+    ],
+    "missing": [
+     {
+      "field": "reproduction",
+      "name": "sample file (the PDF/document the report is about)"
+     }
+    ],
+    "skipped": [
+     "label enhancement (0.45): a higher-scoring issue type is already suggested",
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-11-29T15:45:20+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5319#issuecomment-7258340507",
+    "asked": [],
+    "labels_added": [
+     "Fixed in next release",
+     "Has a test",
+     "fix developed"
+    ],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [
+      "not a bug"
+     ],
+     "truth": [],
+     "asks": [
+      "reproduction"
+     ],
+     "asked": [],
+     "missed": [],
+     "has_truth": false,
+     "posted": true,
+     "labels": {}
+    }
+   }
+  },
+  {
+   "issue_number": 5314,
+   "title": "Content filter drops a form XObject's own 0 Tr (apply_redactions, save clean=True): the form's text turns invisible",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5314",
+   "mode": "backfill",
+   "issue_created_at": "2026-11-26T19:47:10+00:00",
+   "predicted_at": "2026-12-15T18:42:51.948702+00:00",
+   "post": true,
+   "draft_reply": "Thank you for taking the time to file this issue. This may be a bug report (similar: #5228, #5254, #5054).\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.000743,
+   "plan": {
+    "labels": [
+     {
+      "label": "bug",
+      "confidence": 0.6,
+      "similar": [
+       5228,
+       5254,
+       5054
+      ]
+     }
+    ],
+    "missing": [],
+    "skipped": [
+     "fixed in 2.0 (via #5152): not posted (backtest precision 0.03)",
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": null,
+    "first_reply_url": null,
+    "asked": [],
+    "labels_added": [],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [
+      "bug"
+     ],
+     "truth": [],
+     "asks": [],
+     "asked": [],
+     "missed": [],
+     "has_truth": false,
+     "posted": true,
+     "labels": {}
+    }
+   }
+  },
+  {
+   "issue_number": 5311,
+   "title": "pymupdf-lite 2.2: find_tables() returns a phantom 2x2 table on a /Rotate 90 page (regression from 2.1)",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5311",
+   "mode": "backfill",
+   "issue_created_at": "2026-11-26T12:19:22+00:00",
+   "predicted_at": "2026-12-15T18:42:51.801741+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue and for the detailed report. This may be a bug report (similar: #5259). Could you please share the sample file (the PDF or document this report is about)?\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.000774,
+   "plan": {
+    "labels": [
+     {
+      "label": "bug",
+      "confidence": 0.7,
+      "similar": [
+       5259
+      ]
+     }
+    ],
+    "missing": [
+     {
+      "field": "reproduction",
+      "name": "sample file (the PDF/document the report is about)"
+     }
+    ],
+    "skipped": [
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-11-26T12:59:54+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5311#issuecomment-7192735926",
+    "asked": [],
+    "labels_added": [],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [
+      "bug"
+     ],
+     "truth": [],
+     "asks": [
+      "reproduction"
+     ],
+     "asked": [],
+     "missed": [],
+     "has_truth": false,
+     "posted": true,
+     "labels": {}
+    }
+   }
+  },
+  {
+   "issue_number": 5310,
+   "title": "Document.extract_image raises \"pixmap may not have alpha to save as JPEG\" for a CMYK JPEG with a soft mask",
+   "url": "https://github.com/pymupdf/PyMuPDF/issues/5310",
+   "mode": "backfill",
+   "issue_created_at": "2026-11-26T11:27:13+00:00",
+   "predicted_at": "2026-12-15T18:42:51.521504+00:00",
+   "post": true,
+   "draft_reply": "Thank you for opening this issue and taking the time to report it. This may be a bug report (similar: #2348). Could you please share a sample file, the PDF or document this report is about?\n\n<sub>Automated suggestions by Triagist; please ignore if not helpful.</sub>",
+   "cost_usd": 0.000635,
+   "plan": {
+    "labels": [
+     {
+      "label": "bug",
+      "confidence": 0.8,
+      "similar": [
+       2348
+      ]
+     }
+    ],
+    "missing": [
+     {
+      "field": "reproduction",
+      "name": "sample file (the PDF/document the report is about)"
+     }
+    ],
+    "skipped": [
+     "missing error: not asked (backtest precision 0.00)",
+     "duplicates: never posted (policy)"
+    ]
+   },
+   "maintainer": {
+    "first_reply_at": "2026-11-26T11:35:56+00:00",
+    "first_reply_url": "https://github.com/pymupdf/PyMuPDF/issues/5310#issuecomment-7190931865",
+    "asked": [
+     "reproduction"
+    ],
+    "labels_added": [
+     "Fixed in next release",
+     "Waiting for information",
+     "bug",
+     "example required"
+    ],
+    "state": "open",
+    "state_reason": null
+   },
+   "score": {
+    "final": true,
+    "details": {
+     "suggested": [
+      "bug"
+     ],
+     "truth": [
+      "bug"
+     ],
+     "asks": [
+      "reproduction"
+     ],
+     "asked": [
+      "reproduction"
+     ],
+     "missed": [],
+     "has_truth": true,
+     "posted": true,
+     "labels": {
+      "bug": {
+       "tp": 1
+      }
+     }
+    }
+   }
+  }
+ ],
+ "summary": {
+  "n": 17,
+  "final": 12,
+  "posted": 15,
+  "with_truth": 7,
+  "labels_suggested": 6,
+  "labels_right": 4,
+  "label_precision": 0.6667,
+  "label_recall": 0.5714,
+  "asks": 7,
+  "ask_hits": 2,
+  "ask_precision": 0.2857
+ },
+ "tables": {
+  "labels": {
+   "n_all": 1558,
+   "n_recent": 84,
+   "n_post_cutoff": 54,
+   "rows": [
+    {
+     "Setup": "template-only",
+     "Macro F1": 0.32,
+     "Macro P": 0.35,
+     "Macro R": 0.3,
+     "Recent F1": 0.09,
+     "Post-cutoff F1": 0.06,
+     "bug+upstream merged F1": 0.37
+    },
+    {
+     "Setup": "majority-class",
+     "Macro F1": 0.14,
+     "Macro P": 0.16,
+     "Macro R": 0.2,
+     "Recent F1": 0.05,
+     "Post-cutoff F1": 0.04,
+     "bug+upstream merged F1": 0.17
+    },
+    {
+     "Setup": "kNN-hybrid (k=10)",
+     "Macro F1": 0.35,
+     "Macro P": 0.27,
+     "Macro R": 0.54,
+     "Recent F1": 0.34,
+     "Post-cutoff F1": 0.36,
+     "bug+upstream merged F1": 0.36
+    },
+    {
+     "Setup": "kNN-vector (k=10)",
+     "Macro F1": 0.33,
+     "Macro P": 0.26,
+     "Macro R": 0.53,
+     "Recent F1": 0.29,
+     "Post-cutoff F1": 0.29,
+     "bug+upstream merged F1": 0.34
+    },
+    {
+     "Setup": "kNN-keyword (k=10)",
+     "Macro F1": 0.35,
+     "Macro P": 0.26,
+     "Macro R": 0.56,
+     "Recent F1": 0.28,
+     "Post-cutoff F1": 0.25,
+     "bug+upstream merged F1": 0.36
+    },
+    {
+     "Setup": "LLM labels (Haiku 5.5 + hybrid k=10)",
+     "Macro F1": 0.48,
+     "Macro P": 0.46,
+     "Macro R": 0.55,
+     "Recent F1": 0.54,
+     "Post-cutoff F1": 0.46,
+     "bug+upstream merged F1": 0.5
+    }
+   ]
+  },
+  "duplicates": {
+   "n_pos": 43,
+   "n_neg": 43,
+   "ceiling": 23,
+   "rows": [
+    {
+     "Method": "LLM duplicate probability",
+     "Precision": 0.38,
+     "Recall": "14/43",
+     "False alarms": "17/43",
+     "Suggestions / month": 5.86,
+     "Precision at real rate": 0.02
+    },
+    {
+     "Method": "LLM + hybrid rank",
+     "Precision": 0.27,
+     "Recall": "11/43",
+     "False alarms": "22/43",
+     "Suggestions / month": 7.52,
+     "Precision at real rate": 0.01
+    },
+    {
+     "Method": "Top-1 cosine",
+     "Precision": 0.25,
+     "Recall": "14/43",
+     "False alarms": "19/43",
+     "Suggestions / month": 6.69,
+     "Precision at real rate": 0.02
+    }
+   ]
+  },
+  "missing_info": {
+   "n": 2030,
+   "rows": [
+    {
+     "Field": "PyMuPDF version",
+     "Flagged": 823,
+     "Asked": 14,
+     "Precision": 0.01,
+     "Recall": 0.64
+    },
+    {
+     "Field": "Python version",
+     "Flagged": 820,
+     "Asked": 3,
+     "Precision": 0.0,
+     "Recall": 0.33
+    },
+    {
+     "Field": "operating system",
+     "Flagged": 763,
+     "Asked": 3,
+     "Precision": 0.0,
+     "Recall": 0.67
+    },
+    {
+     "Field": "sample file (the PDF/document the report is about)",
+     "Flagged": 565,
+     "Asked": 352,
+     "Precision": 0.28,
+     "Recall": 0.45
+    },
+    {
+     "Field": "full error message / traceback",
+     "Flagged": 303,
+     "Asked": 2,
+     "Precision": 0.0,
+     "Recall": 0.5
+    }
+   ]
+  },
+  "fixed_in": {
+   "n": 2128,
+   "n_truth_any": 35,
+   "rows": [
+    {
+     "Variant": "reporter version known",
+     "Suggestions": 65,
+     "Right": 2,
+     "Precision": 0.03
+    },
+    {
+     "Variant": "any (version optional)",
+     "Suggestions": 511,
+     "Right": 7,
+     "Precision": 0.01
+    }
+   ]
+  },
+  "sample_file": {
+   "precision": 0.2814,
+   "tp": 159,
+   "flagged": 565
+  },
+  "policy": [
+   {
+    "Label": "bug",
+    "Threshold": 0.4,
+    "Held-out precision": 0.64,
+    "Held-out correct / suggested": "38/59"
+   },
+   {
+    "Label": "documentation issue",
+    "Threshold": 0.85,
+    "Held-out precision": 1.0,
+    "Held-out correct / suggested": "2/2"
+   },
+   {
+    "Label": "enhancement",
+    "Threshold": 0.3,
+    "Held-out precision": 0.7,
+    "Held-out correct / suggested": "14/20"
+   },
+   {
+    "Label": "invalid",
+    "Threshold": "never",
+    "Held-out precision": null,
+    "Held-out correct / suggested": "–"
+   },
+   {
+    "Label": "not a bug",
+    "Threshold": 0.65,
+    "Held-out precision": null,
+    "Held-out correct / suggested": "0/0"
+   },
+   {
+    "Label": "question",
+    "Threshold": 0.55,
+    "Held-out precision": 1.0,
+    "Held-out correct / suggested": "1/1"
+   }
+  ],
+  "held_out_policy": {
+   "label_precision": 0.68,
+   "labels_right": 51,
+   "labels_suggested": 75,
+   "posted": 77,
+   "n": 84
+  }
+ },
+ "llm_calls": [
+  {
+   "day": "2026-12-11",
+   "purpose": "app_compose",
+   "calls": 1,
+   "cost": 0.000147,
+   "input_tokens": 885,
+   "output_tokens": 79
+  },
+  {
+   "day": "2026-12-11",
+   "purpose": "app_labels",
+   "calls": 1,
+   "cost": 0.000552,
+   "input_tokens": 3492,
+   "output_tokens": 337
+  },
+  {
+   "day": "2026-12-11",
+   "purpose": "compose",
+   "calls": 108,
+   "cost": 0.008961,
+   "input_tokens": 89206,
+   "output_tokens": 8191
+  },
+  {
+   "day": "2026-12-11",
+   "purpose": "dup_prob",
+   "calls": 86,
+   "cost": 0.039354,
+   "input_tokens": 323122,
+   "output_tokens": 26608
+  },
+  {
+   "day": "2026-12-11",
+   "purpose": "dup_rerank",
+   "calls": 86,
+   "cost": 0.044084,
+   "input_tokens": 322004,
+   "output_tokens": 36731
+  },
+  {
+   "day": "2026-12-11",
+   "purpose": "labels",
+   "calls": 1623,
+   "cost": 0.648153,
+   "input_tokens": 5859605,
+   "output_tokens": 516580
+  },
+  {
+   "day": "2026-12-11",
+   "purpose": "shadow_compose",
+   "calls": 9,
+   "cost": 0.000787,
+   "input_tokens": 8065,
+   "output_tokens": 684
+  },
+  {
+   "day": "2026-12-11",
+   "purpose": "shadow_labels",
+   "calls": 3,
+   "cost": 0.001544,
+   "input_tokens": 11828,
+   "output_tokens": 1146
+  },
+  {
+   "day": "2026-12-13",
+   "purpose": "app_compose",
+   "calls": 7,
+   "cost": 0.000942,
+   "input_tokens": 6230,
+   "output_tokens": 545
+  },
+  {
+   "day": "2026-12-13",
+   "purpose": "app_labels",
+   "calls": 7,
+   "cost": 0.00342,
+   "input_tokens": 25872,
+   "output_tokens": 2760
+  },
+  {
+   "day": "2026-12-13",
+   "purpose": "compose",
+   "calls": 29,
+   "cost": 0.002661,
+   "input_tokens": 26140,
+   "output_tokens": 2361
+  },
+  {
+   "day": "2026-12-13",
+   "purpose": "shadow_compose",
+   "calls": 2,
+   "cost": 0.000312,
+   "input_tokens": 1829,
+   "output_tokens": 181
+  },
+  {
+   "day": "2026-12-13",
+   "purpose": "shadow_labels",
+   "calls": 2,
+   "cost": 0.001225,
+   "input_tokens": 9214,
+   "output_tokens": 785
+  },
+  {
+   "day": "2026-12-14",
+   "purpose": "shadow_compose",
+   "calls": 1,
+   "cost": 0.000144,
+   "input_tokens": 886,
+   "output_tokens": 73
+  },
+  {
+   "day": "2026-12-14",
+   "purpose": "shadow_labels",
+   "calls": 1,
+   "cost": 0.000615,
+   "input_tokens": 3987,
+   "output_tokens": 365
+  },
+  {
+   "day": "2026-12-15",
+   "purpose": "app_compose",
+   "calls": 1,
+   "cost": 4.4e-05,
+   "input_tokens": 857,
+   "output_tokens": 56
+  },
+  {
+   "day": "2026-12-15",
+   "purpose": "app_labels",
+   "calls": 1,
+   "cost": 0.000289,
+   "input_tokens": 3171,
+   "output_tokens": 191
+  },
+  {
+   "day": "2026-12-15",
+   "purpose": "shadow_compose",
+   "calls": 1,
+   "cost": 0.000144,
+   "input_tokens": 895,
+   "output_tokens": 70
+  },
+  {
+   "day": "2026-12-15",
+   "purpose": "shadow_labels",
+   "calls": 1,
+   "cost": 0.000599,
+   "input_tokens": 4754,
+   "output_tokens": 179
+  }
+ ],
+ "snapshot_generated_at": "2026-12-15T18:58:24+00:00"
+}

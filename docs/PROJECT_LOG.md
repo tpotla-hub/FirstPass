@@ -419,6 +419,28 @@ No code changes.
 - Shadow numbers in the README as of this step: 14 issues watched, labels right 3/5, sample-file asks 1/5, comments on 12/14, $0.00066 per shadow issue.
 - The sandbox comments #1 to #7 were posted before the rename, so their footer still says "firstpass" (editing them is not allowed). The owner opened sandbox #8 (feature request, annotations to JSON) with the App running via `scripts/run_app.sh`; triagist-bot replied "This may be a feature request" citing pymupdf/PyMuPDF#2411, with the Triagist footer. `docs/img/sandbox_comment.png` is taken from #8, and #8 is in the README's sandbox table. App server and smee stopped afterwards.
 
+### Step: read-only public dashboard snapshot (2026-12-15)
+
+A free public version of the dashboard for Streamlit Community Cloud that needs no database, secrets, `.env` or `triagist` package.
+- `public_dashboard/triagist_view.py`: the page (CSS, header, four tabs) moved out of `app/dashboard.py` into a module that imports only streamlit and pandas. Both apps call `render(view, live=...)`. `live=False` drops the last-poll, requests-left, last-list-request and LLM-today pills, the "Shadow mode today" metric and the daily-cap bar, and shows maintainer reply dates instead of "N h ago".
+- `triagist/dashboard_data.py`: `build_view()` runs the same queries the dashboard ran and returns a plain dict. `app/dashboard.py` is now a thin wrapper (cache ttl 60 s for everything; results/*.json used to be cached 300 s).
+- Local dashboard unchanged: before/after text of all four tabs identical except "last poll N min ago"; screenshots differ in 4 pixels by at most 3 levels (antialiasing).
+- `triagist/snapshot.py`: explicit field allowlist (`SCHEMA`), `pick()` keeps only listed fields, `violations()` rejects unlisted fields, any key containing "body", and key-like strings or local paths (`sk-`, `ghp_`, `github_pat_`, `gh[osu]_`, `BEGIN ... PRIVATE KEY`, `/Users/`, `/home/`, `.pem`, `.env`) even inside allowed fields. `make_snapshot()` raises instead of writing. Errors, bodies, comments, poll state and today's spend are not on the list.
+- `scripts/export_snapshot.py` writes `public_dashboard/data/snapshot.json` (17 issues, 19 cost rows, about 33 KB) with `snapshot_generated_at`.
+- `public_dashboard/app.py` + `requirements.txt` (streamlit==1.68.0, pandas==3.1.2). Header: "Read-only snapshot, last updated <date>. Triagist never posts on PyMuPDF." plus a repo link.
+- Isolation check: `uv run --no-project --with-requirements ...` from the repo root still layers on top of the project `.venv` and can import `triagist`, so it does not prove isolation. Checked instead by copying `public_dashboard/` to an empty folder and running it with `uv run --isolated` (no triagist, psycopg or dotenv importable) under a Python audit hook while loading all four tabs: the only project files opened were app.py, triagist_view.py and snapshot.json; no `.env`; no connection to 5432/5433 (the only two were Streamlit's own address lookups).
+- Tests: `tests/test_snapshot.py` (committed snapshot clean, unlisted fields dropped, key-like strings rejected, body/unknown fields flagged, public files import only streamlit/pandas, requirements pinned). 171 tests.
+- README: "Live dashboard" link (placeholder https://triagist.streamlit.app) and a "Refresh the public dashboard" note.
+
+**Decisions:**
+- The snapshot commits issue titles and draft replies (owner's explicit request), which goes beyond the "no raw issue text" rule; bodies and comments stay out.
+- Older shadow drafts (before the rename) end with the "firstpass" footer. The export swaps it for the current Triagist footer in `snapshot.json` only; the database keeps the drafts as stored (11 still have the old footer).
+- Working rule updated (CLAUDE.md, local only): issue titles and Triagist's own drafts may be committed in `public_dashboard/data/snapshot.json`; issue bodies and comments never.
+
+**Open questions:**
+- Replace the placeholder URL once the app is deployed (main file `public_dashboard/app.py`).
+- Refreshing is manual (export, commit, push). A scheduled job could do it, but it would need Postgres access.
+
 ## Open questions / next steps
 
 - Label metrics are noisy: 84 test issues, several labels with <5 examples. Options: widen the test window to 24 months (costs validation data), or report bootstrap confidence intervals.

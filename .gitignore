@@ -19,6 +19,8 @@ htmlcov/
 
 # Local data
 data/
+# ...except the public dashboard snapshot (allowlisted fields only, see triagist/snapshot.py)
+!public_dashboard/data/
 *.sqlite
 
 # Claude Code local overrides
